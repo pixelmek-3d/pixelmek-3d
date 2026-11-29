@@ -20,6 +20,7 @@ type Player struct {
 	cameraZ           float64
 	strideDir         model.StrideDirection
 	strideZ           float64
+	maxStrideZ        float64
 	strideStomp       bool
 	strideStompDir    model.StrideStomp
 	moved             bool
@@ -68,6 +69,12 @@ func NewPlayer(game *Game, unit model.Unit, sprite *sprites.Sprite, x, y, z, ang
 		if len(g) > 0 {
 			p.selectedGroup = g[0]
 		}
+	}
+
+	switch p.Unit.(type) {
+	case *model.Mech:
+		resource := p.Unit.(*model.Mech).Resource
+		p.maxStrideZ = geom.Clamp(0.1*resource.Height/model.METERS_PER_UNIT, 0, 0.1)
 	}
 
 	return p
@@ -412,9 +419,7 @@ func (p *Player) Update() bool {
 	// camera bobbing from mech movement
 	switch p.Unit.(type) {
 	case *model.Mech:
-		resource := p.Unit.(*model.Mech).Resource
-		// TODO: cap stride height for really tall mechs (or generally slower mechs?)
-		maxStrideHeight := 0.1 * resource.Height / model.METERS_PER_UNIT // TODO: calculate this once on init
+		maxStrideHeight := p.maxStrideZ
 		velocity := math.Abs(p.Velocity())
 		velocityMult := velocity / p.MaxVelocity()
 
@@ -429,7 +434,6 @@ func (p *Player) Update() bool {
 				p.strideDir = model.StrideUp
 			}
 		} else {
-
 			if velocity == 0 {
 				p.strideDir = model.StrideDown
 			} else {
