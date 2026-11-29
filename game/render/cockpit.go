@@ -20,8 +20,10 @@ type Cockpit struct {
 }
 
 type CockpitRenderOptions struct {
-	StrideZ        float64
-	StrideStompDir model.StrideStomp
+	StrideZ          float64
+	StrideStompDir   model.StrideStomp
+	DeltaCameraAngle float64
+	DeltaCameraPitch float64
 }
 
 func init() {
@@ -119,6 +121,17 @@ func DrawCockpit(screen *ebiten.Image, cockpit Cockpit, opts CockpitRenderOption
 	maxOffX, maxOffY := float64(w)*(cockpitScale-1)/2, float64(h)*(cockpitScale-1)/2
 	geoM.Translate(-maxOffX, -maxOffY)
 
+	// determine offsets to make it appear the cockpit is moving in relation to the camera
+	var offX, offY float64
+
+	if opts.DeltaCameraAngle != 0 {
+		offX += (opts.DeltaCameraAngle / geom.Pi / 2) * float64(w)
+	}
+
+	if opts.DeltaCameraPitch != 0 {
+		offY += (opts.DeltaCameraPitch / geom.Pi) * float64(h)
+	}
+
 	if opts.StrideZ != 0 {
 		// apply stride offsets to move cockpit around, clamp to max offsets to avoid ending before screen edges
 		strideY := geom.Clamp(opts.StrideZ*float64(h), -maxOffY, maxOffY)
@@ -129,8 +142,12 @@ func DrawCockpit(screen *ebiten.Image, cockpit Cockpit, opts CockpitRenderOption
 		case model.StrideStompRight:
 			strideX = strideY / 2
 		}
-		geoM.Translate(strideX, -strideY)
+		offX += strideX
+		offY += strideY
 	}
+
+	offX, offY = geom.Clamp(offX, -maxOffX, maxOffX), geom.Clamp(offY, -maxOffY, maxOffY)
+	geoM.Translate(offX, offY)
 
 	renderPaths := cockpit.getRenderPaths(geoM)
 	for clr, path := range renderPaths {

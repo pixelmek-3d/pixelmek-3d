@@ -2,6 +2,7 @@ package game
 
 import (
 	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/pixelmek-3d/pixelmek-3d/game/model"
 	"github.com/pixelmek-3d/pixelmek-3d/game/render"
 	"github.com/pixelmek-3d/pixelmek-3d/game/render/transitions"
 )
@@ -180,8 +181,10 @@ func (s *GameScene) Draw(screen *ebiten.Image) {
 	// draw cockpit on render scene
 	if g.renderCockpit && g.player.ejectionPod == nil {
 		opts := render.CockpitRenderOptions{
-			StrideZ:        g.player.strideZ,
-			StrideStompDir: g.player.strideStompDir,
+			StrideZ:          g.player.strideZ,
+			StrideStompDir:   g.player.strideStompDir,
+			DeltaCameraAngle: model.AngleDistance(g.player.TurretAngle(), g.player.cameraAngle),
+			DeltaCameraPitch: model.AngleDistance(g.player.Pitch(), g.player.cameraPitch),
 		}
 		render.DrawCockpit(g.renderScreen, render.DefaultCockpit, opts)
 	}
