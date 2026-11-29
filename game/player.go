@@ -12,29 +12,17 @@ import (
 	log "github.com/sirupsen/logrus"
 )
 
-type StrideDirection uint
-
-const (
-	StrideUp StrideDirection = iota
-	StrideDown
-)
-
-const (
-	StrideStompLeft  = -1
-	StrideStompRight = 1
-	StrideStompBoth  = 0
-)
-
 type Player struct {
 	model.Unit
 	sprite            *sprites.Sprite
 	cameraAngle       float64
 	cameraPitch       float64
 	cameraZ           float64
-	strideDir         StrideDirection
+	strideDir         model.StrideDirection
 	strideZ           float64
+	maxStrideZ        float64
 	strideStomp       bool
-	strideStompDir    int
+	strideStompDir    model.StrideStomp
 	moved             bool
 	convergenceSprite *sprites.Sprite
 	weaponGroups      [][]model.Weapon
@@ -81,6 +69,12 @@ func NewPlayer(game *Game, unit model.Unit, sprite *sprites.Sprite, x, y, z, ang
 		if len(g) > 0 {
 			p.selectedGroup = g[0]
 		}
+	}
+
+	switch p.Unit.(type) {
+	case *model.Mech:
+		resource := p.Unit.(*model.Mech).Resource
+		p.maxStrideZ = geom.Clamp(0.1*resource.Height/model.METERS_PER_UNIT, 0, 0.1)
 	}
 
 	return p
@@ -425,9 +419,7 @@ func (p *Player) Update() bool {
 	// camera bobbing from mech movement
 	switch p.Unit.(type) {
 	case *model.Mech:
-		resource := p.Unit.(*model.Mech).Resource
-		// TODO: cap stride height for really tall mechs (or generally slower mechs?)
-		maxStrideHeight := 0.1 * resource.Height / model.METERS_PER_UNIT // TODO: calculate this once on init
+		maxStrideHeight := p.maxStrideZ
 		velocity := math.Abs(p.Velocity())
 		velocityMult := velocity / p.MaxVelocity()
 
@@ -436,15 +428,14 @@ func (p *Player) Update() bool {
 		if posZ > 0 {
 			if p.JumpJetsActive() {
 				// jump jets on, settle view down to 0
-				p.strideDir = StrideDown
+				p.strideDir = model.StrideDown
 			} else {
 				// jump jets off, raise view due so when it hits ground gets effect going back to 0
-				p.strideDir = StrideUp
+				p.strideDir = model.StrideUp
 			}
 		} else {
-
 			if velocity == 0 {
-				p.strideDir = StrideDown
+				p.strideDir = model.StrideDown
 			} else {
 				// cap stride height based on current velocity
 				maxStrideHeight = (maxStrideHeight / 2) + velocityMult*(maxStrideHeight/2)
@@ -457,9 +448,9 @@ func (p *Player) Update() bool {
 
 		// update player stride camera offset
 		switch p.strideDir {
-		case StrideUp:
+		case model.StrideUp:
 			p.strideZ += strideDelta
-		case StrideDown:
+		case model.StrideDown:
 			p.strideZ -= strideDelta
 		}
 
@@ -467,44 +458,44 @@ func (p *Player) Update() bool {
 		if p.strideZ > maxStrideHeight {
 			p.strideZ = maxStrideHeight
 			if posZ == 0 {
-				p.strideDir = StrideDown
+				p.strideDir = model.StrideDown
 			}
 		}
 		if p.strideZ < 0 && posZ == 0 {
 			p.strideZ = 0
 			if velocity != 0 {
-				p.strideDir = StrideUp
+				p.strideDir = model.StrideUp
 			}
 
 			// foot hit the ground, make stompy sound
 			p.strideStomp = true
 			if p.strideStompDir < 0 {
 				// stomp the right foot
-				p.strideStompDir = StrideStompRight
+				p.strideStompDir = model.StrideStompRight
 			} else {
 				// stomp the left foot
-				p.strideStompDir = StrideStompLeft
+				p.strideStompDir = model.StrideStompLeft
 			}
 		}
 
 		if posZ == 0 && velocity == 0 && p.strideZ != 0 {
 			// stomp foot when coming to full stop
 			p.strideZ = 0
-			p.strideDir = StrideDown
+			p.strideDir = model.StrideDown
 			p.strideStomp = true
 			if p.strideStompDir < 0 {
 				// stomp the right foot
-				p.strideStompDir = StrideStompRight
+				p.strideStompDir = model.StrideStompRight
 			} else {
 				// stomp the left foot
-				p.strideStompDir = StrideStompLeft
+				p.strideStompDir = model.StrideStompLeft
 			}
 		} else if posZ == 0 && p.JumpJetVelocityZ() > 0 {
 			// stomp both feet on jump jet landing
 			p.strideZ = 0
-			p.strideDir = StrideDown
+			p.strideDir = model.StrideDown
 			p.strideStomp = true
-			p.strideStompDir = StrideStompBoth
+			p.strideStompDir = model.StrideStompBoth
 		}
 
 	}
