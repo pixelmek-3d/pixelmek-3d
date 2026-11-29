@@ -125,9 +125,9 @@ func DrawCockpit(screen *ebiten.Image, cockpit Cockpit, opts CockpitRenderOption
 		var strideX float64
 		switch opts.StrideStompDir {
 		case model.StrideStompLeft:
-			strideX = strideY / 2
-		case model.StrideStompRight:
 			strideX = -strideY / 2
+		case model.StrideStompRight:
+			strideX = strideY / 2
 		}
 		geoM.Translate(strideX, -strideY)
 	}
