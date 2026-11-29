@@ -11,9 +11,35 @@ env:
 
 jobs:
 
-  build-lnx:
-    name: Build Linux binary
+  set-version:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Set version
+        id: version
+        shell: bash
+        run: |
+          tag=$(git describe --tags --abbrev=0)
+          sha=$(git rev-parse --short HEAD)
+          echo "tag=${tag} | sha=${sha}"
+
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            version="${tag}"
+          else
+            version="${tag}-${sha}"
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+
+  build-linux:
+    name: Build Linux binary
+    needs: set-version
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.set-version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
       - name: Set up Go
@@ -25,19 +51,22 @@ jobs:
         run: sudo apt-get update && sudo apt-get -y install libgl1-mesa-dev xorg-dev libasound2-dev
       - name: Build Linux executable
         shell: bash
-        run: go build -o pixelmek-3d
+        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/cmd.version=${VERSION}" -o pixelmek-3d
       - name: Tar it up
         shell: bash
-        run: tar -zcvf pixelmek-3d-lnx.tar.gz pixelmek-3d LICENSE
+        run: tar -zcvf pixelmek-3d-linux.tar.gz pixelmek-3d LICENSE
       - name: Upload Linux executable
         uses: actions/upload-artifact@v7
         with:
-          name: pixelmek-3d-lnx
-          path: pixelmek-3d-lnx.tar.gz
+          name: pixelmek-3d-linux
+          path: pixelmek-3d-linux.tar.gz
 
-  build-mac:
+  build-macos:
     name: Build MacOS binary
+    needs: set-version
     runs-on: macos-latest
+    env:
+      VERSION: ${{ needs.set-version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
       - name: Set up Go
@@ -46,19 +75,22 @@ jobs:
           go-version: "${{ env.GO_VERSION }}"
       - name: Build Mac executable
         shell: bash
-        run: go build -o pixelmek-3d
+        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/cmd.version=${VERSION}" -o pixelmek-3d
       - name: Tar it up
         shell: bash
-        run: tar -zcvf pixelmek-3d-mac.tar.gz pixelmek-3d LICENSE
+        run: tar -zcvf pixelmek-3d-macos.tar.gz pixelmek-3d LICENSE
       - name: Upload Mac executable
         uses: actions/upload-artifact@v7
         with:
-          name: pixelmek-3d-mac
-          path: pixelmek-3d-mac.tar.gz
+          name: pixelmek-3d-macos
+          path: pixelmek-3d-macos.tar.gz
 
   build-win:
     name: Build Windows binary
+    needs: set-version
     runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.set-version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
       - name: Set up Go
@@ -67,7 +99,7 @@ jobs:
           go-version: "${{ env.GO_VERSION }}"
       - name: Build Windows executable
         shell: bash
-        run: go build -o pixelmek-3d.exe
+        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/cmd.version=${VERSION}" -o pixelmek-3d.exe
       - name: Upload Windows executable
         uses: actions/upload-artifact@v7
         with:
@@ -80,9 +112,9 @@ jobs:
     name: Create release from tag
     if: startsWith(github.ref, 'refs/tags/')
     needs:
-      - build-lnx
+      - build-linux
       - build-win
-      - build-mac
+      - build-macos
     runs-on: ubuntu-latest
     permissions: 
       contents: write
@@ -101,5 +133,5 @@ jobs:
           generate_release_notes: true
           files: |
             pixelmek-3d.exe
-            pixelmek-3d-lnx.tar.gz
-            pixelmek-3d-mac.tar.gz
+            pixelmek-3d-linux.tar.gz
+            pixelmek-3d-macos.tar.gz

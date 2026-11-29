@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Set up Go
         uses: actions/setup-go@v6
@@ -26,7 +28,12 @@ jobs:
 
       - name: Build Linux executable
         shell: bash
-        run: go build -o pixelmek-3d -v
+        run: |
+          tag=$(git describe --tags --abbrev=0)
+          sha=$(git rev-parse --short HEAD)
+          version="${tag}-dev+${sha}"
+
+          go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/cmd.version=${version}" -o pixelmek-3d -v
 
       - name: Upload Linux executable
         uses: actions/upload-artifact@v7
