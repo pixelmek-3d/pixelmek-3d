@@ -1,0 +1,42 @@
+name: Set version
+
+on:
+  workflow_call:
+    inputs:
+      is-dev-build:
+        description: Use the development version format
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      version:
+        description: Version derived from the latest tag and current commit
+        value: ${{ jobs.set-version.outputs.version }}
+
+jobs:
+  set-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Set version
+        id: version
+        shell: bash
+        env:
+          DEVELOPMENT_BUILD: ${{ inputs.is-dev-build }}
+        run: |
+          tag=$(git describe --tags --abbrev=0)
+          sha=$(git rev-parse --short HEAD)
+          echo "tag=${tag} | sha=${sha}"
+
+          if [[ "$DEVELOPMENT_BUILD" == "true" ]]; then
+            version="${tag}-dev+${sha}"
+          elif [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            version="${tag}"
+          else
+            version="${tag}-${sha}"
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"

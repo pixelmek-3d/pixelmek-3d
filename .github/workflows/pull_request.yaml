@@ -10,8 +10,16 @@ env:
 
 jobs:
 
+  set-version:
+    uses: ./.github/workflows/set_version.yaml
+    with:
+      is-dev-build: true
+
   build:
+    needs: set-version
     runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.set-version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
 
@@ -26,7 +34,7 @@ jobs:
 
       - name: Build Linux executable
         shell: bash
-        run: go build -o pixelmek-3d -v
+        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d -v
 
       - name: Upload Linux executable
         uses: actions/upload-artifact@v7

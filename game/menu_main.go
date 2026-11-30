@@ -1,6 +1,7 @@
 package game
 
 import (
+	"fmt"
 	"image/color"
 
 	"github.com/ebitenui/ebitenui"
@@ -164,8 +165,9 @@ func mainMenuFooterContainer(m *MainMenu) *widget.Container {
 			widget.GridLayoutOpts.Stretch([]bool{true}, []bool{true}),
 		)))
 
+	footerStr := fmt.Sprintf("%s\ngithub.com/pixelmek-3d", Version)
 	c.AddChild(widget.NewText(
-		widget.TextOpts.Text("github.com/pixelmek-3d", res.text.smallFace, color.Black),
+		widget.TextOpts.Text(footerStr, res.text.smallFace, color.Black),
 		widget.TextOpts.Position(widget.TextPositionCenter, widget.TextPositionCenter),
 	))
 	return c

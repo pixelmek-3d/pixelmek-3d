@@ -19,8 +19,9 @@ func init() {
 }
 
 var rootCmd = &cobra.Command{
-	Use:   "pixelmek-3d",
-	Short: "PixelMek 3D is an unofficial BattleTech raycasted game",
+	Use:     "pixelmek-3d",
+	Version: game.Version,
+	Short:   "PixelMek 3D is an unofficial BattleTech raycasted game",
 	Long: `PixelMek 3D is an unofficial BattleTech raycasted game using community contributed pixel mech artwork.
 		   Available at https://github.com/pixelmek-3d/pixelmek-3d`,
 	Run: func(cmd *cobra.Command, args []string) {

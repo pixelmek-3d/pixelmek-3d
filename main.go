@@ -39,12 +39,14 @@ func main() {
 			fmt.Printf("error opening log file: %v\n", err)
 		} else {
 			fmt.Printf("writing log to file: %s\n", f.Name())
+			defer f.Close()
 		}
-		defer f.Close()
 
 		os.Stdout = f
 		os.Stderr = f
 		log.SetOutput(f)
+
+		log.Infof("Starting PixelMek %s", game.Version)
 	}
 
 	formatter := game.LogFormat{}

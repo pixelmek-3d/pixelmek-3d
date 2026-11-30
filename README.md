@@ -21,8 +21,8 @@ From the latest release entry on the page, expand the `Assets` section and downl
 the correct binary file or archive (`.tar.gz`) containing the binary file.
 No installation is necessary.
 
-- Linux - `pixelmek-3d-lnx.tar.gz`
-- MacOS - `pixelmek-3d-mac.tar.gz`
+- Linux - `pixelmek-3d-linux.tar.gz`
+- MacOS - `pixelmek-3d-macos.tar.gz`
 - Windows - `pixelmek-3d.exe`
 
 ### Source code

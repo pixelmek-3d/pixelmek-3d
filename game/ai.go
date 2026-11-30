@@ -224,9 +224,7 @@ func (h *AIHandler) NewUnitAI(u model.Unit) *AIBehavior {
 	a.Node = a.LoadBehaviorTree("unit", h.resources)
 
 	h.Add(a)
-	if h.g.debug {
-		fmt.Printf("--- %s\n%s\n", u.ID(), a.Node)
-	}
+	log.Debugf("--- %s\n%s\n", u.ID(), a.Node)
 	return a
 }
 
