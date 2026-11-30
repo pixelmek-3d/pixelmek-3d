@@ -12,27 +12,7 @@ env:
 jobs:
 
   set-version:
-    runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.version.outputs.value }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - name: Set version
-        id: version
-        shell: bash
-        run: |
-          tag=$(git describe --tags --abbrev=0)
-          sha=$(git rev-parse --short HEAD)
-          echo "tag=${tag} | sha=${sha}"
-
-          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
-            version="${tag}"
-          else
-            version="${tag}-${sha}"
-          fi
-          echo "value=$version" >> "$GITHUB_OUTPUT"
+    uses: ./.github/workflows/set_version.yaml
 
   build-linux:
     name: Build Linux binary
