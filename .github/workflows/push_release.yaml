@@ -51,7 +51,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get -y install libgl1-mesa-dev xorg-dev libasound2-dev
       - name: Build Linux executable
         shell: bash
-        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/cmd.version=${VERSION}" -o pixelmek-3d
+        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d
       - name: Tar it up
         shell: bash
         run: tar -zcvf pixelmek-3d-linux.tar.gz pixelmek-3d LICENSE
@@ -75,7 +75,7 @@ jobs:
           go-version: "${{ env.GO_VERSION }}"
       - name: Build Mac executable
         shell: bash
-        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/cmd.version=${VERSION}" -o pixelmek-3d
+        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d
       - name: Tar it up
         shell: bash
         run: tar -zcvf pixelmek-3d-macos.tar.gz pixelmek-3d LICENSE
@@ -99,7 +99,7 @@ jobs:
           go-version: "${{ env.GO_VERSION }}"
       - name: Build Windows executable
         shell: bash
-        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/cmd.version=${VERSION}" -o pixelmek-3d.exe
+        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d.exe
       - name: Upload Windows executable
         uses: actions/upload-artifact@v7
         with:

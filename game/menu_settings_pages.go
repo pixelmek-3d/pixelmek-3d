@@ -421,12 +421,6 @@ func displayPage(m Menu) *settingsPage {
 	})
 	c.AddChild(vsCheckbox)
 
-	// CRT shader checkbox
-	crtCheckbox := newCheckbox(m, "CRT Shader", game.crtShader, func(args *widget.CheckboxChangedEventArgs) {
-		game.crtShader = args.State == widget.WidgetChecked
-	})
-	c.AddChild(crtCheckbox)
-
 	// fps checkbox
 	fpsCheckbox := newCheckbox(m, "Show FPS", game.fpsEnabled, func(args *widget.CheckboxChangedEventArgs) {
 		game.fpsEnabled = args.State == widget.WidgetChecked
@@ -602,6 +596,12 @@ func renderPage(m Menu) *settingsPage {
 		widget.LabelOpts.Text(fmt.Sprintf("%d", distanceSlider.Current), res.label.face, res.label.text),
 	)
 	distanceRow.AddChild(distanceValueText)
+
+	// CRT shader checkbox
+	crtCheckbox := newCheckbox(m, "CRT Shader", game.crtShader, func(args *widget.CheckboxChangedEventArgs) {
+		game.crtShader = args.State == widget.WidgetChecked
+	})
+	c.AddChild(crtCheckbox)
 
 	// floor/ground texturing checkbox
 	floorCheckbox := newCheckbox(m, "Ground Texturing", game.tex.RenderFloorTex(), func(args *widget.CheckboxChangedEventArgs) {

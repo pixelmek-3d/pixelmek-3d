@@ -46,7 +46,7 @@ func main() {
 		os.Stderr = f
 		log.SetOutput(f)
 
-		log.Infof("Game started")
+		log.Infof("Starting PixelMek %s", game.Version)
 	}
 
 	formatter := game.LogFormat{}

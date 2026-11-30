@@ -33,7 +33,7 @@ jobs:
           sha=$(git rev-parse --short HEAD)
           version="${tag}-dev+${sha}"
 
-          go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/cmd.version=${version}" -o pixelmek-3d -v
+          go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${version}" -o pixelmek-3d -v
 
       - name: Upload Linux executable
         uses: actions/upload-artifact@v7
