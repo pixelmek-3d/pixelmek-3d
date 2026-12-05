@@ -31,8 +31,8 @@ import (
 func main() {
 	// setup logging
 	log.SetLevel(log.InfoLevel)
-	isValidateMapsCommand := len(os.Args) > 1 && os.Args[1] == "validate-maps"
-	if isatty.IsTerminal(os.Stdout.Fd()) || isatty.IsCygwinTerminal(os.Stdout.Fd()) || isDebuggerPresent() || isValidateMapsCommand {
+	isCI := os.Getenv("CI") == "true"
+	if isatty.IsTerminal(os.Stdout.Fd()) || isatty.IsCygwinTerminal(os.Stdout.Fd()) || isDebuggerPresent() || isCI {
 		log.SetOutput(os.Stdout)
 	} else {
 		f, err := os.OpenFile("pixelmek-3d.log", os.O_TRUNC|os.O_CREATE|os.O_RDWR, 0666)
