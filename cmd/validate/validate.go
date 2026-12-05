@@ -17,8 +17,8 @@ func init() {
 }
 
 var ValidateCmd = &cobra.Command{
-	Use:   "validate-schema",
-	Short: "Validate YAML files against their JSON Schema",
+	Use:   "validate",
+	Short: "Validate files against their schemas",
 	Args:  cobra.MaximumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		mapDir := filepath.Join("game", "resources", "maps")
@@ -29,7 +29,14 @@ var ValidateCmd = &cobra.Command{
 	},
 }
 
+func Execute() error {
+	return ValidateCmd.Execute()
+}
+
 func validateMapFiles(mapDir string) error {
+	// TODO: load schema and yaml files from in-memory FS
+	//resources.InitResources()
+
 	schemaPath := filepath.Join("game", "resources", "schemas", "map-schema.json")
 	resolvedSchema, err := loadMapSchema(schemaPath)
 	if err != nil {
