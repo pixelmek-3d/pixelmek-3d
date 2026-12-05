@@ -31,7 +31,8 @@ import (
 func main() {
 	// setup logging
 	log.SetLevel(log.InfoLevel)
-	if isatty.IsTerminal(os.Stdout.Fd()) || isatty.IsCygwinTerminal(os.Stdout.Fd()) || isDebuggerPresent() {
+	isValidateMapsCommand := len(os.Args) > 1 && os.Args[1] == "validate-maps"
+	if isatty.IsTerminal(os.Stdout.Fd()) || isatty.IsCygwinTerminal(os.Stdout.Fd()) || isDebuggerPresent() || isValidateMapsCommand {
 		log.SetOutput(os.Stdout)
 	} else {
 		f, err := os.OpenFile("pixelmek-3d.log", os.O_TRUNC|os.O_CREATE|os.O_RDWR, 0666)
@@ -53,7 +54,9 @@ func main() {
 	formatter.TimestampFormat = "2006-01-02 15:04:05"
 	log.SetFormatter(&formatter)
 
-	cmd.Execute()
+	if err := cmd.Execute(); err != nil {
+		log.Fatal(err)
+	}
 }
 
 func isDebuggerPresent() bool {
