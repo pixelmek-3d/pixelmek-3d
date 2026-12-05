@@ -4,6 +4,7 @@
 *.kage text eol=lf linguist-language=Go
 *.md text eol=lf
 *.yaml text eol=lf
+*.json text eol=lf
 
 go.mod text eol=lf
 go.sum text eol=lf

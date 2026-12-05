@@ -45,7 +45,7 @@ var (
 	imageByPath = make(map[string]*ebiten.Image)
 	rgbaByPath  = make(map[string]*image.RGBA)
 
-	//go:embed ai audio fonts icons maps menu missions shaders sprites textures all:units all:weapons
+	//go:embed ai audio fonts icons menu shaders sprites textures all:schemas all:maps all:missions all:units all:weapons
 	embedded embed.FS
 )
 
