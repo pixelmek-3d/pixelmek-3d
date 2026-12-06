@@ -30,10 +30,10 @@ jobs:
 
       - name: Install dependencies
         shell: bash
-        run: sudo apt-get update && sudo apt-get -y install libgl1-mesa-dev xorg-dev libasound2-dev
+        run: sudo apt-get update && sudo apt-get -y install libgl1-mesa-dev xorg-dev libasound2-dev xvfb
 
       - name: Validate files
-        run: go run ./validate
+        run: xvfb-run -a go run . validate
 
       - name: Build Linux executable
         shell: bash
