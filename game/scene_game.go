@@ -185,6 +185,7 @@ func (s *GameScene) Draw(screen *ebiten.Image) {
 			StrideStompDir:   g.player.strideStompDir,
 			DeltaCameraAngle: model.AngleDistance(g.player.TurretAngle(), g.player.cameraAngle),
 			DeltaCameraPitch: model.AngleDistance(g.player.Pitch(), g.player.cameraPitch),
+			CameraZoomed:     g.zoomed(),
 		}
 		render.DrawCockpit(g.renderScreen, render.DefaultCockpit, opts)
 	}
