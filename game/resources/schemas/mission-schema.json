@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pixelmek-3d/pixelmek-3d/blob/main/game/resources/schemas/mission-schema.json",
+  "title": "PixelMek 3D mission",
+  "description": "Schema for game/model.Mission.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "briefing", "map", "objectives"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "briefing": {
+      "type": "string",
+      "minLength": 1
+    },
+    "map": {
+      "type": "string",
+      "minLength": 1
+    },
+    "music": {
+      "type": "string"
+    },
+    "dropZone": {
+      "$ref": "#/$defs/dropZone"
+    },
+    "lighting": {
+      "$ref": "#/$defs/lighting"
+    },
+    "floorBox": {
+      "$ref": "#/$defs/gradientTexture"
+    },
+    "skyBox": {
+      "$ref": "#/$defs/gradientTexture"
+    },
+    "navPoints": {
+      "type": ["array", "null"],
+      "items": {
+        "$ref": "#/$defs/navPoint"
+      }
+    },
+    "objectives": {
+      "$ref": "#/$defs/objectives"
+    },
+    "teams": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^-?[0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/team"
+      }
+    },
+    "mechs": {
+      "type": ["array", "null"],
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    },
+    "vehicles": {
+      "type": ["array", "null"],
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    },
+    "infantry": {
+      "type": ["array", "null"],
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    },
+    "vtols": {
+      "type": ["array", "null"],
+      "items": {
+        "$ref": "#/$defs/flyingUnit"
+      }
+    },
+    "emplacements": {
+      "type": ["array", "null"],
+      "items": {
+        "$ref": "#/$defs/staticUnit"
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "rgb": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "dropZone": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/point"
+        },
+        "heading": {
+          "type": "number"
+        },
+        "powerStatus": {
+          "type": "integer"
+        }
+      }
+    },
+    "gradientTexture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fromRGB", "toRGB"],
+      "properties": {
+        "fromRGB": {
+          "$ref": "#/$defs/rgb"
+        },
+        "toRGB": {
+          "$ref": "#/$defs/rgb"
+        }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "falloff": {
+          "type": "number"
+        },
+        "illumination": {
+          "type": "number"
+        },
+        "minLightRGB": {
+          "$ref": "#/$defs/rgb"
+        },
+        "maxLightRGB": {
+          "$ref": "#/$defs/rgb"
+        }
+      }
+    },
+    "navPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "position"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/point"
+        }
+      }
+    },
+    "objectives": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "destroy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/destroyObjective"
+          }
+        },
+        "protect": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/protectObjective"
+          }
+        },
+        "nav": {
+          "$ref": "#/$defs/navObjectives"
+        }
+      }
+    },
+    "destroyObjective": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "all": {
+          "type": "boolean"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "protectObjective": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "navObjectives": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visit": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/navObjective"
+          }
+        },
+        "dustoff": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/navObjective"
+          }
+        }
+      }
+    },
+    "navObjective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "camo": {
+          "type": "string"
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "position"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "team": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/point"
+        },
+        "heading": {
+          "type": "number"
+        },
+        "patrolPath": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "guardArea": {
+          "$ref": "#/$defs/guardArea"
+        },
+        "guardUnit": {
+          "type": "string"
+        },
+        "powerConditions": {
+          "$ref": "#/$defs/powerConditions"
+        }
+      }
+    },
+    "flyingUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "position", "zPosition"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "team": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/point"
+        },
+        "zPosition": {
+          "type": "number"
+        },
+        "heading": {
+          "type": "number"
+        },
+        "patrolPath": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "guardArea": {
+          "$ref": "#/$defs/guardArea"
+        },
+        "guardUnit": {
+          "type": "string"
+        },
+        "powerConditions": {
+          "$ref": "#/$defs/powerConditions"
+        }
+      }
+    },
+    "staticUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "position"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "team": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/point"
+        },
+        "heading": {
+          "type": "number"
+        }
+      }
+    },
+    "guardArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/point"
+        },
+        "radius": {
+          "type": "number"
+        }
+      }
+    },
+    "powerConditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeElapsed": {
+          "type": "integer"
+        },
+        "playerDistance": {
+          "type": "integer"
+        },
+        "navPointVisited": {
+          "type": "string"
+        },
+        "unitDestroyed": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

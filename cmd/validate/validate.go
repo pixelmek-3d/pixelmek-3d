@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path"
 	"path/filepath"
@@ -16,26 +17,38 @@ import (
 )
 
 const (
-	mapsDir    = "maps"
-	schemasDir = "schemas"
+	mapsDir     = "maps"
+	missionsDir = "missions"
+	unitsDir    = "units"
+	weaponsDir  = "weapons"
+	schemasDir  = "schemas"
 )
 
 func init() {
 	ValidateCmd.Flags().StringVar(&validatePath, "path", "", "file path to validate")
 	ValidateCmd.Flags().BoolVar(&validateMaps, "maps", false, "validate maps")
+	ValidateCmd.Flags().BoolVar(&validateMissions, "missions", false, "validate missions")
+	ValidateCmd.Flags().BoolVar(&validateUnits, "units", false, "validate units")
+	ValidateCmd.Flags().BoolVar(&validateWeapons, "weapons", false, "validate weapons")
 }
 
 var (
-	validateMaps bool
-	validatePath string
-	ValidateCmd  = &cobra.Command{
+	validateMaps     bool
+	validateMissions bool
+	validateUnits    bool
+	validateWeapons  bool
+	validatePath     string
+	ValidateCmd      = &cobra.Command{
 		Use:   "validate",
 		Short: "Validate files against their schemas",
-		Args:  cobra.MaximumNArgs(1),
+		Args:  cobra.ExactArgs(0),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if len(args) == 0 {
+			if !validateMaps && !validateMissions && !validateUnits && !validateWeapons {
 				// validate all in-memory files by default
 				validateMaps = true
+				validateMissions = true
+				validateUnits = true
+				validateWeapons = true
 			}
 			return validateFiles()
 		},
@@ -52,9 +65,27 @@ func validateFiles() error {
 
 	var combinedErrs error
 	if validateMaps {
-		err := validateMapFiles()
+		err := validateResourceFiles(mapsDir, "map-schema.json", "map", false)
 		if err != nil {
-			combinedErrs = errors.Join(err)
+			combinedErrs = errors.Join(combinedErrs, err)
+		}
+	}
+	if validateMissions {
+		err := validateResourceFiles(missionsDir, "mission-schema.json", "mission", false)
+		if err != nil {
+			combinedErrs = errors.Join(combinedErrs, err)
+		}
+	}
+	if validateUnits {
+		err := validateResourceFiles(unitsDir, "unit-schema.json", "unit", true)
+		if err != nil {
+			combinedErrs = errors.Join(combinedErrs, err)
+		}
+	}
+	if validateWeapons {
+		err := validateResourceFiles(weaponsDir, "weapon-schema.json", "weapon", true)
+		if err != nil {
+			combinedErrs = errors.Join(combinedErrs, err)
 		}
 	}
 
@@ -64,43 +95,56 @@ func validateFiles() error {
 	return nil
 }
 
-func validateMapFiles() error {
-	schemaPath := path.Join(schemasDir, "map-schema.json")
+func validateResourceFiles(dir, schemaFilename, resourceType string, recursive bool) error {
+	schemaPath := path.Join(schemasDir, schemaFilename)
 	schema, err := loadSchema(schemaPath)
 	if err != nil {
 		return err
 	}
-	var mapFiles []string
+	var files []string
 	if validatePath == "" {
-		// load map files from in-memory FS
-		mapEntries, err := resources.ReadDir(mapsDir, true)
+		// load files from in-memory FS
+		entries, err := resources.ReadDir(dir, recursive)
 		if err != nil {
 			return err
 		}
-		mapFiles = make([]string, 0, 64)
-		for _, f := range mapEntries {
+		files = make([]string, 0, 64)
+		for _, f := range entries {
 			if f.IsDir() {
 				continue
 			}
-			mapFiles = append(mapFiles, path.Join(mapsDir, f.Name()))
+			files = append(files, path.Join(dir, f.Name()))
+		}
+	} else if recursive {
+		err = filepath.WalkDir(validatePath, func(file string, entry fs.DirEntry, walkErr error) error {
+			if walkErr != nil {
+				return walkErr
+			}
+			if !entry.IsDir() && filepath.Ext(file) == ".yaml" {
+				files = append(files, file)
+			}
+			return nil
+		})
+		if err != nil {
+			return err
 		}
 	} else {
-		// load map files from OS file system
-		mapFiles, err = filepath.Glob(filepath.Join(validatePath, "*.yaml"))
+		// load files from OS file system
+		files, err = filepath.Glob(filepath.Join(validatePath, "*.yaml"))
 		if err != nil {
 			return err
 		}
 	}
 
 	var combinedErrs error
-	for _, mapFile := range mapFiles {
-		if err := validateFile(schema, mapFile); err != nil {
+	for _, file := range files {
+		if err := validateFile(schema, file); err != nil {
 			combinedErrs = errors.Join(combinedErrs, err)
 		}
 	}
 
 	if combinedErrs == nil {
-		fmt.Printf("Validated (%d) map files:\n- %s\n", len(mapFiles), strings.Join(mapFiles, "\n- "))
+		fmt.Printf("Validated (%d) %s files:\n- %s\n", len(files), resourceType, strings.Join(files, "\n- "))
 	}
 	return combinedErrs
 }

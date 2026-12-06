@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pixelmek-3d/pixelmek-3d/blob/main/game/resources/schemas/unit-schema.json",
+  "title": "PixelMek 3D unit",
+  "description": "Schema for game/model.Unit implemented resources.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/mech"
+    },
+    {
+      "$ref": "#/$defs/vehicle"
+    },
+    {
+      "$ref": "#/$defs/vtol"
+    },
+    {
+      "$ref": "#/$defs/infantry"
+    },
+    {
+      "$ref": "#/$defs/emplacement"
+    }
+  ],
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "imageSheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["columns", "rows"],
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "rows": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "animationRate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "angleFacingRow": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^-?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)$"
+          },
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "staticIndex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "heatSinks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "quantity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "type": {
+          "enum": ["single", "double"]
+        }
+      }
+    },
+    "armament": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["weapon", "type", "location", "offsetPx"],
+        "properties": {
+          "weapon": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": ["energy", "ballistic", "missile"]
+          },
+          "location": {
+            "enum": [
+              "hd",
+              "ct",
+              "lt",
+              "rt",
+              "la",
+              "ra",
+              "ll",
+              "rl",
+              "front",
+              "left",
+              "right",
+              "turret"
+            ]
+          },
+          "offsetPx": {
+            "$ref": "#/$defs/point"
+          }
+        }
+      }
+    },
+    "ammo": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "tons"],
+        "properties": {
+          "type": {
+            "enum": ["ballistic", "lrm", "srm", "streak_srm"]
+          },
+          "forWeapon": {
+            "type": "string"
+          },
+          "tons": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tech": {
+      "enum": ["common", "clan", "is"]
+    },
+    "tonnage200": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200
+    },
+    "tonnage100": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "height": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "heightGapPx": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "speed": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 250
+    },
+    "jumpJets": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "armor": {
+      "type": "number",
+      "minimum": 0
+    },
+    "structure": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "collisionRadiusPx": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "collisionHeightPx": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "cockpitOffsetPx": {
+      "$ref": "#/$defs/point"
+    },
+    "mech": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "variant",
+        "image",
+        "tech",
+        "tonnage",
+        "height",
+        "speed",
+        "structure",
+        "collisionRadiusPx",
+        "collisionHeightPx",
+        "cockpitOffsetPx"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "variant": {
+          "$ref": "#/$defs/variant"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "tech": {
+          "$ref": "#/$defs/tech"
+        },
+        "tonnage": {
+          "$ref": "#/$defs/tonnage200"
+        },
+        "height": {
+          "$ref": "#/$defs/height"
+        },
+        "heightGapPx": {
+          "$ref": "#/$defs/heightGapPx"
+        },
+        "speed": {
+          "$ref": "#/$defs/speed"
+        },
+        "jumpJets": {
+          "$ref": "#/$defs/jumpJets"
+        },
+        "armor": {
+          "$ref": "#/$defs/armor"
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "collisionRadiusPx": {
+          "$ref": "#/$defs/collisionRadiusPx"
+        },
+        "collisionHeightPx": {
+          "$ref": "#/$defs/collisionHeightPx"
+        },
+        "cockpitOffsetPx": {
+          "$ref": "#/$defs/cockpitOffsetPx"
+        },
+        "heatSinks": {
+          "$ref": "#/$defs/heatSinks"
+        },
+        "armament": {
+          "$ref": "#/$defs/armament"
+        },
+        "ammo": {
+          "$ref": "#/$defs/ammo"
+        }
+      }
+    },
+    "vehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "variant",
+        "image",
+        "tech",
+        "tonnage",
+        "height",
+        "speed",
+        "structure",
+        "collisionRadiusPx",
+        "collisionHeightPx",
+        "cockpitOffsetPx"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "variant": {
+          "$ref": "#/$defs/variant"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "imageSheet": {
+          "$ref": "#/$defs/imageSheet"
+        },
+        "tech": {
+          "$ref": "#/$defs/tech"
+        },
+        "tonnage": {
+          "$ref": "#/$defs/tonnage200"
+        },
+        "height": {
+          "$ref": "#/$defs/height"
+        },
+        "heightGapPx": {
+          "$ref": "#/$defs/heightGapPx"
+        },
+        "speed": {
+          "$ref": "#/$defs/speed"
+        },
+        "armor": {
+          "$ref": "#/$defs/armor"
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "collisionRadiusPx": {
+          "$ref": "#/$defs/collisionRadiusPx"
+        },
+        "collisionHeightPx": {
+          "$ref": "#/$defs/collisionHeightPx"
+        },
+        "cockpitOffsetPx": {
+          "$ref": "#/$defs/cockpitOffsetPx"
+        },
+        "heatSinks": {
+          "$ref": "#/$defs/heatSinks"
+        },
+        "armament": {
+          "$ref": "#/$defs/armament"
+        },
+        "ammo": {
+          "$ref": "#/$defs/ammo"
+        }
+      }
+    },
+    "vtol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "variant",
+        "image",
+        "tech",
+        "tonnage",
+        "height",
+        "speed",
+        "structure",
+        "collisionRadiusPx",
+        "collisionHeightPx",
+        "cockpitOffsetPx"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "variant": {
+          "$ref": "#/$defs/variant"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "imageSheet": {
+          "$ref": "#/$defs/imageSheet"
+        },
+        "tech": {
+          "$ref": "#/$defs/tech"
+        },
+        "tonnage": {
+          "$ref": "#/$defs/tonnage100"
+        },
+        "height": {
+          "$ref": "#/$defs/height"
+        },
+        "heightGapPx": {
+          "$ref": "#/$defs/heightGapPx"
+        },
+        "speed": {
+          "$ref": "#/$defs/speed"
+        },
+        "armor": {
+          "$ref": "#/$defs/armor"
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "collisionRadiusPx": {
+          "$ref": "#/$defs/collisionRadiusPx"
+        },
+        "collisionHeightPx": {
+          "$ref": "#/$defs/collisionHeightPx"
+        },
+        "cockpitOffsetPx": {
+          "$ref": "#/$defs/cockpitOffsetPx"
+        },
+        "heatSinks": {
+          "$ref": "#/$defs/heatSinks"
+        },
+        "armament": {
+          "$ref": "#/$defs/armament"
+        },
+        "ammo": {
+          "$ref": "#/$defs/ammo"
+        }
+      }
+    },
+    "infantry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "variant",
+        "image",
+        "tech",
+        "height",
+        "speed",
+        "structure",
+        "collisionRadiusPx",
+        "collisionHeightPx",
+        "cockpitOffsetPx"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "variant": {
+          "$ref": "#/$defs/variant"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "imageSheet": {
+          "$ref": "#/$defs/imageSheet"
+        },
+        "tech": {
+          "$ref": "#/$defs/tech"
+        },
+        "height": {
+          "$ref": "#/$defs/height"
+        },
+        "heightGapPx": {
+          "$ref": "#/$defs/heightGapPx"
+        },
+        "speed": {
+          "$ref": "#/$defs/speed"
+        },
+        "jumpJets": {
+          "$ref": "#/$defs/jumpJets"
+        },
+        "armor": {
+          "$ref": "#/$defs/armor"
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "collisionRadiusPx": {
+          "$ref": "#/$defs/collisionRadiusPx"
+        },
+        "collisionHeightPx": {
+          "$ref": "#/$defs/collisionHeightPx"
+        },
+        "cockpitOffsetPx": {
+          "$ref": "#/$defs/cockpitOffsetPx"
+        },
+        "armament": {
+          "$ref": "#/$defs/armament"
+        },
+        "ammo": {
+          "$ref": "#/$defs/ammo"
+        }
+      }
+    },
+    "emplacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "variant",
+        "image",
+        "tech",
+        "height",
+        "structure",
+        "collisionRadiusPx",
+        "collisionHeightPx",
+        "cockpitOffsetPx"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "variant": {
+          "$ref": "#/$defs/variant"
+        },
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "imageSheet": {
+          "$ref": "#/$defs/imageSheet"
+        },
+        "tech": {
+          "$ref": "#/$defs/tech"
+        },
+        "height": {
+          "$ref": "#/$defs/height"
+        },
+        "heightGapPx": {
+          "$ref": "#/$defs/heightGapPx"
+        },
+        "armor": {
+          "$ref": "#/$defs/armor"
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        },
+        "collisionRadiusPx": {
+          "$ref": "#/$defs/collisionRadiusPx"
+        },
+        "collisionHeightPx": {
+          "$ref": "#/$defs/collisionHeightPx"
+        },
+        "cockpitOffsetPx": {
+          "$ref": "#/$defs/cockpitOffsetPx"
+        },
+        "heatSinks": {
+          "$ref": "#/$defs/heatSinks"
+        },
+        "armament": {
+          "$ref": "#/$defs/armament"
+        },
+        "ammo": {
+          "$ref": "#/$defs/ammo"
+        }
+      }
+    }
+  }
+}
