@@ -1,102 +1,47 @@
-title: "Trial by Day"
+# yaml-language-server: $schema=../schemas/mission-schema.json
+title: "Training Day"
 briefing: |
-  A call to trial during the day.
-
-  Justice by combat.
+  Scout the Nav points and eliminate all enemy contacts.
 map: "proving_grounds"
 dropZone:
-  position: [31.5, 3.5]
-  heading: 45
-  powerStatus: 1
+  position: [150,200]
+  heading: 30
+  powerStatus: 0
 objectives:
   destroy:
     - all: true
+  nav:
+    visit:
+      - name: "Alpha"
+      - name: "Bravo"
+      - name: "Charlie"
+    dustoff:
+      - name: "Zulu"
 navPoints: # https://en.wikipedia.org/wiki/NATO_phonetic_alphabet
   - name: "Alpha"
-    position: [10, 50]
+    position: [175,240]
   - name: "Bravo"
-    position: [60, 50]
+    position: [250,250]
   - name: "Charlie"
-    position: [60, 10]
+    position: [350,165]
+  - name: "Zulu"
+    position: [400,125]
 teams:
   0:
     camo: "jade_falcon_gamma.png"
   -1:
     camo: "wolf_beta_2nd_assault.png"
 mechs:
-  # - unit: "jenner_iic"
-  #   position: [80, 20]
-  - unit: "warhawk_prime"
-    position: [83, 24]
-  - unit: "executioner_prime"
-    position: [87, 22]
-  # - unit: "nova_prime"
-  #   position: [79, 33]
-  #   patrolPath: [[19, 23], [19, 15], [2, 15], [2, 23], [19, 23]]
+  # Patrolling landing strip and air control tower
   - unit: "adder_prime"
-    position: [72, 31]
-    patrolPath: [[18, 21], [18, 16], [3, 16], [3, 21], [18, 21]]
-  - unit: "timber_wolf_prime"
-    position: [85, 35]
-    patrolPath: [[19, 23], [19, 15], [2, 15], [2, 23], [19, 23]]
+    position: [250,272]
+    patrolPath: [[250,272],[225,272],[235,287],[255,287]]
 vehicles:
-  # - unit: "srm_carrier"
-  #   position: [32, 20]
-  #   team: -1
-  # - unit: "srm_carrier"
-  #   position: [35, 18]
-  #   team: -1
 vtols:
-  # - unit: "donar"
-  #   position: [33, 55]
-  #   zPosition: 3.0
-  #   team: -1
-  # - unit: "donar"
-  #   position: [37, 57]
-  #   zPosition: 3.0
-  #   team: -1
-  # - unit: "donar"
-  #   position: [34, 56]
-  #   zPosition: 3.0
-  #   team: -1
-  # - unit: "donar"
-  #   position: [36, 58]
-  #   zPosition: 3.0
-  #   team: -1
-  # - unit: "donar"
-  #   position: [33, 35]
-  #   zPosition: 3.0
-  #   team: -1
-  # - unit: "donar"
-  #   position: [37, 37]
-  #   zPosition: 3.0
-  #   team: -1
-  # - unit: "donar"
-  #   position: [34, 36]
-  #   zPosition: 3.0
-  #   team: -1
-  # - unit: "donar"
-  #   position: [34, 38]
-  #   zPosition: 3.0
-  #   team: -1
+  # At VTOL landing pad
+  - unit: "donar"
+    position: [380,180]
+    patrolPath: [[380,180]]
+    zPosition: 2.0
 infantry:
-  # - unit: "heavy_foot"
-  #   position: [34, 19]
-  #   team: -1
-  # - unit: "heavy_foot"
-  #   position: [34, 18]
-  #   patrolPath: [[12, 14], [9, 14], [12, 14]]
-  #   team: -1
 emplacements:
-  - unit: "lrm_tower"
-    position: [32, 21]
-    team: -1
-  - unit: "sniper_tower"
-    position: [32, 25]
-    team: -1
-  - unit: "sniper_tower"
-    position: [32, 14]
-    team: -1
-  - unit: "lrm_tower"
-    position: [32, 10]
-    team: -1

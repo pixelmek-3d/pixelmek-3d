@@ -691,8 +691,12 @@ func (g *Game) zoomOut() {
 	g.camera.SetPitchAngle(g.player.Pitch())
 }
 
+func (g *Game) zoomed() bool {
+	return g.camera.FovDepth() == g.zoomFovDepth
+}
+
 func (g *Game) zoomToggle() {
-	if g.camera.FovDepth() != g.zoomFovDepth {
+	if !g.zoomed() {
 		g.zoomIn()
 	} else {
 		g.zoomOut()

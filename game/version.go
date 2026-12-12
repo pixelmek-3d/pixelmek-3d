@@ -1,3 +1,3 @@
 package game
 
-var Version = "dev"
+var Version = "v0.0.0-dev+local"

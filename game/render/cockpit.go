@@ -24,6 +24,7 @@ type CockpitRenderOptions struct {
 	StrideStompDir   model.StrideStomp
 	DeltaCameraAngle float64
 	DeltaCameraPitch float64
+	CameraZoomed     bool
 }
 
 func init() {
@@ -113,12 +114,17 @@ func (c Cockpit) getRenderPaths(geoM ebiten.GeoM) map[color.Color]*vector.Path {
 func DrawCockpit(screen *ebiten.Image, cockpit Cockpit, opts CockpitRenderOptions) {
 	w, h := screen.Bounds().Dx(), screen.Bounds().Dy()
 
+	scale := cockpitScale
+	if opts.CameraZoomed {
+		scale *= 1.2
+	}
+
 	// scale from given vector bounds to actual resolution
 	geoM := ebiten.GeoM{}
-	geoM.Scale(cockpitScale*float64(w)/float64(cockpit.vectorBounds.Dx()), cockpitScale*float64(h)/float64(cockpit.vectorBounds.Dy()))
+	geoM.Scale(scale*float64(w)/float64(cockpit.vectorBounds.Dx()), scale*float64(h)/float64(cockpit.vectorBounds.Dy()))
 
 	// translate to center since cockpit is overscaled to allow for movement without ending before screen edges
-	maxOffX, maxOffY := float64(w)*(cockpitScale-1)/2, float64(h)*(cockpitScale-1)/2
+	maxOffX, maxOffY := float64(w)*(scale-1)/2, float64(h)*(scale-1)/2
 	geoM.Translate(-maxOffX, -maxOffY)
 
 	// determine offsets to make it appear the cockpit is moving in relation to the camera
