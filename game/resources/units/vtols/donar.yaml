@@ -7,7 +7,7 @@ image: attack_chopper.png
 imageSheet:
   columns: 1
   rows: 4
-  animationRate: 4
+  animationRate: 0
   angleFacingRow:
     0: 0
     60: 1

@@ -8,7 +8,7 @@ imageSheet:
   columns: 1
   rows: 4
   staticIndex: 3
-  animationRate: 4
+  animationRate: 0
   angleFacingRow:
     0: 0
     90: 1
