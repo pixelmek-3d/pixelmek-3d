@@ -99,7 +99,7 @@ type ModelVTOLResource struct {
 	Structure         float64                  `yaml:"structure" validate:"gt=0"`
 	CollisionPxRadius int                      `yaml:"collisionRadiusPx" validate:"gt=0"`
 	CollisionPxHeight int                      `yaml:"collisionHeightPx" validate:"gt=0"`
-	CockpitPxOffset   [2]int                   `yaml:"cockpitOffsetPx" validate:"required"`
+	CockpitPxOffset   [2]int                   `yaml:"cockpitOffsetPx"`
 	HeatSinks         *ModelResourceHeatSinks  `yaml:"heatSinks"`
 	Armament          []*ModelResourceArmament `yaml:"armament"`
 	Ammo              []*ModelResourceAmmo     `yaml:"ammo"`

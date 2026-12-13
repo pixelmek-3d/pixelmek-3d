@@ -560,8 +560,12 @@ func (n *AIGunnery) IdealWeaponsRange() (min, max float64) {
 		min += (dps * lower)
 		max += (dps * upper)
 	}
-	min /= dpsTotal
-	max /= dpsTotal
+	if min > 0 {
+		min /= dpsTotal
+	}
+	if max > 0 {
+		max /= dpsTotal
+	}
 	return
 }
 
