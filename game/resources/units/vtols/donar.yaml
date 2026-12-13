@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
 ---
 # https://www.sarna.net/wiki/Donar
 # https://github.com/MegaMek/megamek/blob/master/megamek/data/mechfiles/vehicles/3060u/Donar%20Assault%20Helicopter.blk

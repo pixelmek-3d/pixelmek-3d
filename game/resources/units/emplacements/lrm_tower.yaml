@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
 ---
 name: LRM Tower Turret
 variant: Turret-LRM

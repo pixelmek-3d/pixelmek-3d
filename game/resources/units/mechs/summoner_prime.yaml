@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
 ---
 # https://www.sarna.net/wiki/Summoner_(Thor)
 name: Summoner

@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../schemas/mission-schema.json
+---
 title: "Training Day"
 briefing: |
   Scout the Nav points and eliminate all enemy contacts.
 map: "proving_grounds"
 dropZone:
-  position: [150,200]
+  position: [350,165]
   heading: 30
   powerStatus: 0
 objectives:
@@ -39,9 +40,9 @@ mechs:
 vehicles:
 vtols:
   # At VTOL landing pad
-  - unit: "donar"
+  - unit: "_grounded_jagatai"
     position: [380,180]
     patrolPath: [[380,180]]
-    zPosition: 2.0
+    zPosition: 0
 infantry:
 emplacements:

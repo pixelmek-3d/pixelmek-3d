@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/weapon-schema.json
 ---
 # https://www.sarna.net/wiki/LB_2-X_AC
 name: LB 2-X AC
