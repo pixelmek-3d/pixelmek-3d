@@ -776,6 +776,8 @@ func (g *Game) drawRadar(hudOpts *render.DrawHudOptions) {
 
 		unitIsFriendly := g.IsFriendly(g.player, entity)
 		unitIsTarget := camTarget == entity
+		unitIsInactive := unit.PowerConditions() != nil && unit.PowerConditions().Inactive
+
 		unitDistance := unitLine.Distance()
 		if unitDistance > maxDistanceUnits {
 			if unitIsTarget {
@@ -815,6 +817,7 @@ func (g *Game) drawRadar(hudOpts *render.DrawHudOptions) {
 			TurretHeading: relTurretHeading,
 			IsTarget:      unitIsTarget,
 			IsFriendly:    unitIsFriendly,
+			IsInactive:    unitIsInactive,
 		}
 
 		radarBlips = append(radarBlips, blip)

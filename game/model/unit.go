@@ -51,6 +51,8 @@ const (
 
 // UnitPowerConditions defines optional conditions for when unit powers on instead of mission start
 type UnitPowerConditions struct {
+	// Inactive if true the unit will never power on
+	Inactive bool `yaml:"inactive"`
 	// MissionTimeElapsed is the number of seconds since the mission started to trigger power on
 	MissionTimeElapsed int `yaml:"timeElapsed"`
 	// PlayerDistance is the distance from the player to trigger power on
@@ -358,7 +360,7 @@ func (e *UnitModel) PowerConditions() *UnitPowerConditions {
 }
 func (e *UnitModel) SetPowerConditions(powerConditions UnitPowerConditions) {
 	cpConditions := powerConditions
-	if cpConditions.MissionTimeElapsed == 0 && cpConditions.PlayerDistance == 0 &&
+	if !cpConditions.Inactive && cpConditions.MissionTimeElapsed == 0 && cpConditions.PlayerDistance == 0 &&
 		len(cpConditions.NavPointVisited) == 0 && len(cpConditions.MissionUnitDestroyed) == 0 {
 		// unset power conditions if there are none to set
 		e.powerConditions = nil

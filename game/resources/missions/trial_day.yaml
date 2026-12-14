@@ -34,15 +34,31 @@ teams:
     camo: "wolf_beta_2nd_assault.png"
 mechs:
   # Patrolling landing strip and air control tower
-  - unit: "adder_prime"
+  - unit: "adder_b"
     position: [250,272]
     patrolPath: [[250,272],[225,272],[235,287],[255,287]]
 vehicles:
 vtols:
-  # At VTOL landing pad
+  # At VTOL landing pads
+  - unit: "_grounded_jagatai"
+    position: [370,190]
+    zPosition: 0
+    powerConditions:
+      inactive: true
+  - unit: "_grounded_jagatai"
+    position: [390,190]
+    zPosition: 0
+    powerConditions:
+      inactive: true
   - unit: "_grounded_jagatai"
     position: [380,180]
-    patrolPath: [[380,180]]
     zPosition: 0
+    powerConditions:
+      inactive: true
+  - unit: "_grounded_jagatai"
+    position: [380,200]
+    zPosition: 0
+    powerConditions:
+      inactive: true
 infantry:
 emplacements:

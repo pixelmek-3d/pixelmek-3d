@@ -201,6 +201,10 @@ func NewAIHandler(g *Game) *AIHandler {
 	aiHandler.initiative = NewAIInitiative(aiHandler)
 
 	for _, u := range units {
+		if u.PowerConditions() != nil && u.PowerConditions().Inactive {
+			// do not attach AI to inactive units
+			continue
+		}
 		aiHandler.NewUnitAI(u)
 	}
 	if len(units) > 0 {

@@ -377,6 +377,9 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "inactive": {
+          "type": "boolean"
+        },
         "timeElapsed": {
           "type": "integer"
         },

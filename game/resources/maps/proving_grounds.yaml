@@ -205,7 +205,7 @@ flooring:
       rects:
         # Dropship landing strip
         - [[150,255],[250,270]]
-        # VTOL "landing pads"
+        # VTOL landing pads
         - [[367,187],[373,193]]
         - [[387,187],[393,193]]
         - [[377,177],[383,183]]
