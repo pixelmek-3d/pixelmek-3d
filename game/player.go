@@ -285,10 +285,6 @@ func (g *Game) SetPlayerUnit(unit model.Unit) {
 
 	case *model.VTOL:
 		unitSprite = g.CreateUnitSprite(unit, opts).(*sprites.VTOLSprite).Sprite
-		if pZ < unit.CollisionHeight() {
-			// for VTOL, adjust Z position to not be stuck in the ground
-			pZ = unit.CollisionHeight()
-		}
 
 	case *model.Infantry:
 		unitSprite = g.CreateUnitSprite(unit, opts).(*sprites.InfantrySprite).Sprite

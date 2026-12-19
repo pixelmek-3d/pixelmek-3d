@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
+---
+# https://www.sarna.net/wiki/Donar
+name: Donar (Grounded)
+variant: VTOL-Grounded
+image: attack_chopper.png
+imageSheet:
+  columns: 1
+  rows: 4
+  animationRate: 0
+  angleFacingRow:
+    0: 0
+    60: 1
+    140: 1
+    180: 3
+    220: 2
+    300: 2
+tech: clan
+tonnage: 21
+height: 5
+heightGapPx: 1
+speed: 0.0000000001
+armor: 30
+structure: 15
+collisionRadiusPx: 21
+collisionHeightPx: 26
+cockpitOffsetPx: [0, -2]
+heatSinks:
+  quantity: 10
+  type: double
+armament: []
+ammo: []

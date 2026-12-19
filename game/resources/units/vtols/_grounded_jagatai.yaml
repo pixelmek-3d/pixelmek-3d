@@ -20,11 +20,11 @@ imageSheet:
     315: 1
 tech: clan
 tonnage: 70
-height: 20
-heightGapPx: 25
+height: 8
+heightGapPx: 1
 speed: 0.0000000001
-armor: 15
-structure: 10
+armor: 65
+structure: 7
 collisionRadiusPx: 29
 collisionHeightPx: 26
 cockpitOffsetPx: [0, 0]

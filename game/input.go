@@ -725,27 +725,6 @@ func (h *InputHandler) handleDebugInput() {
 	ctrl_test := ebiten.IsKeyPressed(ebiten.KeyControl)
 	alt_test := ebiten.IsKeyPressed(ebiten.KeyAlt)
 
-	if ebiten.IsMouseButtonPressed(ebiten.MouseButtonMiddle) {
-		// TESTING purposes only
-		switch {
-		case ctrl_test && alt_test:
-			destroyEntity(g.player)
-
-		case ctrl_test:
-			target := model.EntityUnit(g.player.Target())
-			if target != nil {
-				destroyEntity(target)
-			}
-
-		case alt_test:
-			target := model.EntityUnit(g.player.Target())
-			if target != nil && target.JumpJets() > 0 {
-				target.SetJumpJetsActive(true)
-				target.SetTargetVelocityZ(0.05)
-			}
-		}
-	}
-
 	if ctrl_test && alt_test && h.ActionIsJustPressed(ActionCameraCycle) {
 		// debug only: start/stop CPU profiler
 		if debugProfCPU {

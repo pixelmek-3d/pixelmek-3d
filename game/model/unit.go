@@ -459,7 +459,15 @@ func (e *UnitModel) PosZ() float64 {
 }
 
 func (e *UnitModel) SetPosZ(posZ float64) {
-	e.positionZ = posZ
+	// set Z position without allowing the unit's collision box to go below 0 based on its anchor
+	switch e.anchor {
+	case raycaster.AnchorBottom:
+		e.positionZ = math.Max(posZ, 0)
+	case raycaster.AnchorCenter:
+		e.positionZ = math.Max(posZ, e.collisionHeight/2)
+	case raycaster.AnchorTop:
+		e.positionZ = math.Max(posZ, e.collisionHeight)
+	}
 }
 
 func (e *UnitModel) Anchor() raycaster.SpriteAnchor {
