@@ -1,9 +1,11 @@
+# yaml-language-server: $schema=../schemas/mission-schema.json
+---
 title: "Debug"
 briefing: |
   A mission to debug things.
 
   And do stuff.
-map: "debug_land"
+map: "_debug_land"
 music: "icy_wastes.mp3"
 floorBox: # test sim flooring
   fromRGB: [0, 220, 211] # teal

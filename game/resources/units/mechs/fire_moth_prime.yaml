@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
 ---
 # https://www.sarna.net/wiki/Fire_Moth_(Dasher)
 name: Fire Moth

@@ -168,6 +168,18 @@ func (s *GameScene) Draw(screen *ebiten.Image) {
 	// Render raycast scene
 	g.camera.Draw(g.rayScreen)
 
+	// draw cockpit on raycast scene
+	if g.renderCockpit && g.player.ejectionPod == nil {
+		opts := render.CockpitRenderOptions{
+			StrideZ:          g.player.strideZ,
+			StrideStompDir:   g.player.strideStompDir,
+			DeltaCameraAngle: model.AngleDistance(g.player.TurretAngle(), g.player.cameraAngle),
+			DeltaCameraPitch: model.AngleDistance(g.player.Pitch(), g.player.cameraPitch),
+			CameraZoomed:     g.zoomed(),
+		}
+		render.DrawCockpit(g.rayScreen, render.DefaultCockpit, opts)
+	}
+
 	// Draw raycast scene on render scene, scaled as needed
 	if g.renderScale == 1 {
 		g.renderScreen = g.rayScreen
@@ -176,17 +188,6 @@ func (s *GameScene) Draw(screen *ebiten.Image) {
 		rayOp.Filter = ebiten.FilterNearest
 		rayOp.GeoM.Scale(1/g.renderScale, 1/g.renderScale)
 		g.renderScreen.DrawImage(g.rayScreen, rayOp)
-	}
-
-	// draw cockpit on render scene
-	if g.renderCockpit && g.player.ejectionPod == nil {
-		opts := render.CockpitRenderOptions{
-			StrideZ:          g.player.strideZ,
-			StrideStompDir:   g.player.strideStompDir,
-			DeltaCameraAngle: model.AngleDistance(g.player.TurretAngle(), g.player.cameraAngle),
-			DeltaCameraPitch: model.AngleDistance(g.player.Pitch(), g.player.cameraPitch),
-		}
-		render.DrawCockpit(g.renderScreen, render.DefaultCockpit, opts)
 	}
 
 	if g.crtShader || g.lightAmpEngaged || g.player.ejectionPod != nil {

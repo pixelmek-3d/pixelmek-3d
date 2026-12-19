@@ -52,6 +52,7 @@ type RadarBlip struct {
 	Distance      float64
 	IsTarget      bool
 	IsFriendly    bool
+	IsInactive    bool
 }
 
 // RadarPing represents transient, unknown and untargettable contacts on the radar
@@ -326,13 +327,15 @@ func (r *Radar) Draw(bounds image.Rectangle, hudOpts *DrawHudOptions) {
 			tColor := color.NRGBA{R: bColor.R, G: bColor.G, B: bColor.B, A: tAlpha}
 			vector.FillRect(screen, float32(bLine.X2-6), float32(bLine.Y2-6), 12, 12, tColor, false) // TODO: calculate thickness based on image size
 
-			hLine := geom.LineFromAngle(bLine.X2, bLine.Y2, radarHeading, 10)
-			vector.StrokeLine(screen, float32(hLine.X1), float32(hLine.Y1), float32(hLine.X2), float32(hLine.Y2), 3, bColor, false)
+			if !blip.IsInactive {
+				hLine := geom.LineFromAngle(bLine.X2, bLine.Y2, radarHeading, 10)
+				vector.StrokeLine(screen, float32(hLine.X1), float32(hLine.Y1), float32(hLine.X2), float32(hLine.Y2), 3, bColor, false)
 
-			// only draw turret heading for current target
-			thLine := geom.LineFromAngle(bLine.X2, bLine.Y2, radarTurretHeading, 6)
-			vector.StrokeLine(screen, float32(thLine.X1), float32(thLine.Y1), float32(thLine.X2), float32(thLine.Y2), 2, bColor, false)
-		} else {
+				// only draw turret heading for current target
+				thLine := geom.LineFromAngle(bLine.X2, bLine.Y2, radarTurretHeading, 6)
+				vector.StrokeLine(screen, float32(thLine.X1), float32(thLine.Y1), float32(thLine.X2), float32(thLine.Y2), 2, bColor, false)
+			}
+		} else if !blip.IsInactive {
 			hLine := geom.LineFromAngle(bLine.X2, bLine.Y2, radarHeading, 8)
 			vector.StrokeLine(screen, float32(hLine.X1), float32(hLine.Y1), float32(hLine.X2), float32(hLine.Y2), 2, bColor, false)
 		}

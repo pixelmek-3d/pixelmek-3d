@@ -201,6 +201,10 @@ func NewAIHandler(g *Game) *AIHandler {
 	aiHandler.initiative = NewAIInitiative(aiHandler)
 
 	for _, u := range units {
+		if u.PowerConditions() != nil && u.PowerConditions().Inactive {
+			// do not attach AI to inactive units
+			continue
+		}
 		aiHandler.NewUnitAI(u)
 	}
 	if len(units) > 0 {
@@ -560,8 +564,12 @@ func (n *AIGunnery) IdealWeaponsRange() (min, max float64) {
 		min += (dps * lower)
 		max += (dps * upper)
 	}
-	min /= dpsTotal
-	max /= dpsTotal
+	if min > 0 {
+		min /= dpsTotal
+	}
+	if max > 0 {
+		max /= dpsTotal
+	}
 	return
 }
 

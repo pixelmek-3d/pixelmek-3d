@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/weapon-schema.json
 ---
 # https://www.sarna.net/wiki/Extended_Range_Particle_Projector_Cannon
 name: ER Particle Projector Cannon

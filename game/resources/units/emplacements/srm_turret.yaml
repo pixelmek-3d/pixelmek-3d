@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
 ---
 name: SRM Turret
 variant: Turret-SRM
@@ -6,14 +7,13 @@ imageSheet:
   columns: 1
   rows: 4
   staticIndex: 3
-  animationRate: 4
+  animationRate: 0
   angleFacingRow:
     0: 0
     90: 1
     180: 2
     270: 3
 tech: clan
-tonnage: 30
 height: 9
 heightGapPx: 6
 armor: 30

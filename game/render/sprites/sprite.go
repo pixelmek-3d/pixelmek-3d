@@ -325,42 +325,18 @@ func (s *Sprite) Update(camPos *geom.Vector2) {
 	s.updateIllumination()
 
 	if s.animationRate <= 0 {
+		if len(s.texFacingMap) > 1 && camPos != nil {
+			// update facing of sprite relative to camera and sprite angle
+			s.texNum, _ = s.getCameraFacingTextureIndexRange(camPos)
+		}
 		return
 	}
 
 	if s.animCounter >= s.animationRate {
-		minTexNum := 0
-		maxTexNum := s.lenTex - 1
-
-		if len(s.texFacingMap) > 1 && camPos != nil {
-			// use facing from camera position to determine min/max texNum in texFacingMap
-			// to update facing of sprite relative to camera and sprite angle
-			texRow := 0
-
-			// calculate angle from sprite relative to camera position by getting angle of line between them
-			var facingAngle float64
-			if s.camFacingOverride != nil {
-				facingAngle = s.camFacingOverride.angle
-			} else {
-				lineToCam := geom.Line{X1: s.Pos().X, Y1: s.Pos().Y, X2: camPos.X, Y2: camPos.Y}
-				facingAngle = lineToCam.Angle() - s.Heading()
-			}
-
-			if facingAngle < 0 {
-				// convert to positive angle needed to determine facing index to use
-				facingAngle += geom.Pi2
-			}
-			facingKeyAngle := s.getTextureFacingKeyForAngle(facingAngle)
-			if texFacingValue, ok := s.texFacingMap[facingKeyAngle]; ok {
-				texRow = texFacingValue
-			}
-
-			minTexNum = texRow * s.columns
-			maxTexNum = texRow*s.columns + s.columns - 1
-		}
+		// update facing of sprite relative to camera and sprite angle
+		minTexNum, maxTexNum := s.getCameraFacingTextureIndexRange(camPos)
 
 		s.animCounter = 0
-
 		if s.animReversed {
 			s.texNum -= 1
 			if s.texNum > maxTexNum || s.texNum < minTexNum {
@@ -377,4 +353,37 @@ func (s *Sprite) Update(camPos *geom.Vector2) {
 	} else {
 		s.animCounter++
 	}
+}
+
+// getCameraFacingTextureIndexRange uses facing from camera position to determine min/max texNum
+// in texFacingMap used to update facing of sprite relative to camera and sprite angle
+func (s *Sprite) getCameraFacingTextureIndexRange(camPos *geom.Vector2) (minTexNum int, maxTexNum int) {
+	minTexNum, maxTexNum = 0, s.lenTex-1
+	if len(s.texFacingMap) == 0 || camPos == nil {
+		return minTexNum, maxTexNum
+	}
+	//
+	texRow := 0
+
+	// calculate angle from sprite relative to camera position by getting angle of line between them
+	var facingAngle float64
+	if s.camFacingOverride != nil {
+		facingAngle = s.camFacingOverride.angle
+	} else {
+		lineToCam := geom.Line{X1: s.Pos().X, Y1: s.Pos().Y, X2: camPos.X, Y2: camPos.Y}
+		facingAngle = lineToCam.Angle() - s.Heading()
+	}
+
+	if facingAngle < 0 {
+		// convert to positive angle needed to determine facing index to use
+		facingAngle += geom.Pi2
+	}
+	facingKeyAngle := s.getTextureFacingKeyForAngle(facingAngle)
+	if texFacingValue, ok := s.texFacingMap[facingKeyAngle]; ok {
+		texRow = texFacingValue
+	}
+
+	minTexNum = texRow * s.columns
+	maxTexNum = texRow*s.columns + s.columns - 1
+	return minTexNum, maxTexNum
 }

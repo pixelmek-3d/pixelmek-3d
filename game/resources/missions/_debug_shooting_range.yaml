@@ -1,7 +1,8 @@
-title: "Debug"
+# yaml-language-server: $schema=../schemas/mission-schema.json
+title: "Debug Shooting Range"
 briefing: |
   A mission to debug and shoot things.
-map: "debug_land"
+map: "_debug_land"
 music: "icy_wastes.mp3"
 dropZone:
   position: [40, 60]

@@ -198,8 +198,8 @@ func missionMenuSelectionContainer(m *MissionMenu) widget.PreferredSizeLocateabl
 	// TODO: add entry for random mission
 
 	for _, missionFile := range missionList {
-		if !g.debug && strings.HasPrefix(strings.ToLower(missionFile), "debug") {
-			// only show debug prefixed missions in debug mode
+		if !g.debug && strings.HasPrefix(missionFile, "_") {
+			// only show underscore prefixed missions in debug mode
 			continue
 		}
 		missionPage := missionSelectionPage(m, missionFile)
@@ -291,7 +291,14 @@ func (p *missionMenuPageContainer) setPage(page *missionMenuPage) {
 
 func missionSelectionPage(_ *MissionMenu, missionFile string) *missionMenuPage {
 	// create page stub container, not loading mission data until it is selected
-	titleStr := strings.ToTitle(strings.ReplaceAll(strings.TrimSuffix(missionFile, ".yaml"), "_", " "))
+	missionName := strings.TrimSuffix(missionFile, ".yaml")
+	if strings.HasPrefix(missionFile, "_") {
+		//  underscore prefix will be replaced with "~" to indicate they are only visible in debug mode
+		missionName = strings.Replace(missionName, "_", "~", 1)
+	}
+	missionName = strings.ReplaceAll(missionName, "_", " ")
+
+	titleStr := strings.ToTitle(missionName)
 	page := &missionMenuPage{
 		title:       titleStr,
 		missionFile: missionFile,

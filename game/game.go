@@ -691,8 +691,12 @@ func (g *Game) zoomOut() {
 	g.camera.SetPitchAngle(g.player.Pitch())
 }
 
+func (g *Game) zoomed() bool {
+	return g.camera.FovDepth() == g.zoomFovDepth
+}
+
 func (g *Game) zoomToggle() {
-	if g.camera.FovDepth() != g.zoomFovDepth {
+	if !g.zoomed() {
 		g.zoomIn()
 	} else {
 		g.zoomOut()
@@ -774,7 +778,8 @@ func (g *Game) IsTargetableAtDistance(source, target model.Unit, distance float6
 	if target == nil || source.Powered() != model.POWER_ON {
 		return false
 	}
-	if target.Powered() != model.POWER_ON {
+	isTargetInactive := target.PowerConditions() != nil && target.PowerConditions().Inactive
+	if target.Powered() != model.POWER_ON && !isTargetInactive {
 		return distance <= 200/model.METERS_PER_UNIT
 	}
 	return distance <= 1000/model.METERS_PER_UNIT
