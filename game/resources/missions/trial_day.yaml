@@ -5,7 +5,7 @@ briefing: |
   Scout the Nav points and eliminate all enemy contacts.
 map: "proving_grounds"
 dropZone:
-  position: [350,165]
+  position: [340,130]
   heading: 30
   powerStatus: 0
 objectives:
@@ -14,19 +14,19 @@ objectives:
   nav:
     visit:
       - name: "Alpha"
-      - name: "Bravo"
-      - name: "Charlie"
+      - name: "Beta"
+      - name: "Gamma"
     dustoff:
-      - name: "Zulu"
-navPoints: # https://en.wikipedia.org/wiki/NATO_phonetic_alphabet
+      - name: "Zeta"
+navPoints:
   - name: "Alpha"
+    position: [360,170]
+  - name: "Beta"
+    position: [260,260]
+  - name: "Gamma"
     position: [175,240]
-  - name: "Bravo"
-    position: [250,250]
-  - name: "Charlie"
-    position: [350,165]
-  - name: "Zulu"
-    position: [400,125]
+  - name: "Zeta"
+    position: [160,220]
 teams:
   0:
     camo: "jade_falcon_gamma.png"
@@ -35,29 +35,64 @@ teams:
 mechs:
   # Patrolling landing strip and air control tower
   - unit: "adder_b"
-    position: [250,272]
-    patrolPath: [[250,272],[225,272],[235,287],[255,287]]
+    position: [300,250]
+    patrolPath: [[300,240],[275,220],[275,250],[290,230]]
 vehicles:
 vtols:
   # At VTOL landing pads
-  - unit: "_grounded_jagatai"
+  - unit: "_grounded_donar"
     position: [370,190]
     zPosition: 0
+    heading: -90
     powerConditions:
       inactive: true
-  - unit: "_grounded_jagatai"
+  - unit: "_grounded_donar"
     position: [390,190]
     zPosition: 0
+    heading: 90
     powerConditions:
       inactive: true
-  - unit: "_grounded_jagatai"
+  - unit: "_grounded_donar"
     position: [380,180]
     zPosition: 0
+    heading: 180
+    powerConditions:
+      inactive: true
+  - unit: "_grounded_donar"
+    position: [380,200]
+    zPosition: 0
+    heading: 0
+    powerConditions:
+      inactive: true
+  # At landing strip
+  - unit: "_grounded_jagatai"
+    position: [240,262.5]
+    zPosition: 0
+    heading: -90
     powerConditions:
       inactive: true
   - unit: "_grounded_jagatai"
-    position: [380,200]
+    position: [235,260]
     zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+  - unit: "_grounded_jagatai"
+    position: [235,265]
+    zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+  - unit: "_grounded_jagatai"
+    position: [230,257.5]
+    zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+  - unit: "_grounded_jagatai"
+    position: [230,267.5]
+    zPosition: 0
+    heading: -90
     powerConditions:
       inactive: true
 infantry:
