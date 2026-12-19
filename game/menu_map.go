@@ -285,16 +285,18 @@ func (p *mapMenuPageContainer) setPage(page *mapMenuPage) {
 
 func mapSelectionPage(_ *MapMenu, mapFile string) *mapMenuPage {
 	// create page stub container, not loading map data until it is selected
-	mapName := strings.TrimSuffix(mapFile, ".yaml")
+	mapTitle, err := model.MapName(mapFile)
+	if err != nil {
+		log.Error("Error loading map file: ", mapTitle)
+		log.Error(err)
+		mapTitle = "ERR:" + mapFile
+	}
 	if strings.HasPrefix(mapFile, "_") {
 		//  underscore prefix will be replaced with "~" to indicate they are only visible in debug mode
-		mapName = strings.Replace(mapName, "_", "~", 1)
+		mapTitle = "~" + mapTitle
 	}
-	mapName = strings.ReplaceAll(mapName, "_", " ")
-
-	titleStr := strings.ToTitle(mapName)
 	page := &mapMenuPage{
-		title:   titleStr,
+		title:   mapTitle,
 		mapFile: mapFile,
 		content: newPageContentContainer(),
 	}

@@ -291,16 +291,18 @@ func (p *missionMenuPageContainer) setPage(page *missionMenuPage) {
 
 func missionSelectionPage(_ *MissionMenu, missionFile string) *missionMenuPage {
 	// create page stub container, not loading mission data until it is selected
-	missionName := strings.TrimSuffix(missionFile, ".yaml")
+	missionTitle, err := model.MissionTitle(missionFile)
+	if err != nil {
+		log.Error("Error loading mission file: ", missionFile)
+		log.Error(err)
+		missionTitle = "ERR:" + missionFile
+	}
 	if strings.HasPrefix(missionFile, "_") {
 		//  underscore prefix will be replaced with "~" to indicate they are only visible in debug mode
-		missionName = strings.Replace(missionName, "_", "~", 1)
+		missionTitle = "~" + missionTitle
 	}
-	missionName = strings.ReplaceAll(missionName, "_", " ")
-
-	titleStr := strings.ToTitle(missionName)
 	page := &missionMenuPage{
-		title:       titleStr,
+		title:       missionTitle,
 		missionFile: missionFile,
 		content:     newPageContentContainer(),
 	}
