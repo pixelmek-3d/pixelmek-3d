@@ -194,7 +194,7 @@ func createMissionUnitModel[T model.MissionUnitModels](g *Game, unit model.Missi
 	u.SetTeam(unit.Team)
 	u.SetPos(&geom.Vector2{X: unit.Position[0], Y: unit.Position[1]})
 
-	rHeading := geom.Radians(unit.Heading)
+	rHeading := model.CardinalToAngle(unit.Heading)
 	u.SetHeading(rHeading)
 	u.SetTargetHeading(rHeading)
 	u.SetTurretAngle(rHeading)
@@ -239,7 +239,7 @@ func createMissionFlyingUnitModel[T model.MissionFlyingUnitModels](g *Game, unit
 	u.SetPos(&geom.Vector2{X: unit.Position[0], Y: unit.Position[1]})
 	u.SetPosZ(unit.ZPosition)
 
-	rHeading := geom.Radians(unit.Heading)
+	rHeading := model.CardinalToAngle(unit.Heading)
 	u.SetHeading(rHeading)
 	u.SetTargetHeading(rHeading)
 	u.SetTurretAngle(rHeading)
@@ -283,7 +283,7 @@ func createMissionStaticUnitModel[T model.MissionStaticUnitModels](g *Game, unit
 	u.SetTeam(unit.Team)
 	u.SetPos(&geom.Vector2{X: unit.Position[0], Y: unit.Position[1]})
 
-	rHeading := geom.Radians(unit.Heading)
+	rHeading := model.CardinalToAngle(unit.Heading)
 	u.SetHeading(rHeading)
 	u.SetTargetHeading(rHeading)
 	u.SetTurretAngle(rHeading)
