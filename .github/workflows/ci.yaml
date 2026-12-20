@@ -2,6 +2,8 @@
 name: Build/Release Executables
 
 on:
+  pull_request:
+    branches: [ "main" ]
   push:
     branches: [ "main" ]
     tags: ["v*.*.*"]
@@ -26,15 +28,25 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version: "${{ env.GO_VERSION }}"
+
       - name: Install dependencies
         shell: bash
         run: sudo apt-get update && sudo apt-get -y install libgl1-mesa-dev xorg-dev libasound2-dev
+
+      - name: Validate files
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          sudo apt-get -y install xvfb && \
+          xvfb-run -a go run . validate
+
       - name: Build Linux executable
         shell: bash
         run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d
+
       - name: Tar it up
         shell: bash
         run: tar -zcvf pixelmek-3d-linux.tar.gz pixelmek-3d LICENSE
+
       - name: Upload Linux executable
         uses: actions/upload-artifact@v7
         with:
@@ -43,6 +55,7 @@ jobs:
 
   build-macos:
     name: Build MacOS binary
+    if: ${{ github.event_name != 'pull_request' }}
     needs: set-version
     runs-on: macos-latest
     env:
@@ -53,12 +66,15 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version: "${{ env.GO_VERSION }}"
+
       - name: Build Mac executable
         shell: bash
         run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d
+
       - name: Tar it up
         shell: bash
         run: tar -zcvf pixelmek-3d-macos.tar.gz pixelmek-3d LICENSE
+
       - name: Upload Mac executable
         uses: actions/upload-artifact@v7
         with:
@@ -67,6 +83,7 @@ jobs:
 
   build-win:
     name: Build Windows binary
+    if: ${{ github.event_name != 'pull_request' }}
     needs: set-version
     runs-on: windows-latest
     env:
@@ -77,9 +94,11 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version: "${{ env.GO_VERSION }}"
+
       - name: Build Windows executable
         shell: bash
         run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d.exe
+
       - name: Upload Windows executable
         uses: actions/upload-artifact@v7
         with:
@@ -106,10 +125,11 @@ jobs:
           merge-multiple: true
       - name: Display downloaded artifacts
         run: ls -R
+
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          prerelease: true
+          prerelease: ${{ contains(github.ref, '-pre') }}
           generate_release_notes: true
           files: |
             pixelmek-3d.exe
