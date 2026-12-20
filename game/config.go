@@ -83,8 +83,8 @@ func (g *Game) initConfig() {
 
 	viper.SetDefault(CONFIG_KEY_SHOW_FPS, false)
 
-	viper.SetDefault(CONFIG_KEY_FOV_DEGREES, 70)
-	viper.SetDefault(CONFIG_KEY_FULLSCREEN, false)
+	viper.SetDefault(CONFIG_KEY_FOV_DEGREES, 68)
+	viper.SetDefault(CONFIG_KEY_FULLSCREEN, true)
 	viper.SetDefault(CONFIG_KEY_VSYNC, true)
 	viper.SetDefault(CONFIG_KEY_RENDER_FLOOR, true)
 	viper.SetDefault(CONFIG_KEY_RENDER_DISTANCE, 2000)
@@ -94,13 +94,13 @@ func (g *Game) initConfig() {
 	viper.SetDefault(CONFIG_KEY_RENDER_COCKPIT, true)
 
 	if g.osType == osTypeBrowser {
-		viper.SetDefault(CONFIG_KEY_SCREEN_WIDTH, 800)
-		viper.SetDefault(CONFIG_KEY_SCREEN_HEIGHT, 600)
+		viper.SetDefault(CONFIG_KEY_SCREEN_WIDTH, 640)
+		viper.SetDefault(CONFIG_KEY_SCREEN_HEIGHT, 480)
 		viper.SetDefault(CONFIG_KEY_RENDER_SCALE, 0.5)
 	} else {
 		viper.SetDefault(CONFIG_KEY_SCREEN_WIDTH, 1024)
 		viper.SetDefault(CONFIG_KEY_SCREEN_HEIGHT, 768)
-		viper.SetDefault(CONFIG_KEY_RENDER_SCALE, 1.0)
+		viper.SetDefault(CONFIG_KEY_RENDER_SCALE, 0.5)
 	}
 
 	if runtime.GOOS == "windows" {

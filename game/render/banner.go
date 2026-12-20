@@ -9,6 +9,8 @@ import (
 	"github.com/tinne26/etxt"
 )
 
+const ObjectiveBannerDurationSeconds float64 = 5
+
 var (
 	_colorBannerText       = _colorDefaultGreen
 	_colorBannerBackground = color.NRGBA{R: 50, G: 50, B: 50, A: 200}

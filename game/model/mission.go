@@ -221,6 +221,8 @@ func (m MissionStaticUnit) GetPosition() geom.Vector2 {
 	return geom.Vector2{X: m.Position[0], Y: m.Position[1]}
 }
 
+const NavVisitDistance float64 = 100 / METERS_PER_UNIT
+
 type NavObjective int
 
 const (

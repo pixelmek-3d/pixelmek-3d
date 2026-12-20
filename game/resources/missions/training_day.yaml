@@ -15,7 +15,6 @@ objectives:
     visit:
       - name: Alpha
       - name: Beta
-      - name: Gamma
     dustoff:
       - name: Zeta
 navPoints:
@@ -23,10 +22,8 @@ navPoints:
     position: [360,170]
   - name: Beta
     position: [260,260]
-  - name: Gamma
-    position: [175,240]
   - name: Zeta
-    position: [160,220]
+    position: [175,240]
 teams:
   0:
     camo: jade_falcon_gamma.png

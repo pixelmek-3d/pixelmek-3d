@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"image"
+	"time"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/ebitenutil"
@@ -179,7 +180,7 @@ func (g *Game) drawHUD(screen *ebiten.Image) {
 		g.drawCompass(hudOpts)
 		g.drawAltimeter(hudOpts)
 		g.drawRadar(hudOpts)
-		g.drawMissionBanner(hudOpts)
+		g.drawMissionEndBanner(hudOpts)
 
 		// make sure HUD element scale is properly set in case of just coming from power down
 		g.resetHUDElementScale()
@@ -293,8 +294,13 @@ func (g *Game) drawHUD(screen *ebiten.Image) {
 	// draw nav status display
 	g.drawNavStatus(hudOpts)
 
-	// draw mission banner
-	g.drawMissionBanner(hudOpts)
+	if g.InProgress() {
+		// draw recently completed objective banner
+		g.drawObjectiveCompleteBanner(hudOpts)
+	} else {
+		// draw mission end banner
+		g.drawMissionEndBanner(hudOpts)
+	}
 }
 
 func (g *Game) drawFPS(hudOpts *render.DrawHudOptions) {
@@ -942,30 +948,58 @@ func (g *Game) drawNavReticle(hudOpts *render.DrawHudOptions) {
 	navReticle.Draw(*navBounds, hudOpts)
 }
 
-func (g *Game) drawMissionBanner(hudOpts *render.DrawHudOptions) {
+func (g *Game) drawMissionEndBanner(hudOpts *render.DrawHudOptions) {
 	banner := g.GetHUDElement(HUD_BANNER).(*render.MissionBanner)
 	if banner == nil {
 		return
 	}
-
-	bannerText := ""
 	if !g.InProgress() {
+		bannerText := ""
 		if g.objectives.Status() == OBJECTIVES_COMPLETED {
 			bannerText = "Mission Successful..."
 		} else {
 			bannerText = "Mission Failed..."
 		}
+		drawBanner(banner, bannerText, g.hudScale, hudOpts)
 	}
+}
+
+// drawObjectiveCompleteBanner draws the most recently completed mission objective for a few seconds
+func (g *Game) drawObjectiveCompleteBanner(hudOpts *render.DrawHudOptions) {
+	banner := g.GetHUDElement(HUD_BANNER).(*render.MissionBanner)
+	if banner == nil {
+		return
+	}
+	currTime := time.Now()
+	var recentObj Objective
+	var recentObjTime time.Duration
+
+	for obj, objTime := range g.objectives.completed {
+		deltaTime := currTime.Sub(objTime)
+		if deltaTime.Seconds() > render.ObjectiveBannerDurationSeconds {
+			continue
+		}
+		if recentObjTime == 0 || deltaTime < recentObjTime {
+			recentObj = obj
+			recentObjTime = deltaTime
+		}
+	}
+	if recentObjTime > 0 {
+		bannerText := "Objective Complete - " + recentObj.Text()
+		drawBanner(banner, bannerText, g.hudScale, hudOpts)
+	}
+}
+
+func drawBanner(banner *render.MissionBanner, bannerText string, hudScale float64, hudOpts *render.DrawHudOptions) {
 	if len(bannerText) == 0 {
 		return
 	}
-
 	banner.SetBannerText(bannerText)
 
 	marginY := hudOpts.MarginY
 	hudRect := hudOpts.HudRect
 
-	bScale := banner.Scale() * g.hudScale
+	bScale := banner.Scale() * hudScale
 	bWidth, bHeight := int(bScale*float64(hudRect.Dx())), 3*int(bScale*float64(marginY))
 
 	bX, bY := hudRect.Min.X, 0

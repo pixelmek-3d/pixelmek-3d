@@ -400,7 +400,7 @@ func (g *Game) updatePlayer() {
 			}
 
 			navX, navY := nav.Position[0], nav.Position[1]
-			if model.PointInProximity(1.0, newPos.X, newPos.Y, navX, navY) {
+			if model.PointInProximity(model.NavVisitDistance, newPos.X, newPos.Y, navX, navY) {
 				nav.SetVisited(true)
 
 				// automatically cycle to next nav point
