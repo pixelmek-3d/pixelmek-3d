@@ -1,7 +1,10 @@
 package game
 
 import (
+	"cmp"
 	"fmt"
+	"maps"
+	"slices"
 	"time"
 
 	"github.com/pixelmek-3d/pixelmek-3d/game/model"
@@ -312,21 +315,33 @@ func (o *ObjectivesHandler) updateObjectivesText() {
 	oText := ""
 
 	if len(o.current) > 0 {
-		for objective := range o.current {
+		currKeys := slices.Collect(maps.Keys(o.current))
+		slices.SortFunc(currKeys, func(a, b Objective) int {
+			return cmp.Compare(a.Text(), b.Text())
+		})
+		for _, objective := range currKeys {
 			oText += objective.Text() + "\n"
 		}
 	}
 
 	if len(o.failed) > 0 {
 		oText += "\n*FAILED*\n"
-		for objective := range o.failed {
+		failKeys := slices.Collect(maps.Keys(o.failed))
+		slices.SortFunc(failKeys, func(a, b Objective) int {
+			return cmp.Compare(a.Text(), b.Text())
+		})
+		for _, objective := range failKeys {
 			oText += objective.Text() + "\n"
 		}
 	}
 
 	if len(o.completed) > 0 {
 		oText += "\n-COMPLETED-\n"
-		for objective := range o.completed {
+		compKeys := slices.Collect(maps.Keys(o.completed))
+		slices.SortFunc(compKeys, func(a, b Objective) int {
+			return cmp.Compare(a.Text(), b.Text())
+		})
+		for _, objective := range compKeys {
 			oText += objective.Text() + "\n"
 		}
 	}
