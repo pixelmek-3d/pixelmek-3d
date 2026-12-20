@@ -30,7 +30,7 @@ objectives:
     - unit: 4th combatant
 navPoints:
   - name: Alpha
-    position: [250, 125]
+    position: [240, 125]
 teams:
   0:
     camo: jade_falcon_alpha.png
