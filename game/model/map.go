@@ -273,6 +273,30 @@ func (m *Map) Level(levelNum int) [][]int {
 	}
 }
 
+func MapName(mapFile string) (string, error) {
+	if filepath.Ext(mapFile) == "" {
+		mapFile += YAMLExtension
+	}
+
+	v := validator.New()
+	mapPath := path.Join("maps", mapFile)
+	mapYaml, err := resources.ReadFile(mapPath)
+	if err != nil {
+		return "", err
+	}
+	m := &Map{}
+	err = yaml.Unmarshal(mapYaml, m)
+	if err != nil {
+		return "", err
+	}
+	// TODO: create common schema validation function
+	err = v.Struct(m)
+	if err != nil {
+		return "", fmt.Errorf("[%s] %s", mapPath, err.Error())
+	}
+	return m.Name, nil
+}
+
 func LoadMap(mapFile string) (*Map, error) {
 	if filepath.Ext(mapFile) == "" {
 		mapFile += YAMLExtension
@@ -291,7 +315,7 @@ func LoadMap(mapFile string) (*Map, error) {
 	if err != nil {
 		return nil, err
 	}
-
+	// TODO: create common schema validation function
 	err = v.Struct(m)
 	if err != nil {
 		return nil, fmt.Errorf("[%s] %s", mapPath, err.Error())

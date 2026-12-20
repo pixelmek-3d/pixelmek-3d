@@ -368,11 +368,6 @@ func zEntityIntersection(sourceZ float64, source, target model.Entity) float64 {
 	// find best simple intersection within the target range
 	midZ := srcMinZ + (srcMaxZ-srcMinZ)/2
 	intersectZ = geom.Clamp(midZ, tgtMinZ, tgtMaxZ)
-
-	if srcMinZ > 0.1 && tgtMinZ > 0.1 {
-		return intersectZ
-	}
-
 	return intersectZ
 }
 
@@ -389,6 +384,5 @@ func zEntityMinMax(positionZ float64, entity model.Entity) (float64, float64) {
 	case raycaster.AnchorTop:
 		minZ, maxZ = positionZ-collisionHeight, positionZ
 	}
-
 	return minZ, maxZ
 }

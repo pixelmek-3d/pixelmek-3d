@@ -1,10 +1,12 @@
-title: "Debug"
+# yaml-language-server: $schema=../schemas/mission-schema.json
+---
+title: Debug
 briefing: |
   A mission to debug things.
 
   And do stuff.
-map: "debug_land"
-music: "icy_wastes.mp3"
+map: _debug_land
+music: icy_wastes.mp3
 floorBox: # test sim flooring
   fromRGB: [0, 220, 211] # teal
   toRGB: [31, 91, 54] # green
@@ -14,44 +16,44 @@ dropZone:
   powerStatus: 1
 objectives:
   destroy:
-    - unit: "destroy_me"
+    - unit: destroy_me
   protect:
-    - unit: "do_not_hurt_me"
+    - unit: do_not_hurt_me
   nav:
     visit:
-      - name: "Debug"
-      - name: "Foo"
+      - name: Debug
+      - name: Foo
     dustoff:
-      - name: "ByeBye"
+      - name: ByeBye
 navPoints:
-  - name: "Debug"
+  - name: Debug
     position: [50, 55]
-  - name: "Foo"
+  - name: Foo
     position: [50, 60]
-  - name: "ByeBye"
+  - name: ByeBye
     position: [50, 70]
 teams:
   0:
-    camo: "jade_falcon_turkina_keshik.png"
+    camo: jade_falcon_turkina_keshik.png
   -1:
-    camo: "wolf_golden_keshik.png"
+    camo: wolf_golden_keshik.png
 mechs:
-  - id: "destroy_me"
-    unit: "fire_moth_prime"
+  - id: destroy_me
+    unit: fire_moth_prime
     position: [57, 65]
     powerConditions:
       timeElapsed: 10
-  - id: "destroy_me_2"
-    unit: "adder_b"
+  - id: destroy_me_2
+    unit: adder_b
     position: [80, 80]
     powerConditions:
-      unitDestroyed: "destroy_me"
-      navPointVisited: "Foo"
+      unitDestroyed: destroy_me
+      navPointVisited: Foo
       playerDistance: 500
 vehicles:
-  - id: "do_not_hurt_me"
+  - id: do_not_hurt_me
     team: -1
-    unit: "srm_carrier"
+    unit: srm_carrier
     position: [57, 55]
     powerConditions:
       timeElapsed: 10

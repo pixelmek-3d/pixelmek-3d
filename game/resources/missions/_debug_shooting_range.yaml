@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schemas/mission-schema.json
+title: Debug Shooting Range
+briefing: |
+  A mission to debug and shoot things.
+map: _debug_land
+music: icy_wastes.mp3
+dropZone:
+  position: [40, 60]
+  heading: 90
+  powerStatus: 0
+objectives:
+  destroy:
+    - unit: destroy_me
+    - unit: destroy_me_2
+    - unit: destroy_me_3
+    - unit: destroy_me_4
+navPoints: []
+teams:
+  0:
+    camo: jade_falcon_turkina_keshik.png
+  -1:
+    camo: wolf_golden_keshik.png
+mechs:
+  - id: destroy_me
+    unit: jenner_iic
+    position: [60, 80]
+    patrolPath: [[60, 80], [40, 80]]
+  - id: destroy_me_2
+    unit: nova_prime
+    position: [80, 80]
+    patrolPath: [[80, 80], [80, 40]]
+    powerConditions:
+      unitDestroyed: destroy_me
+  - id: destroy_me_3
+    unit: summoner_prime
+    position: [80, 40]
+    patrolPath: [[80, 40], [80, 80]]
+    powerConditions:
+      unitDestroyed: destroy_me_2
+  - id: destroy_me_4
+    unit: executioner_prime
+    position: [40, 40]
+    patrolPath: [[60, 40], [40, 40]]
+    powerConditions:
+      unitDestroyed: destroy_me_3
+vehicles: []
+vtols: []
+infantry: []
+emplacements: []

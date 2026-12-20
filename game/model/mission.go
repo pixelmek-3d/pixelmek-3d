@@ -266,6 +266,26 @@ func (n *NavPoint) SetObjective(objective NavObjective) {
 	n.objective = objective
 }
 
+func MissionTitle(missionFile string) (string, error) {
+	v := validator.New()
+	missionPath := path.Join("missions", missionFile)
+	missionYaml, err := resources.ReadFile(missionPath)
+	if err != nil {
+		return "", err
+	}
+	m := newMission()
+	err = yaml.Unmarshal(missionYaml, m)
+	if err != nil {
+		return "", err
+	}
+	// TODO: create common schema validation function
+	err = v.Struct(m)
+	if err != nil {
+		return "", fmt.Errorf("[%s] %s", missionPath, err.Error())
+	}
+	return m.Title, nil
+}
+
 func LoadMission(missionFile string) (*Mission, error) {
 	v := validator.New()
 	missionPath := path.Join("missions", missionFile)
@@ -280,7 +300,7 @@ func LoadMission(missionFile string) (*Mission, error) {
 	if err != nil {
 		return nil, err
 	}
-
+	// TODO: create common schema validation function
 	err = v.Struct(m)
 	if err != nil {
 		return nil, fmt.Errorf("[%s] %s", missionPath, err.Error())

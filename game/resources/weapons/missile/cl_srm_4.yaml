@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/weapon-schema.json
 ---
 # https://www.sarna.net/wiki/SRM-4
 name: Short Range Missile 4

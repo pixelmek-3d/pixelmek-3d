@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pixelmek-3d/pixelmek-3d/blob/main/game/resources/schemas/weapon-schema.json",
+  "title": "PixelMek 3D weapon",
+  "description": "Schema for game/model.Weapon implemented resources.",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/energyWeapon"
+    },
+    {
+      "$ref": "#/$defs/ballisticWeapon"
+    },
+    {
+      "$ref": "#/$defs/missileWeapon"
+    }
+  ],
+  "$defs": {
+    "tech": {
+      "enum": ["common", "clan", "is"]
+    },
+    "projectile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "collisionRadiusPx", "collisionHeightPx", "diameter"],
+      "properties": {
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "imageSheet": {
+          "$ref": "#/$defs/imageSheet"
+        },
+        "collisionRadiusPx": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "collisionHeightPx": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "impactEffect": {
+          "$ref": "#/$defs/effect"
+        }
+      }
+    },
+    "imageSheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["columns", "rows"],
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "rows": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "animationRate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "angleFacingRow": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^-?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)$"
+          },
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "staticIndex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "diameter", "audio"],
+      "properties": {
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "imageSheet": {
+          "$ref": "#/$defs/imageSheet"
+        },
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "audio": {
+          "type": "string",
+          "minLength": 1
+        },
+        "randAudio": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lockOn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["turnRate", "groupRadius"],
+      "properties": {
+        "lockRequired": {
+          "type": "boolean"
+        },
+        "turnRate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "groupRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "energyWeapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "short",
+        "tech",
+        "tonnage",
+        "damage",
+        "distance",
+        "velocity",
+        "cooldown",
+        "projectileCount",
+        "audio"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "short": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tech": {
+          "$ref": "#/$defs/tech"
+        },
+        "tonnage": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "damage": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "distance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "extremeDistance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "velocity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cooldown": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "projectileCount": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "projectileDelay": {
+          "type": "number",
+          "minimum": 0
+        },
+        "projectile": {
+          "$ref": "#/$defs/projectile"
+        },
+        "audio": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ballisticWeapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "short",
+        "tech",
+        "tonnage",
+        "damage",
+        "distance",
+        "velocity",
+        "cooldown",
+        "projectileCount",
+        "audio"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "short": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tech": {
+          "$ref": "#/$defs/tech"
+        },
+        "tonnage": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "damage": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "distance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "extremeDistance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "velocity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cooldown": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ammoPerTon": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "projectileCount": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "projectileDelay": {
+          "type": "number",
+          "minimum": 0
+        },
+        "projectileSpread": {
+          "type": "number",
+          "minimum": 0
+        },
+        "projectile": {
+          "$ref": "#/$defs/projectile"
+        },
+        "audio": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "missileWeapon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "short",
+        "tech",
+        "tonnage",
+        "damage",
+        "distance",
+        "velocity",
+        "cooldown",
+        "projectileCount",
+        "audio"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "short": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tech": {
+          "$ref": "#/$defs/tech"
+        },
+        "tonnage": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "damage": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "distance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "extremeDistance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "velocity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cooldown": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ammoPerTon": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "projectileCount": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "projectileDelay": {
+          "type": "number",
+          "minimum": 0
+        },
+        "projectile": {
+          "$ref": "#/$defs/projectile"
+        },
+        "lockOn": {
+          "$ref": "#/$defs/lockOn"
+        },
+        "audio": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -51,6 +51,8 @@ const (
 
 // UnitPowerConditions defines optional conditions for when unit powers on instead of mission start
 type UnitPowerConditions struct {
+	// Inactive if true the unit will never power on
+	Inactive bool `yaml:"inactive"`
 	// MissionTimeElapsed is the number of seconds since the mission started to trigger power on
 	MissionTimeElapsed int `yaml:"timeElapsed"`
 	// PlayerDistance is the distance from the player to trigger power on
@@ -358,7 +360,7 @@ func (e *UnitModel) PowerConditions() *UnitPowerConditions {
 }
 func (e *UnitModel) SetPowerConditions(powerConditions UnitPowerConditions) {
 	cpConditions := powerConditions
-	if cpConditions.MissionTimeElapsed == 0 && cpConditions.PlayerDistance == 0 &&
+	if !cpConditions.Inactive && cpConditions.MissionTimeElapsed == 0 && cpConditions.PlayerDistance == 0 &&
 		len(cpConditions.NavPointVisited) == 0 && len(cpConditions.MissionUnitDestroyed) == 0 {
 		// unset power conditions if there are none to set
 		e.powerConditions = nil
@@ -457,7 +459,15 @@ func (e *UnitModel) PosZ() float64 {
 }
 
 func (e *UnitModel) SetPosZ(posZ float64) {
-	e.positionZ = posZ
+	// set Z position without allowing the unit's collision box to go below 0 based on its anchor
+	switch e.anchor {
+	case raycaster.AnchorBottom:
+		e.positionZ = math.Max(posZ, 0)
+	case raycaster.AnchorCenter:
+		e.positionZ = math.Max(posZ, e.collisionHeight/2)
+	case raycaster.AnchorTop:
+		e.positionZ = math.Max(posZ, e.collisionHeight)
+	}
 }
 
 func (e *UnitModel) Anchor() raycaster.SpriteAnchor {

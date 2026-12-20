@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
+---
+# https://www.sarna.net/wiki/Jagatai
+# TODO: Implement Aerospace specific unit type
+name: Jagatai (Grounded)
+variant: Aero-Grounded
+image: grounded_interceptor.png
+imageSheet:
+  columns: 1
+  rows: 8
+  animationRate: 0
+  angleFacingRow:
+    0: 0
+    45: 7
+    90: 6
+    135: 5
+    180: 4
+    225: 3
+    270: 2
+    315: 1
+tech: clan
+tonnage: 70
+height: 8
+heightGapPx: 1
+speed: 0.0000000001
+armor: 65
+structure: 7
+collisionRadiusPx: 29
+collisionHeightPx: 26
+cockpitOffsetPx: [0, 0]
+heatSinks:
+  quantity: 15
+  type: double
+armament: []
+ammo: []

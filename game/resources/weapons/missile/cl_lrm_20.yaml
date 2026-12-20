@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../../schemas/weapon-schema.json
 ---
 # https://www.sarna.net/wiki/LRM-20
 name: Long Range Missile 20

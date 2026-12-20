@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../schemas/mission-schema.json
+---
+title: Training Day
+briefing: |
+  Scout the Nav points and eliminate all enemy contacts.
+map: proving_grounds
+dropZone:
+  position: [340,130]
+  heading: 30
+  powerStatus: 0
+objectives:
+  destroy:
+    - all: true
+  nav:
+    visit:
+      - name: Alpha
+      - name: Beta
+      - name: Gamma
+    dustoff:
+      - name: Zeta
+navPoints:
+  - name: Alpha
+    position: [360,170]
+  - name: Beta
+    position: [260,260]
+  - name: Gamma
+    position: [175,240]
+  - name: Zeta
+    position: [160,220]
+teams:
+  0:
+    camo: jade_falcon_gamma.png
+  -1:
+    camo: wolf_beta_2nd_assault.png
+mechs:
+  # Patrolling landing strip and air control tower
+  - unit: adder_b
+    position: [300,250]
+    patrolPath: [[300,240],[275,220],[275,250],[290,230]]
+vehicles:
+vtols:
+  # At VTOL landing pads
+  - unit: _grounded_donar
+    position: [370,190]
+    zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+  - unit: _grounded_donar
+    position: [390,190]
+    zPosition: 0
+    heading: 90
+    powerConditions:
+      inactive: true
+  - unit: _grounded_donar
+    position: [380,180]
+    zPosition: 0
+    heading: 180
+    powerConditions:
+      inactive: true
+  - unit: _grounded_donar
+    position: [380,200]
+    zPosition: 0
+    heading: 0
+    powerConditions:
+      inactive: true
+  # At landing strip
+  - unit: _grounded_jagatai
+    position: [240,262.5]
+    zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+  - unit: _grounded_jagatai
+    position: [235,260]
+    zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+  - unit: _grounded_jagatai
+    position: [235,265]
+    zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+  - unit: _grounded_jagatai
+    position: [230,257.5]
+    zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+  - unit: _grounded_jagatai
+    position: [230,267.5]
+    zPosition: 0
+    heading: -90
+    powerConditions:
+      inactive: true
+infantry:
+emplacements:

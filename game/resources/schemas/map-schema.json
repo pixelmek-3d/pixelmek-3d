@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pixelmek-3d/pixelmek-3d/blob/main/game/resources/schemas/map-schema.json",
+  "title": "PixelMek 3D map",
+  "description": "Schema for game/model.Map.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "lighting", "textures", "floorBox", "skyBox", "flooring"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dropZone": {
+      "$ref": "#/$defs/dropZone"
+    },
+    "spawnPoints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      }
+    },
+    "numRaycastLevels": {
+      "type": "integer"
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "generateLevels": {
+      "$ref": "#/$defs/generateLevels"
+    },
+    "lighting": {
+      "$ref": "#/$defs/lighting"
+    },
+    "textures": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^-?[0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/texture"
+      }
+    },
+    "floorBox": {
+      "$ref": "#/$defs/gradientTexture"
+    },
+    "skyBox": {
+      "$ref": "#/$defs/gradientTexture"
+    },
+    "flooring": {
+      "$ref": "#/$defs/flooring"
+    },
+    "clutter": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/clutter"
+      }
+    },
+    "sprites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sprite"
+      }
+    },
+    "spriteFill": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/spriteFill"
+      }
+    },
+    "spriteStamps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/spriteStamp"
+      }
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "music": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "integerPoint": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "rgb": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "dropZone": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/point"
+        },
+        "heading": {
+          "type": "number"
+        },
+        "powerStatus": {
+          "type": "integer"
+        }
+      }
+    },
+    "texture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "sideX": {
+          "type": "string"
+        },
+        "sideY": {
+          "type": "string"
+        }
+      }
+    },
+    "gradientTexture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fromRGB", "toRGB"],
+      "properties": {
+        "fromRGB": {
+          "$ref": "#/$defs/rgb"
+        },
+        "toRGB": {
+          "$ref": "#/$defs/rgb"
+        }
+      }
+    },
+    "flooring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default": {
+          "type": "string"
+        },
+        "pathing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/floorPathing"
+          }
+        }
+      }
+    },
+    "floorPathing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "rects": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/integerPoint"
+              },
+              {
+                "$ref": "#/$defs/integerPoint"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/integerPoint"
+            }
+          }
+        }
+      }
+    },
+    "clutter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "floorPathMatch": {
+          "type": ["string", "null"]
+        },
+        "frequency": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      }
+    },
+    "sprite": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "zPosition": {
+          "type": "number"
+        },
+        "collisionRadiusPx": {
+          "type": "integer"
+        },
+        "collisionHeightPx": {
+          "type": "integer"
+        },
+        "hitPoints": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "anchor": {
+          "enum": ["top", "center", "bottom", ""]
+        },
+        "stamp": {
+          "type": "string"
+        }
+      }
+    },
+    "spriteFill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sprite": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "heightRange": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "rect": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/integerPoint"
+            },
+            {
+              "$ref": "#/$defs/integerPoint"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "spriteStamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "sprites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/spriteStampRef"
+          }
+        }
+      }
+    },
+    "spriteStampRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sprite": {
+          "type": "string"
+        },
+        "height": {
+          "type": "number"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minLightRGB", "maxLightRGB"],
+      "properties": {
+        "falloff": {
+          "type": "number"
+        },
+        "illumination": {
+          "type": "number"
+        },
+        "minLightRGB": {
+          "$ref": "#/$defs/rgb"
+        },
+        "maxLightRGB": {
+          "$ref": "#/$defs/rgb"
+        }
+      }
+    },
+    "generateLevels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mapSize": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "boundaryWall": {
+          "$ref": "#/$defs/texture"
+        },
+        "prefabs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/generatePrefab"
+          }
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/generateWall"
+          }
+        }
+      }
+    },
+    "generatePrefab": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/integerPoint"
+          }
+        }
+      }
+    },
+    "generateWall": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "texture": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/integerPoint"
+            }
+          }
+        }
+      }
+    }
+  }
+}

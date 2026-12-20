@@ -192,8 +192,8 @@ func mapMenuSelectionContainer(m *MapMenu) widget.PreferredSizeLocateableWidget 
 	// TODO: add entry for random map
 
 	for _, mapFile := range mapList {
-		if !g.debug && strings.HasPrefix(strings.ToLower(mapFile), "debug") {
-			// only show debug prefixed maps in debug mode
+		if !g.debug && strings.HasPrefix(mapFile, "_") {
+			// only show underscore prefixed maps in debug mode
 			continue
 		}
 		mapPage := mapSelectionPage(m, mapFile)
@@ -285,9 +285,18 @@ func (p *mapMenuPageContainer) setPage(page *mapMenuPage) {
 
 func mapSelectionPage(_ *MapMenu, mapFile string) *mapMenuPage {
 	// create page stub container, not loading map data until it is selected
-	titleStr := strings.ToTitle(strings.ReplaceAll(strings.TrimSuffix(mapFile, ".yaml"), "_", " "))
+	mapTitle, err := model.MapName(mapFile)
+	if err != nil {
+		log.Error("Error loading map file: ", mapTitle)
+		log.Error(err)
+		mapTitle = "ERR:" + mapFile
+	}
+	if strings.HasPrefix(mapFile, "_") {
+		//  underscore prefix will be replaced with "~" to indicate they are only visible in debug mode
+		mapTitle = "~" + mapTitle
+	}
 	page := &mapMenuPage{
-		title:   titleStr,
+		title:   mapTitle,
 		mapFile: mapFile,
 		content: newPageContentContainer(),
 	}
