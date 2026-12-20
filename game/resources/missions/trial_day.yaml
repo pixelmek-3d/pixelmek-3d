@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../schemas/mission-schema.json
+---
+title: Trial by Day
+briefing: |
+  A call to trial.
+
+  Justice by combat.
+map: proving_grounds
+dropZone:
+  position: [245, 150]
+  heading: 180
+  powerStatus: 1
+objectives:
+  destroy:
+    - unit: 1st combatants
+    - unit: 2nd combatant
+    - unit: 3rd combatant
+    - unit: 4th combatant
+navPoints:
+  - name: Alpha
+    position: [240, 125]
+teams:
+  0:
+    camo: jade_falcon_alpha.png
+  -1:
+    camo: wolf_beta_2nd_assault.png
+mechs:
+  - id: 1st combatants
+    unit: fire_moth_prime
+    position: [258, 110]
+    patrolPath: [[250, 125]]
+    powerConditions:
+      timeElapsed: 2
+  - id: 1st combatants
+    unit: fire_moth_prime
+    position: [260, 110]
+    patrolPath: [[250, 125]]
+    powerConditions:
+      timeElapsed: 2
+  - id: 2nd combatant
+    unit: timber_wolf_d
+    position: [213, 138]
+    patrolPath: [[250, 125]]
+    powerConditions:
+      unitDestroyed: 1st combatants
+  - id: 3rd combatant
+    unit: executioner_prime
+    position: [287, 130]
+    patrolPath: [[250, 125]]
+    powerConditions:
+      unitDestroyed: 2nd combatant
+  - id: 4th combatant
+    unit: dire_wolf_prime
+    position: [243, 109]
+    patrolPath: [[250, 125]]
+    powerConditions:
+      unitDestroyed: 3rd combatant
+vehicles: []
+vtols: []
+infantry: []
+emplacements: []
