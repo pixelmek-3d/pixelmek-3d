@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 - Eric Harbeston. All Rights Reserved.
+ * Copyright (c) 2022-2026 - Eric Harbeston. All Rights Reserved.
  *
  * PixelMek 3D is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
