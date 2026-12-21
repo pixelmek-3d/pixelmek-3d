@@ -1,13 +1,9 @@
+![Walking Timberwolf](docs/images/timber_wolf.apng)
+
 # PixelMek 3D
 PixelMek 3D is an unofficial BattleTech raycasted game using community contributed pixel mech artwork.
 It is written in the [Go programming language](https://go.dev/) using the
 [Ebitengine 2D game engine](https://ebitengine.org/).
-
-## This is still a work in progress...
-
-To see it in action, visit the [YouTube Playlist](https://www.youtube.com/playlist?list=PLOINtzQqJWIjJazpjglLLukTZF3KBNghR)
-
-![Screenshot](docs/images/screenshot.png?raw=true)
 
 ## Running PixelMek 3D
 
@@ -17,13 +13,6 @@ PixelMek 3D can be run from pre-compiled binaries or directly from the source co
 
 The easiest way to run PixelMek 3D is to download the appropriate pre-compiled binary for your
 operating system from the [Releases](https://github.com/pixelmek-3d/pixelmek-3d/releases) page.
-From the latest release entry on the page, expand the `Assets` section and download
-the correct binary file or archive (`.tar.gz`) containing the binary file.
-No installation is necessary.
-
-- Linux - `pixelmek-3d-linux.tar.gz`
-- MacOS - `pixelmek-3d-macos.tar.gz`
-- Windows - `pixelmek-3d.exe`
 
 ### Source code
 
@@ -47,7 +36,7 @@ Required Software to run from source:
 Run the following command from the root project directory containing the `main.go` file:
 
 ```bash
-go run main.go
+go run .
 ```
 
 ## Copyright and License Information
