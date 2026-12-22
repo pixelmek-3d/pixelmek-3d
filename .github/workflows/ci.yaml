@@ -99,13 +99,15 @@ jobs:
         shell: bash
         run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d.exe
 
+      - name: Zip Windows release
+        shell: pwsh
+        run: Compress-Archive -Path pixelmek-3d.exe, LICENSE -DestinationPath pixelmek-3d-win.zip
+
       - name: Upload Windows executable
         uses: actions/upload-artifact@v7
         with:
           name: pixelmek-3d-win
-          path: |
-            LICENSE
-            pixelmek-3d.exe
+          path: pixelmek-3d-win.zip
 
   release:
     name: Create release from tag
@@ -132,6 +134,6 @@ jobs:
           prerelease: ${{ contains(github.ref, '-pre') }}
           generate_release_notes: true
           files: |
-            pixelmek-3d.exe
+            pixelmek-3d-win.zip
             pixelmek-3d-linux.tar.gz
             pixelmek-3d-macos.tar.gz
