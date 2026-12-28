@@ -1,6 +1,6 @@
 module github.com/pixelmek-3d/pixelmek-3d
 
-go 1.25.0
+go 1.26.7
 
 require (
 	github.com/adrianbrad/queue v1.3.0
@@ -8,8 +8,8 @@ require (
 	github.com/erparts/go-shapes v0.0.0-20260702111257-2b13c09e1cbb
 	github.com/go-playground/validator/v10 v10.26.0
 	github.com/go-youtils/stopwatch v1.0.0
-	github.com/google/uuid v1.6.0
 	github.com/google/jsonschema-go v0.4.3
+	github.com/google/uuid v1.6.0
 	github.com/hajimehoshi/ebiten/v2 v2.9.11
 	github.com/harbdog/go-astar v0.0.0-20200827232313-4ecf9e304482
 	github.com/harbdog/raycaster-go v1.13.0
@@ -21,12 +21,14 @@ require (
 	github.com/setanarut/apng v1.0.6
 	github.com/sirupsen/logrus v1.9.3
 	github.com/solarlune/resound v0.4.0
+	github.com/speakeasy-api/openapi v1.28.1
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/tinne26/etxt v0.0.9
 	github.com/wk8/go-ordered-map/v2 v2.1.8
+	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/image v0.43.0
-	golang.org/x/text v0.41.0
+	golang.org/x/text v0.44.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
@@ -35,6 +37,7 @@ replace github.com/quasilyte/ebitengine-input => github.com/harbdog/ebitengine-i
 require (
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
 	github.com/buger/jsonparser v1.1.2 // indirect
+	github.com/dprotaso/go-yit v0.0.0-20250804204205-7afe4252a1dd // indirect
 	github.com/ebitengine/gomobile v0.0.0-20250923094054-ea854a63cce1 // indirect
 	github.com/ebitengine/hideconsole v1.0.0 // indirect
 	github.com/ebitengine/oto/v3 v3.4.1 // indirect
@@ -59,16 +62,17 @@ require (
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/sagikazarmark/locafero v0.11.0 // indirect
 	github.com/sourcegraph/conc v0.3.1-0.20240121214520-5f936abd7ae8 // indirect
+	github.com/speakeasy-api/jsonpath v0.7.1 // indirect
+	github.com/speakeasy-api/yaml-jsonpath v0.0.0-20261016002013-07e5f48e6d17 // indirect
 	github.com/spf13/afero v1.15.0 // indirect
 	github.com/spf13/cast v1.10.0 // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	github.com/tanema/gween v0.0.0-20250522035225-e874ee3ae01a // indirect
 	github.com/xlab/treeprint v1.2.0 // indirect
-	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/crypto v0.53.0 // indirect
+	golang.org/x/crypto v0.58.0 // indirect
 	golang.org/x/exp v0.0.0-20260611194520-c48552f49976 // indirect
-	golang.org/x/net v0.55.0 // indirect
-	golang.org/x/sync v0.22.0 // indirect
-	golang.org/x/sys v0.46.0 // indirect
+	golang.org/x/net v0.61.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
 )

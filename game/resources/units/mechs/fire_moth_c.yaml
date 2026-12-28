@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Fire Moth C overlay
+  version: 1.0.0
+extends: ./fire_moth_prime.yaml
+actions:
+  - target: $.variant
+    update: FRM-C
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        # TODO: implement AMS
+        - weapon: cl_lrm_5
+          type: missile
+          location: la
+          offsetPx: [11, 37]
+        - weapon: cl_lrm_5
+          type: missile
+          location: ra
+          offsetPx: [-11, 37]
+      ammo:
+        - type: lrm
+          tons: 2
