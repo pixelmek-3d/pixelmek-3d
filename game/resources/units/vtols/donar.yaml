@@ -30,18 +30,18 @@ heatSinks:
   quantity: 10
   type: double
 armament:
-- weapon: cl_er_large_laser
-  type: energy
-  location: front
-  offsetPx: [0, -8]
-- weapon: cl_srm_2
-  type: missile
-  location: front
-  offsetPx: [-9, -6]
-- weapon: cl_srm_2
-  type: missile
-  location: front
-  offsetPx: [9, -6]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: front
+    offsetPx: [0, -8]
+  - weapon: cl_srm_2
+    type: missile
+    location: front
+    offsetPx: [-9, -6]
+  - weapon: cl_srm_2
+    type: missile
+    location: front
+    offsetPx: [9, -6]
 ammo:
-- type: srm
-  tons: 1
+  - type: srm
+    tons: 1

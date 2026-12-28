@@ -19,53 +19,53 @@ heatSinks:
   quantity: 22
   type: double
 armament:
-- weapon: cl_er_large_laser
-  type: energy
-  location: la
-  offsetPx: [18, 37]
-- weapon: cl_er_large_laser
-  type: energy
-  location: ra
-  offsetPx: [-18, 37]
-- weapon: cl_er_large_laser
-  type: energy
-  location: la
-  offsetPx: [22, 41]
-- weapon: cl_er_large_laser
-  type: energy
-  location: ra
-  offsetPx: [-22, 41]
-- weapon: cl_medium_pulse_laser
-  type: energy
-  location: la
-  offsetPx: [22, 37]
-- weapon: cl_medium_pulse_laser
-  type: energy
-  location: ra
-  offsetPx: [-22, 37]
-- weapon: cl_medium_pulse_laser
-  type: energy
-  location: la
-  offsetPx: [18, 41]
-- weapon: cl_medium_pulse_laser
-  type: energy
-  location: ra
-  offsetPx: [-18, 41]
-- weapon: cl_ultra_ac_5
-  type: ballistic
-  location: la
-  offsetPx: [20, 39]
-- weapon: cl_ultra_ac_5
-  type: ballistic
-  location: ra
-  offsetPx: [-20, 39]
-- weapon: cl_lrm_10
-  type: missile
-  location: lt
-  offsetPx: [10, 62]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: la
+    offsetPx: [18, 37]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: ra
+    offsetPx: [-18, 37]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: la
+    offsetPx: [22, 41]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: ra
+    offsetPx: [-22, 41]
+  - weapon: cl_medium_pulse_laser
+    type: energy
+    location: la
+    offsetPx: [22, 37]
+  - weapon: cl_medium_pulse_laser
+    type: energy
+    location: ra
+    offsetPx: [-22, 37]
+  - weapon: cl_medium_pulse_laser
+    type: energy
+    location: la
+    offsetPx: [18, 41]
+  - weapon: cl_medium_pulse_laser
+    type: energy
+    location: ra
+    offsetPx: [-18, 41]
+  - weapon: cl_ultra_ac_5
+    type: ballistic
+    location: la
+    offsetPx: [20, 39]
+  - weapon: cl_ultra_ac_5
+    type: ballistic
+    location: ra
+    offsetPx: [-20, 39]
+  - weapon: cl_lrm_10
+    type: missile
+    location: lt
+    offsetPx: [10, 62]
 ammo:
-- type: ballistic
-  forWeapon: cl_ultra_ac_5
-  tons: 2
-- type: lrm
-  tons: 1
+  - type: ballistic
+    forWeapon: cl_ultra_ac_5
+    tons: 2
+  - type: lrm
+    tons: 1

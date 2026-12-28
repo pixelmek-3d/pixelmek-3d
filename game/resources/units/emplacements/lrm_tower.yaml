@@ -25,14 +25,14 @@ heatSinks:
   quantity: 10
   type: single
 armament:
-- weapon: cl_lrm_10
-  type: missile
-  location: turret
-  offsetPx: [-6, 84]
-- weapon: cl_lrm_10
-  type: missile
-  location: turret
-  offsetPx: [6, 84]
+  - weapon: cl_lrm_10
+    type: missile
+    location: turret
+    offsetPx: [-6, 84]
+  - weapon: cl_lrm_10
+    type: missile
+    location: turret
+    offsetPx: [6, 84]
 ammo:
-- type: lrm
-  tons: 10
+  - type: lrm
+    tons: 10

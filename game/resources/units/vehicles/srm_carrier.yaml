@@ -29,30 +29,30 @@ heatSinks:
   quantity: 10
   type: double
 armament:
-- weapon: cl_srm_6
-  type: missile
-  location: front
-  offsetPx: [0, 46]
-- weapon: cl_srm_6
-  type: missile
-  location: front
-  offsetPx: [0, 40]
-- weapon: cl_srm_6
-  type: missile
-  location: turret
-  offsetPx: [-6, 43]
-- weapon: cl_srm_6
-  type: missile
-  location: turret
-  offsetPx: [6, 43]
-- weapon: cl_srm_6
-  type: missile
-  location: right
-  offsetPx: [-9, 40]
-- weapon: cl_srm_6
-  type: missile
-  location: left
-  offsetPx: [9, 40]
+  - weapon: cl_srm_6
+    type: missile
+    location: front
+    offsetPx: [0, 46]
+  - weapon: cl_srm_6
+    type: missile
+    location: front
+    offsetPx: [0, 40]
+  - weapon: cl_srm_6
+    type: missile
+    location: turret
+    offsetPx: [-6, 43]
+  - weapon: cl_srm_6
+    type: missile
+    location: turret
+    offsetPx: [6, 43]
+  - weapon: cl_srm_6
+    type: missile
+    location: right
+    offsetPx: [-9, 40]
+  - weapon: cl_srm_6
+    type: missile
+    location: left
+    offsetPx: [9, 40]
 ammo:
-- type: srm
-  tons: 4
+  - type: srm
+    tons: 4
