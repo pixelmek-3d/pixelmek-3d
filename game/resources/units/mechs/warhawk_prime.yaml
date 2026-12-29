@@ -19,6 +19,7 @@ heatSinks:
   quantity: 20
   type: double
 armament:
+  # TODO: implement Targeting Computer
   - weapon: cl_er_ppc
     type: energy
     location: la

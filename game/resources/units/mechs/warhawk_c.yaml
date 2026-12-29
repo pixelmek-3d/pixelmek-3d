@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Warhawk C overlay
+  version: 1.0.0
+extends: ./warhawk_prime.yaml
+actions:
+  - target: $.variant
+    update: WHK-C
+
+  - target: $.heatSinks.quantity
+    update: 23
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        # TODO: implement Targeting Computer
+        - weapon: cl_er_ppc
+          type: energy
+          location: la
+          offsetPx: [17, 36]
+        - weapon: cl_large_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-17, 36]
+        - weapon: cl_er_ppc
+          type: energy
+          location: la
+          offsetPx: [20, 39]
+        - weapon: cl_large_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-20, 39]
+        - weapon: cl_flamer
+          type: energy
+          location: ct
+          offsetPx: [0, 42]
+      ammo:
+        - type: lrm
+          tons: 1
