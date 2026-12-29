@@ -85,6 +85,10 @@ func (e *VTOL) Clone() Entity {
 	return e.CloneUnit()
 }
 
+func (e *VTOL) Tech() TechBase {
+	return e.Resource.Tech.TechBase
+}
+
 func (e *VTOL) Tonnage() float64 {
 	return e.Resource.Tonnage
 }

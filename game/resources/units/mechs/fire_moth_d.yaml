@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Fire Moth D overlay
+  version: 1.0.0
+extends: ./fire_moth_prime.yaml
+actions:
+  - target: $.variant
+    update: FRM-D
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        # TODO: implement Targeting Computer
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: la
+          offsetPx: [8, 37]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: la
+          offsetPx: [11, 37]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: ra
+          offsetPx: [-8, 37]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: ra
+          offsetPx: [-11, 37]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: rt
+          offsetPx: [-4, 32]
+        - weapon: cl_flamer
+          type: energy
+          location: rt
+          offsetPx: [-2, 32]
+      ammo: []

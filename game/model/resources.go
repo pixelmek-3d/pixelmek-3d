@@ -9,6 +9,7 @@ import (
 
 	"github.com/go-playground/validator/v10"
 	"github.com/pixelmek-3d/pixelmek-3d/game/resources"
+
 	"gopkg.in/yaml.v3"
 
 	log "github.com/sirupsen/logrus"
@@ -417,7 +418,7 @@ func (r *ModelResources) loadUnitResources() error {
 
 			fileName := u.Name()
 			filePath := path.Join(unitTypePath, fileName)
-			unitYaml, err := resources.ReadFile(filePath)
+			unitYaml, err := resources.ReadResourceFileWithOverlay(filePath)
 			if err != nil {
 				return err
 			}

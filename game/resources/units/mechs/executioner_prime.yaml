@@ -8,7 +8,7 @@ tech: clan
 tonnage: 95
 height: 17
 heightGapPx: 3
-speed: 64 # TODO: MASC=86kph
+speed: 64
 jumpJets: 4
 armor: 259
 structure: 145
@@ -18,31 +18,32 @@ cockpitOffsetPx: [0, 58]
 heatSinks:
   quantity: 16
   type: double
+# TODO: implement MASC
 armament:
-- weapon: cl_gauss_rifle
-  type: ballistic
-  location: la
-  offsetPx: [19, 40]
-- weapon: cl_er_large_laser
-  type: energy
-  location: ra
-  offsetPx: [-17, 35]
-- weapon: cl_er_large_laser
-  type: energy
-  location: ra
-  offsetPx: [-20, 35]
-- weapon: cl_machine_gun
-  type: ballistic
-  location: rt
-  offsetPx: [-6, 48]
-- weapon: cl_machine_gun
-  type: ballistic
-  location: rt
-  offsetPx: [-8, 48]
+  - weapon: cl_gauss_rifle
+    type: ballistic
+    location: la
+    offsetPx: [19, 40]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: ra
+    offsetPx: [-17, 35]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: ra
+    offsetPx: [-20, 35]
+  - weapon: cl_machine_gun
+    type: ballistic
+    location: rt
+    offsetPx: [-6, 48]
+  - weapon: cl_machine_gun
+    type: ballistic
+    location: rt
+    offsetPx: [-8, 48]
 ammo:
-- type: ballistic
-  forWeapon: cl_gauss_rifle
-  tons: 2
-- type: ballistic
-  forWeapon: cl_machine_gun
-  tons: 1
+  - type: ballistic
+    forWeapon: cl_gauss_rifle
+    tons: 2
+  - type: ballistic
+    forWeapon: cl_machine_gun
+    tons: 1

@@ -24,11 +24,11 @@ collisionRadiusPx: 6
 collisionHeightPx: 24
 cockpitOffsetPx: [0, 19]
 armament:
-- weapon: cl_machine_gun
-  type: ballistic
-  location: ra
-  offsetPx: [-5, 12]
+  - weapon: cl_machine_gun
+    type: ballistic
+    location: ra
+    offsetPx: [-5, 12]
 ammo:
-- type: ballistic
-  forWeapon: cl_machine_gun
-  tons: 0.5
+  - type: ballistic
+    forWeapon: cl_machine_gun
+    tons: 0.5

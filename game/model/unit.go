@@ -28,6 +28,24 @@ const (
 	TotalUnitTypes
 )
 
+func (t UnitType) String() string {
+	switch t {
+	case MapUnitType:
+		return "map"
+	case MechUnitType:
+		return "mech"
+	case VehicleUnitType:
+		return "vehicle"
+	case VTOLUnitType:
+		return "vtol"
+	case InfantryUnitType:
+		return "infantry"
+	case EmplacementUnitType:
+		return "emplacement"
+	}
+	return "unknown"
+}
+
 type AnyUnitModel interface {
 	Mech | Vehicle | Infantry | VTOL | Emplacement
 }
@@ -71,10 +89,12 @@ type Unit interface {
 	SetTeam(int)
 	Name() string
 	Variant() string
+	Tech() TechBase
 	Tonnage() float64
 	UnitType() UnitType
 
 	Firepower() float64
+	HeatSinks() int
 	Heat() float64
 	MaxHeat() float64
 	HeatDissipation() float64
@@ -312,6 +332,10 @@ func (e *UnitModel) Firepower() float64 {
 		firepower += w.Damage()
 	}
 	return firepower
+}
+
+func (e *UnitModel) HeatSinks() int {
+	return e.heatSinks
 }
 
 func (e *UnitModel) Heat() float64 {

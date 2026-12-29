@@ -1,52 +1,52 @@
-# yaml-language-server: $schema=../../schemas/unit-schema.json
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
 ---
-# https://www.sarna.net/wiki/Timber_Wolf_(Mad_Cat)
-name: Timber Wolf
-variant: TBR-D
-image: timber_wolf.png
-tech: clan
-tonnage: 75
-height: 15
-heightGapPx: 4
-speed: 86
-jumpJets: 0
-armor: 230
-structure: 114
-collisionRadiusPx: 21
-collisionHeightPx: 61
-cockpitOffsetPx: [0, 44]
-heatSinks:
-  quantity: 13
-  type: double
-armament:
-- weapon: cl_er_ppc
-  type: energy
-  location: la
-  offsetPx: [18, 35]
-- weapon: cl_er_ppc
-  type: energy
-  location: ra
-  offsetPx: [-18, 35]
-- weapon: cl_streak_srm_6
-  type: missile
-  location: lt
-  offsetPx: [13, 57]
-- weapon: cl_streak_srm_6
-  type: missile
-  location: rt
-  offsetPx: [-13, 57]
-- weapon: cl_streak_srm_6
-  type: missile
-  location: lt
-  offsetPx: [11, 56]
-- weapon: cl_streak_srm_6
-  type: missile
-  location: rt
-  offsetPx: [-11, 56]
-- weapon: cl_er_small_laser
-  type: energy
-  location: ct
-  offsetPx: [0, 39]
-ammo:
-- type: streak_srm
-  tons: 3
+overlay: 1.2.0
+info:
+  title: Timber Wolf D overlay
+  version: 1.0.0
+extends: ./timber_wolf_prime.yaml
+actions:
+  - target: $.variant
+    update: TBR-D
+
+  - target: $.heatSinks.quantity
+    update: 13
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_er_ppc
+          type: energy
+          location: la
+          offsetPx: [18, 35]
+        - weapon: cl_er_ppc
+          type: energy
+          location: ra
+          offsetPx: [-18, 35]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: lt
+          offsetPx: [13, 57]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: rt
+          offsetPx: [-13, 57]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: lt
+          offsetPx: [11, 56]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: rt
+          offsetPx: [-11, 56]
+        - weapon: cl_er_small_laser
+          type: energy
+          location: ct
+          offsetPx: [0, 39]
+      ammo:
+        - type: streak_srm
+          tons: 3

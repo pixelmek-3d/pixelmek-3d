@@ -19,11 +19,12 @@ heatSinks:
   quantity: 11
   type: double
 armament:
-- weapon: cl_er_ppc
-  type: energy
-  location: la
-  offsetPx: [17, 24]
-- weapon: cl_er_ppc
-  type: energy
-  location: ra
-  offsetPx: [-17, 24]
+  # TODO: implement targeting computer
+  - weapon: cl_er_ppc
+    type: energy
+    location: la
+    offsetPx: [17, 24]
+  - weapon: cl_er_ppc
+    type: energy
+    location: ra
+    offsetPx: [-17, 24]

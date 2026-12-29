@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Summoner C overlay
+  version: 1.0.0
+extends: ./summoner_prime.yaml
+actions:
+  - target: $.variant
+    update: SMN-C
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_ultra_ac_20
+          type: ballistic
+          location: la
+          offsetPx: [23, 36]
+        - weapon: cl_er_large_laser
+          type: energy
+          location: ra
+          offsetPx: [-20, 34]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: lt
+          offsetPx: [6, 60]
+        - weapon: cl_er_small_laser
+          type: energy
+          location: ra
+          offsetPx: [-18, 37]
+      ammo:
+        - type: ballistic
+          forWeapon: cl_ultra_ac_20
+          tons: 2
+        - type: streak_srm
+          tons: 2

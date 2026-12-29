@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Warhawk B overlay
+  version: 1.0.0
+extends: ./warhawk_prime.yaml
+actions:
+  - target: $.variant
+    update: WHK-B
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        # TODO: implement Targeting Computer and Narc beacon
+        - weapon: cl_gauss_rifle
+          type: ballistic
+          location: la
+          offsetPx: [17, 36]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: ra
+          offsetPx: [-17, 36]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: ra
+          offsetPx: [-19, 38]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: ra
+          offsetPx: [-20, 39]
+        - weapon: cl_srm_6
+          type: missile
+          location: rt
+          offsetPx: [-9, 56]
+        - weapon: cl_srm_6
+          type: missile
+          location: rt
+          offsetPx: [-7, 54]
+        - weapon: cl_er_small_laser
+          type: energy
+          location: la
+          offsetPx: [20, 39]
+      ammo:
+        - type: ballistic
+          forWeapon: cl_gauss_rifle
+          tons: 2
+        - type: srm
+          tons: 5

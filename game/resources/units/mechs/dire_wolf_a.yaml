@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Dire Wolf A overlay
+  version: 1.0.0
+extends: ./dire_wolf_prime.yaml
+actions:
+  - target: $.variant
+    update: DWF-A
+
+  - target: $.heatSinks.quantity
+    update: 21
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        # TODO: implement AMS
+        - weapon: cl_gauss_rifle
+          type: ballistic
+          location: la
+          offsetPx: [18, 37]
+        - weapon: cl_large_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-18, 37]
+        - weapon: cl_large_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-22, 37]
+        - weapon: cl_large_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-22, 41]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: lt
+          offsetPx: [7, 62]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: lt
+          offsetPx: [12, 62]
+      ammo:
+        - type: ballistic
+          forWeapon: cl_gauss_rifle
+          tons: 3
+        - type: streak_srm
+          tons: 2

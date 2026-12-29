@@ -19,45 +19,45 @@ heatSinks:
   quantity: 15
   type: double
 armament:
-- weapon: cl_er_large_laser
-  type: energy
-  location: la
-  offsetPx: [18, 35]
-- weapon: cl_er_large_laser
-  type: energy
-  location: ra
-  offsetPx: [-18, 35]
-- weapon: cl_er_medium_laser
-  type: energy
-  location: la
-  offsetPx: [18, 32]
-- weapon: cl_er_medium_laser
-  type: energy
-  location: ra
-  offsetPx: [-18, 32]
-- weapon: cl_lrm_20
-  type: missile
-  location: lt
-  offsetPx: [12, 57]
-- weapon: cl_lrm_20
-  type: missile
-  location: rt
-  offsetPx: [-12, 57]
-- weapon: cl_medium_pulse_laser
-  type: energy
-  location: lt
-  offsetPx: [4, 41]
-- weapon: cl_machine_gun
-  type: ballistic
-  location: rt
-  offsetPx: [-4, 41]
-- weapon: cl_machine_gun
-  type: ballistic
-  location: ct
-  offsetPx: [0, 39]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: la
+    offsetPx: [18, 35]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: ra
+    offsetPx: [-18, 35]
+  - weapon: cl_er_medium_laser
+    type: energy
+    location: la
+    offsetPx: [18, 32]
+  - weapon: cl_er_medium_laser
+    type: energy
+    location: ra
+    offsetPx: [-18, 32]
+  - weapon: cl_lrm_20
+    type: missile
+    location: lt
+    offsetPx: [12, 57]
+  - weapon: cl_lrm_20
+    type: missile
+    location: rt
+    offsetPx: [-12, 57]
+  - weapon: cl_medium_pulse_laser
+    type: energy
+    location: lt
+    offsetPx: [4, 41]
+  - weapon: cl_machine_gun
+    type: ballistic
+    location: rt
+    offsetPx: [-4, 41]
+  - weapon: cl_machine_gun
+    type: ballistic
+    location: ct
+    offsetPx: [0, 39]
 ammo:
-- type: lrm
-  tons: 2
-- type: ballistic
-  forWeapon: cl_machine_gun
-  tons: 1
+  - type: lrm
+    tons: 2
+  - type: ballistic
+    forWeapon: cl_machine_gun
+    tons: 1

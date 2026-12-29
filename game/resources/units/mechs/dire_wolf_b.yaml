@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Dire Wolf B overlay
+  version: 1.0.0
+extends: ./dire_wolf_prime.yaml
+actions:
+  - target: $.variant
+    update: DWF-B
+
+  - target: $.heatSinks.quantity
+    update: 15
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_er_ppc
+          type: energy
+          location: la
+          offsetPx: [18, 37]
+        - weapon: cl_lbx_ac_10
+          type: ballistic
+          location: ra
+          offsetPx: [-18, 37]
+        - weapon: cl_er_ppc
+          type: energy
+          location: la
+          offsetPx: [22, 37]
+        - weapon: cl_er_small_laser
+          type: energy
+          location: ct
+          offsetPx: [0, 40]
+        - weapon: cl_ultra_ac_2
+          type: ballistic
+          location: lt
+          offsetPx: [3, 41]
+        - weapon: cl_ultra_ac_2
+          type: ballistic
+          location: rt
+          offsetPx: [-3, 41]
+        - weapon: cl_ultra_ac_2
+          type: ballistic
+          location: lt
+          offsetPx: [6, 44]
+        - weapon: cl_ultra_ac_2
+          type: ballistic
+          location: rt
+          offsetPx: [-6, 44]
+      ammo:
+        - type: ballistic
+          forWeapon: cl_lbx_ac_10
+          tons: 2
+        - type: ballistic
+          forWeapon: cl_ultra_ac_2
+          tons: 2

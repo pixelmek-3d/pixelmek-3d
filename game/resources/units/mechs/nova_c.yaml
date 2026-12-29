@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Nova C overlay
+  version: 1.0.0
+extends: ./nova_prime.yaml
+actions:
+  - target: $.variant
+    update: NVA-C
+  
+  - target: $.heatSinks.quantity
+    update: 10
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_gauss_rifle
+          type: ballistic
+          location: la
+          offsetPx: [26, 32]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: rt
+          offsetPx: [3, 38]
+        - weapon: cl_srm_4
+          type: missile
+          location: lt
+          offsetPx: [-3, 38]
+      ammo:
+        - type: ballistic
+          forWeapon: cl_gauss_rifle
+          tons: 1
+        - type: srm
+          tons: 1

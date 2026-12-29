@@ -60,7 +60,7 @@ var (
 	outPath          string
 	weaponClassRegex = regexp.MustCompile(`(\D+)(\d+)`)
 	reportCmd        = &cobra.Command{
-		Use:   "report [UNIT_FILE]",
+		Use:   "report [WEAPON_FILE]",
 		Short: "Create weapon statistics CSV report",
 		Run: func(cmd *cobra.Command, args []string) {
 			// initialize game resources without running the actual game loop
