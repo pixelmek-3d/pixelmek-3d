@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Adder D overlay
+  version: 1.0.0
+extends: ./adder_prime.yaml
+actions:
+  - target: $.variant
+    update: ADR-D
+
+  - target: $.heatSinks.quantity
+    update: 10
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_er_large_laser
+          type: energy
+          location: la
+          offsetPx: [17, 24]
+        - weapon: cl_ultra_ac_5
+          type: ballistic
+          location: ra
+          offsetPx: [-17, 24]
+        - weapon: cl_streak_srm_2
+          type: missile
+          location: lt
+          offsetPx: [4, 30]
+        - weapon: cl_streak_srm_2
+          type: missile
+          location: rt
+          offsetPx: [-4, 30]
+      ammo:
+        - type: ballistic
+          forWeapon: cl_ultra_ac_5
+          tons: 1
+        - type: streak_srm
+          tons: 2

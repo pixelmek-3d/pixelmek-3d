@@ -8,6 +8,9 @@ extends: ./adder_prime.yaml
 actions:
   - target: $.variant
     update: ADR-B
+  
+  - target: $.heatSinks.quantity
+    update: 10
 
   - target: $.armament
     remove: true
