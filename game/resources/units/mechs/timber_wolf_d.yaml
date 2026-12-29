@@ -9,6 +9,9 @@ actions:
   - target: $.variant
     update: TBR-D
 
+  - target: $.heatSinks.quantity
+    update: 13
+
   - target: $.armament
     remove: true
   - target: $.ammo
