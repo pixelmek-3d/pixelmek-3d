@@ -173,7 +173,7 @@ func validateFile(schema *jsonschema.Resolved, file string) error {
 	var err error
 	if validatePath == "" {
 		// load file from in-memory FS
-		data, err = resources.ReadFile(file)
+		data, err = resources.ReadResourceFileWithOverlay(file)
 	} else {
 		// load file from OS file system
 		data, err = os.ReadFile(file)
