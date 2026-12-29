@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Jenner IIC-3 overlay
+  version: 1.0.0
+extends: ./jenner_iic.yaml
+actions:
+  - target: $.variant
+    update: JR7-IIC-3
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        # TODO: implement NARC beacon
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: la
+          offsetPx: [12, 36]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: la
+          offsetPx: [12, 32]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-12, 36]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-12, 32]
+      ammo: []
