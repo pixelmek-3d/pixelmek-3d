@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Nova D overlay
+  version: 1.0.0
+extends: ./nova_prime.yaml
+actions:
+  - target: $.variant
+    update: NVA-D
+  
+  - target: $.heatSinks.quantity
+    update: 10
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_lbx_ac_5
+          type: ballistic
+          location: la
+          offsetPx: [26, 32]
+        - weapon: cl_lrm_20
+          type: missile
+          location: ra
+          offsetPx: [-22, 32]
+      ammo:
+        - type: ballistic
+          forWeapon: cl_lbx_ac_5
+          tons: 2
+        - type: lrm
+          tons: 2
