@@ -8,7 +8,7 @@ tech: clan
 tonnage: 95
 height: 17
 heightGapPx: 3
-speed: 64 # TODO: MASC=86kph
+speed: 64
 jumpJets: 4
 armor: 259
 structure: 145
@@ -18,6 +18,7 @@ cockpitOffsetPx: [0, 58]
 heatSinks:
   quantity: 16
   type: double
+# TODO: implement MASC
 armament:
   - weapon: cl_gauss_rifle
     type: ballistic

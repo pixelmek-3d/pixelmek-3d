@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Executioner D overlay
+  version: 1.0.0
+extends: ./executioner_prime.yaml
+actions:
+  - target: $.variant
+    update: EXE-D
+
+  - target: $.heatSinks.quantity
+    update: 16
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_srm_6
+          type: missile
+          location: la
+          offsetPx: [18, 39]
+        - weapon: cl_large_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-17, 35]
+        - weapon: cl_srm_6
+          type: missile
+          location: la
+          offsetPx: [21, 39]
+        - weapon: cl_medium_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-20, 35]
+        - weapon: cl_medium_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-17, 38]
+        - weapon: cl_medium_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-20, 38]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-20, 35]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-17, 38]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: ra
+          offsetPx: [-20, 38]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: rt
+          offsetPx: [-6, 48]
+        - weapon: cl_small_pulse_laser
+          type: energy
+          location: rt
+          offsetPx: [-8, 48]
+        - weapon: cl_er_small_laser
+          type: energy
+          location: lt
+          offsetPx: [6, 48]
+      ammo:
+        - type: srm
+          tons: 3
