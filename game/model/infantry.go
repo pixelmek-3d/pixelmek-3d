@@ -82,6 +82,10 @@ func (e *Infantry) Clone() Entity {
 	return e.CloneUnit()
 }
 
+func (e *Infantry) Tech() TechBase {
+	return e.Resource.Tech.TechBase
+}
+
 func (e *Infantry) Tonnage() float64 {
 	return 0.1
 }

@@ -120,6 +120,10 @@ func (e *Mech) Clone() Entity {
 	return e.CloneUnit()
 }
 
+func (e *Mech) Tech() TechBase {
+	return e.Resource.Tech.TechBase
+}
+
 func (e *Mech) Class() MechClass {
 	switch tonnage := e.Tonnage(); {
 	case tonnage < 40:

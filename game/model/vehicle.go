@@ -88,6 +88,10 @@ func (e *Vehicle) Clone() Entity {
 	return e.CloneUnit()
 }
 
+func (e *Vehicle) Tech() TechBase {
+	return e.Resource.Tech.TechBase
+}
+
 func (e *Vehicle) Tonnage() float64 {
 	return e.Resource.Tonnage
 }

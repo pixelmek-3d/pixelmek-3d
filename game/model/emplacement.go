@@ -79,6 +79,10 @@ func (e *Emplacement) Clone() Entity {
 	return e.CloneUnit()
 }
 
+func (e *Emplacement) Tech() TechBase {
+	return e.Resource.Tech.TechBase
+}
+
 func (e *Emplacement) Tonnage() float64 {
 	return 0.1
 }
