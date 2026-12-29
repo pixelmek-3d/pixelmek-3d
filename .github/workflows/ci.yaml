@@ -54,34 +54,6 @@ jobs:
           name: pixelmek-3d-linux
           path: pixelmek-3d-linux.tar.gz
 
-  build-macos:
-    name: Build MacOS binary
-    if: ${{ github.event_name != 'pull_request' }}
-    needs: set-version
-    runs-on: macos-latest
-    env:
-      VERSION: ${{ needs.set-version.outputs.version }}
-    steps:
-      - uses: actions/checkout@v6
-      - name: Set up Go
-        uses: actions/setup-go@v6
-        with:
-          go-version: "${{ env.GO_VERSION }}"
-
-      - name: Build Mac executable
-        shell: bash
-        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d
-
-      - name: Tar it up
-        shell: bash
-        run: tar -zcvf pixelmek-3d-macos.tar.gz pixelmek-3d LICENSE
-
-      - name: Upload Mac executable
-        uses: actions/upload-artifact@v7
-        with:
-          name: pixelmek-3d-macos
-          path: pixelmek-3d-macos.tar.gz
-
   build-win:
     name: Build Windows binary
     if: ${{ github.event_name != 'pull_request' }}
@@ -116,7 +88,6 @@ jobs:
     needs:
       - build-linux
       - build-win
-      - build-macos
     runs-on: ubuntu-latest
     permissions: 
       contents: write
@@ -137,4 +108,57 @@ jobs:
           files: |
             pixelmek-3d-win.zip
             pixelmek-3d-linux.tar.gz
+
+  # Handle periodic MacOS runner unavailability by separating its build and release jobs
+  build-macos:
+    name: Build MacOS binary
+    if: ${{ github.event_name != 'pull_request' }}
+    needs: set-version
+    runs-on: macos-latest
+    env:
+      VERSION: ${{ needs.set-version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: "${{ env.GO_VERSION }}"
+
+      - name: Build Mac executable
+        shell: bash
+        run: go build -ldflags "-X github.com/pixelmek-3d/pixelmek-3d/game.Version=${VERSION}" -o pixelmek-3d
+
+      - name: Tar it up
+        shell: bash
+        run: tar -zcvf pixelmek-3d-macos.tar.gz pixelmek-3d LICENSE
+
+      - name: Upload Mac executable
+        uses: actions/upload-artifact@v7
+        with:
+          name: pixelmek-3d-macos
+          path: pixelmek-3d-macos.tar.gz
+
+  release-macos:
+    name: Create MacOS release from tag
+    if: startsWith(github.ref, 'refs/tags/')
+    needs:
+      - build-macos
+      - release
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download all artifacts
+        uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - name: Display downloaded artifacts
+        run: ls -R
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: |
             pixelmek-3d-macos.tar.gz
