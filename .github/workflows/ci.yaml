@@ -9,7 +9,8 @@ on:
     tags: ["v*.*.*"]
 
 env:
-  GO_VERSION: "1.25"
+  GO_VERSION: "1.27"
+  CGO_ENABLED: "0"
 
 jobs:
 
@@ -37,7 +38,7 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           sudo apt-get -y install xvfb && \
-          xvfb-run -a go run . validate
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a go run . validate
 
       - name: Build Linux executable
         shell: bash
