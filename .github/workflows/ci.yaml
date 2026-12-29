@@ -37,7 +37,7 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           sudo apt-get -y install xvfb && \
-          xvfb-run -a go run . validate
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a go run . validate
 
       - name: Build Linux executable
         shell: bash
