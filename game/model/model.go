@@ -91,24 +91,12 @@ func (l Location) ShortName() string {
 	return "??"
 }
 
-type Equipment struct {
-	destroyed bool
-}
-
-func (e *Equipment) Destroyed() bool {
-	return e.destroyed
-}
-
-func (e *Equipment) SetDestroyed(isDestroyed bool) {
-	e.destroyed = isDestroyed
-}
-
 type HeatSinkType int
 
 const (
-	NONE   HeatSinkType = iota // 0
-	SINGLE                     // 1
-	DOUBLE                     // 2
+	NO_HEAT_SINK HeatSinkType = iota // 0
+	SINGLE                           // 1
+	DOUBLE                           // 2
 )
 
 var HeatSinkTypeMap map[string]HeatSinkType = map[string]HeatSinkType{
@@ -129,29 +117,6 @@ func (t HeatSinkType) String() string {
 	return ""
 }
 
-type EquipmentType int
-
-const (
-	MASC EquipmentType = iota
-)
-
-var EquipmentTypeMap map[string]EquipmentType = map[string]EquipmentType{
-	"masc": MASC,
-}
-
-type ModelEquipmentType struct {
-	EquipmentType
-}
-
-func (t EquipmentType) String() string {
-	for tName, tType := range EquipmentTypeMap {
-		if t == tType {
-			return tName
-		}
-	}
-	return ""
-}
-
 type AmmoType int
 
 const (
@@ -161,6 +126,13 @@ const (
 	AMMO_SRM
 	AMMO_STREAK_SRM
 )
+
+var AmmoTypeMap map[string]AmmoType = map[string]AmmoType{
+	"ballistic":  AMMO_BALLISTIC,
+	"lrm":        AMMO_LRM,
+	"srm":        AMMO_SRM,
+	"streak_srm": AMMO_STREAK_SRM,
+}
 
 type ModelAmmoType struct {
 	AmmoType

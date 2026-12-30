@@ -343,24 +343,13 @@ func (t *ModelLocation) UnmarshalText(b []byte) error {
 // Unmarshals into AmmoType
 func (t *ModelAmmoType) UnmarshalText(b []byte) error {
 	str := strings.Trim(string(b), `"`)
-
-	ballistic, lrm, srm, ssrm := "ballistic", "lrm", "srm", "streak_srm"
-
-	switch str {
-	case ballistic:
-		t.AmmoType = AMMO_BALLISTIC
-	case lrm:
-		t.AmmoType = AMMO_LRM
-	case srm:
-		t.AmmoType = AMMO_SRM
-	case ssrm:
-		t.AmmoType = AMMO_STREAK_SRM
-	default:
+	if val, ok := AmmoTypeMap[str]; ok {
+		t.AmmoType = val
+	} else {
 		return fmt.Errorf(
-			"unknown ammo type value '%s', must be one of: [%s, %s, %s, %s]", str, ballistic, lrm, srm, ssrm,
+			"unknown ammo type value '%s', must be one of: %v", str, slices.Sorted(maps.Keys(AmmoTypeMap)),
 		)
 	}
-
 	return nil
 }
 

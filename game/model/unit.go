@@ -138,6 +138,8 @@ type Unit interface {
 	Ammunition() *Ammo
 	Armament() []Weapon
 	AddArmament(Weapon)
+	Equipment() []*Equipment
+	AddEquipment(*Equipment)
 
 	JumpJets() int
 	JumpJetsActive() bool
@@ -211,6 +213,7 @@ type UnitModel struct {
 	powerConditions     *UnitPowerConditions
 	armament            []Weapon
 	ammunition          *Ammo
+	equipment           []*Equipment
 	jumpJets            int
 	jumpJetsActive      bool
 	jumpJetsDirectional bool
@@ -456,6 +459,14 @@ func (e *UnitModel) HasLockOnWeapon() bool {
 		e.hasLockOnWeapon = &hasLockOns
 	}
 	return *e.hasLockOnWeapon
+}
+
+func (e *UnitModel) Equipment() []*Equipment {
+	return e.equipment
+}
+
+func (e *UnitModel) AddEquipment(q *Equipment) {
+	e.equipment = append(e.equipment, q)
 }
 
 func (e *UnitModel) Ammunition() *Ammo {

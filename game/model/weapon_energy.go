@@ -11,7 +11,7 @@ import (
 )
 
 type EnergyWeapon struct {
-	Equipment
+	ModelEquipment
 	Resource        *ModelEnergyWeaponResource
 	name            string
 	short           string
