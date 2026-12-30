@@ -111,8 +111,45 @@ const (
 	DOUBLE                     // 2
 )
 
+var HeatSinkTypeMap map[string]HeatSinkType = map[string]HeatSinkType{
+	"single": SINGLE,
+	"double": DOUBLE,
+}
+
 type ModelHeatSinkType struct {
 	HeatSinkType
+}
+
+func (t HeatSinkType) String() string {
+	for tName, tType := range HeatSinkTypeMap {
+		if t == tType {
+			return tName
+		}
+	}
+	return ""
+}
+
+type EquipmentType int
+
+const (
+	MASC EquipmentType = iota
+)
+
+var EquipmentTypeMap map[string]EquipmentType = map[string]EquipmentType{
+	"masc": MASC,
+}
+
+type ModelEquipmentType struct {
+	EquipmentType
+}
+
+func (t EquipmentType) String() string {
+	for tName, tType := range EquipmentTypeMap {
+		if t == tType {
+			return tName
+		}
+	}
+	return ""
 }
 
 type AmmoType int

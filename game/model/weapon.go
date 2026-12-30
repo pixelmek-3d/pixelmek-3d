@@ -19,10 +19,19 @@ const (
 	MISSILE
 )
 
-var weaponTypeNames = []string{"energy", "ballistic", "missile"}
+var WeaponTypeMap map[string]WeaponType = map[string]WeaponType{
+	"energy":    ENERGY,
+	"ballistic": BALLISTIC,
+	"missile":   MISSILE,
+}
 
 func (t WeaponType) String() string {
-	return weaponTypeNames[int(t)]
+	for tName, tType := range WeaponTypeMap {
+		if t == tType {
+			return tName
+		}
+	}
+	return ""
 }
 
 type WeaponClassification int
