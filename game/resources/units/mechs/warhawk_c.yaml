@@ -40,6 +40,4 @@ actions:
           type: energy
           location: ct
           offsetPx: [0, 42]
-      ammo:
-        - type: lrm
-          tons: 1
+      ammo: []
