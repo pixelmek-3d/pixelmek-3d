@@ -790,5 +790,6 @@ func (a *AudioHandler) StopPlayerAudioSources() {
 		a.sfx.mainSources[AUDIO_ENGINE].Stop()
 		a.sfx.mainSources[AUDIO_STOMP_LEFT].Stop()
 		a.sfx.mainSources[AUDIO_STOMP_RIGHT].Stop()
+		a.sfx.mainSources[AUDIO_MASC].Stop()
 	}
 }
