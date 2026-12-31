@@ -534,14 +534,14 @@ func (h *InputHandler) handleInput() {
 	if hasMasc && g.player.Powered() == model.POWER_ON && h.ActionIsPressed(ActionMasc) {
 		if masc.Cooldown() == 0 && !masc.Active() {
 			masc.SetActive(true)
-			g.player.SetTargetVelocity(g.player.TargetVelocity())
+			g.player.SetTargetVelocity(g.player.TargetVelocity() * model.MASC_VELOCITY_MULT)
 		} else {
 			// TODO: determine when masc needs to be shut off automatically
 		}
 	} else if hasMasc && masc.Active() {
 		masc.TriggerCooldown()
 		masc.SetActive(false)
-		g.player.SetTargetVelocity(g.player.TargetVelocity())
+		g.player.SetTargetVelocity(g.player.TargetVelocity() / model.MASC_VELOCITY_MULT)
 	}
 
 	if h.ActionIsPressed(ActionJumpJet) {
@@ -674,6 +674,9 @@ func (h *InputHandler) handleInput() {
 		deltaV := 0.0004 // FIXME: something else not randomly hardcoded?
 		if math.Abs(moveDy) >= 0.2 {
 			deltaV *= math.Abs(moveDy)
+		}
+		if hasMasc && masc.Active() {
+			deltaV *= model.MASC_ACCEL_MULT
 		}
 		if throttlePercent >= 0 {
 			g.player.SetTargetVelocity(throttlePercent * g.player.MaxVelocity())
