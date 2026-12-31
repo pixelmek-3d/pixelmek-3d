@@ -19,6 +19,10 @@ import (
 	log "github.com/sirupsen/logrus"
 )
 
+const (
+	MASC_DISENGAGE_AUDIO_POSITION = time.Duration(15) * time.Second
+)
+
 type AudioMainSource int
 
 const (
@@ -272,6 +276,21 @@ func (s *SFXSource) Pause() {
 func (s *SFXSource) Resume() {
 	if s.player != nil && s._pausedWhilePlaying {
 		s.player.Play()
+	}
+}
+
+// SetPosition sets the playback time position of the player
+func (s *SFXSource) Position() time.Duration {
+	if s.player != nil {
+		return s.player.Position()
+	}
+	return time.Duration(0)
+}
+
+// SetPosition sets the playback time position of the player
+func (s *SFXSource) SetPosition(offset time.Duration) {
+	if s.player != nil {
+		s.player.SetPosition(offset)
 	}
 }
 

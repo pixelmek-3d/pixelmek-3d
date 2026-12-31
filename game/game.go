@@ -458,9 +458,9 @@ func (g *Game) updatePlayer() {
 			if !mascBoost.IsPlaying() {
 				mascBoost.Play()
 			}
-		} else if mascBoost.IsPlaying() {
-			// TODO: make MASC audio play "wind down" section at the end before stopping
-			mascBoost.Pause()
+		} else if mascBoost.IsPlaying() && mascBoost.Position() < MASC_DISENGAGE_AUDIO_POSITION {
+			// have MASC audio play "wind down" section near the end before stopping
+			mascBoost.SetPosition(MASC_DISENGAGE_AUDIO_POSITION)
 		}
 	}
 
