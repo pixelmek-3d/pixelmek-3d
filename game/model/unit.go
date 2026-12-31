@@ -612,6 +612,9 @@ func (e *UnitModel) SetVelocityZ(velocityZ float64) {
 }
 
 func (e *UnitModel) MaxVelocity() float64 {
+	if masc, ok := GetMasc(e.equipment); ok && !masc.destroyed && masc.active {
+		return e.maxVelocity * MASC_VELOCITY_MULT
+	}
 	return e.maxVelocity
 }
 
@@ -620,6 +623,10 @@ func (e *UnitModel) TargetVelocity() float64 {
 }
 
 func (e *UnitModel) SetTargetVelocity(tVelocity float64) {
+	if masc, ok := GetMasc(e.equipment); ok && !masc.destroyed && masc.active {
+		tVelocity *= MASC_VELOCITY_MULT
+	}
+
 	maxV := e.MaxVelocity()
 	if tVelocity > maxV {
 		tVelocity = maxV

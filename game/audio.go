@@ -27,6 +27,7 @@ const (
 	AUDIO_STOMP_LEFT
 	AUDIO_STOMP_RIGHT
 	AUDIO_JUMP_JET
+	AUDIO_MASC
 	_AUDIO_MAIN_SOURCE_COUNT
 )
 
@@ -113,6 +114,7 @@ func NewAudioHandler() *AudioHandler {
 	a.sfx.mainSources[AUDIO_STOMP_RIGHT].SetPan(0.5)
 
 	a.sfx.mainSources[AUDIO_JUMP_JET] = NewSoundEffectSource(0.7)
+	a.sfx.mainSources[AUDIO_MASC] = NewSoundEffectSource(0.7)
 
 	a.SetSFXChannels(sfxChannels)
 	a.SetSFXVolume(sfxVolume)
@@ -273,11 +275,11 @@ func (s *SFXSource) Resume() {
 	}
 }
 
-// Close stops and closes the sound effect player
+// Close stops and closes the sound effect player and clears the sound effect player
 func (s *SFXSource) Close() {
 	s._pausedWhilePlaying = false
 	if s.player != nil {
-		s.player.Close()
+		s.player.PauseAndStopReading()
 		s.player = nil
 	}
 }
@@ -647,6 +649,10 @@ func (a *AudioHandler) SetJumpJetSFX(sfxFile string) {
 	a.sfx.mainSources[AUDIO_JUMP_JET].LoadSFX(a, sfxFile)
 }
 
+func (a *AudioHandler) SetMascSFX(sfxFile string) {
+	a.sfx.mainSources[AUDIO_MASC].LoadSFX(a, sfxFile)
+}
+
 func StompSFXForMech(m *model.Mech) (string, error) {
 	if m == nil {
 		return "", fmt.Errorf("can not get stomp SFX for nil mech")
@@ -661,6 +667,13 @@ func JumpJetSFXForMech(m *model.Mech) (string, error) {
 		return "", fmt.Errorf("can not get jump jet SFX for nil mech")
 	}
 	return "audio/sfx/jet-thrust.ogg", nil
+}
+
+func MascSFXForMech(m *model.Mech) (string, error) {
+	if m == nil {
+		return "", fmt.Errorf("can not get masc SFX for nil mech")
+	}
+	return "audio/sfx/jet-engine-startup.ogg", nil
 }
 
 // PlayButtonAudio plays the indicated button audio channel resource

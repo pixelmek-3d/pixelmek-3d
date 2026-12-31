@@ -30,6 +30,9 @@
  - `click-aff`, `click-neg`: "qubodup"
   - https://opengameart.org/content/click-ui-menu-sfx-yesnoselect
 
+- `jet-engine-startup`: "SamsterBirdies"
+  - https://freesound.org/people/SamsterBirdies/sounds/491407/
+
 - `jet-thrust`: "Maxx222"
   - https://freesound.org/people/Maxx222/sounds/446764/
 

@@ -450,19 +450,28 @@ func (g *Game) updatePlayer() {
 		}
 	}
 
+	masc, hasMasc := model.GetMasc(g.player.Equipment())
+	if hasMasc {
+		mascBoost := g.audio.sfx.mainSources[AUDIO_MASC]
+		if masc.Active() {
+			// make MASC boost sound
+			if !mascBoost.IsPlaying() {
+				mascBoost.Play()
+			}
+		} else if mascBoost.IsPlaying() {
+			mascBoost.Pause()
+		}
+	}
+
 	if g.player.JumpJets() > 0 {
+		jetThrust := g.audio.sfx.mainSources[AUDIO_JUMP_JET]
 		if g.player.JumpJetsActive() {
 			// make jet thrust sound
-			jetThrust := g.audio.sfx.mainSources[AUDIO_JUMP_JET]
 			if !jetThrust.IsPlaying() {
-				// FIXME: jets are no longer playing?
 				jetThrust.Play()
 			}
-		} else {
-			jetThrust := g.audio.sfx.mainSources[AUDIO_JUMP_JET]
-			if jetThrust.IsPlaying() {
-				jetThrust.Pause()
-			}
+		} else if jetThrust.IsPlaying() {
+			jetThrust.Pause()
 		}
 	}
 

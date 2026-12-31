@@ -530,6 +530,14 @@ func (h *InputHandler) handleInput() {
 		}
 	}
 
+	masc, hasMasc := model.GetMasc(g.player.Equipment())
+	if hasMasc && h.ActionIsPressed(ActionMasc) {
+		masc.SetActive(true)
+		g.player.SetTargetVelocity(g.player.TargetVelocity())
+	} else if hasMasc {
+		masc.SetActive(false)
+	}
+
 	if h.ActionIsPressed(ActionJumpJet) {
 		switch {
 		case isVTOL:

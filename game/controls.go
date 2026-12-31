@@ -52,6 +52,7 @@ const (
 	ActionThrottle80
 	ActionThrottle90
 	ActionThrottle100
+	ActionMasc
 	ActionJumpJet
 	ActionDescend
 	ActionWeaponFire
@@ -118,6 +119,7 @@ func init() {
 		ActionThrottle80:             {"throttle_80", "Throttle 80%"},
 		ActionThrottle90:             {"throttle_90", "Throttle 90%"},
 		ActionThrottle100:            {"throttle_100", "Throttle 100%"},
+		ActionMasc:                   {"masc", "Activate MASC"},
 		ActionJumpJet:                {"jump_jet", "Jump Jets/Ascend"},
 		ActionDescend:                {"descend", "Descend"},
 		ActionWeaponFire:             {"weapon_fire", "Fire Weapon/Group"},
@@ -178,6 +180,7 @@ func defaultKeyboardMouseControls() input.Keymap {
 
 		ActionThrottleReverse: {input.KeyBackspace},
 		ActionThrottle0:       {input.KeyX},
+		ActionMasc:            {input.KeyAltLeft},
 		ActionJumpJet:         {input.KeySpace},
 		ActionDescend:         {input.KeyControl},
 
@@ -215,7 +218,8 @@ func defaultGamepadControls() input.Keymap {
 
 		ActionMenuBack: {input.KeyGamepadStart, input.KeyGamepadBack},
 
-		ActionJumpJet: {input.KeyGamepadLStick},
+		ActionMasc:    {input.KeyGamepadLStick},
+		ActionJumpJet: {input.KeyGamepadA},
 
 		ActionWeaponFire:            {input.KeyGamepadR2},
 		ActionWeaponCycle:           {input.KeyGamepadR1},
