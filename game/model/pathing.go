@@ -121,11 +121,19 @@ func PathToString(path []*geom.Vector2) string {
 }
 
 func (p *Pathing) FindPath(startPos, finishPos *geom.Vector2) ([]*geom.Vector2, error) {
+	var steps []*geom.Vector2
 	startTile := p.world.Tile(int(startPos.X), int(startPos.Y))
 	finishTile := p.world.Tile(int(finishPos.X), int(finishPos.Y))
-	path, _, found := astar.Path(startTile, finishTile)
+	if startTile == nil {
+		err := fmt.Errorf("unable to find path start tile for (%0.0f,%0.0f)", startPos.X, startPos.Y)
+		return steps, err
+	} else if finishTile == nil {
+		err := fmt.Errorf("unable to find path finish tile for (%0.0f,%0.0f)", finishPos.X, finishPos.Y)
+		return steps, err
+	}
 
-	steps := make([]*geom.Vector2, 0, len(path))
+	path, _, found := astar.Path(startTile, finishTile)
+	steps = make([]*geom.Vector2, 0, len(path))
 	if !found {
 		err := fmt.Errorf("unable to find path for (%0.0f,%0.0f) -> (%0.0f,%0.0f)", startPos.X, startPos.Y, finishPos.X, finishPos.Y)
 		return steps, err
