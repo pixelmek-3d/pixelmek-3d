@@ -450,7 +450,7 @@ func (g *Game) updatePlayer() {
 		}
 	}
 
-	masc, hasMasc := model.GetMasc(g.player.Equipment())
+	masc, hasMasc := model.GetMASC(g.player.Equipment())
 	if hasMasc {
 		mascBoost := g.audio.sfx.mainSources[AUDIO_MASC]
 		if masc.Active() {
@@ -459,6 +459,7 @@ func (g *Game) updatePlayer() {
 				mascBoost.Play()
 			}
 		} else if mascBoost.IsPlaying() {
+			// TODO: make MASC audio play "wind down" section at the end before stopping
 			mascBoost.Pause()
 		}
 	}
@@ -735,17 +736,15 @@ func (g *Game) setTurretLock(turretLock bool) {
 	}
 }
 
-func (g *Game) updateWeaponCooldowns(unit model.Unit) {
+func (g *Game) updateEquipmentCooldowns(unit model.Unit) {
 	if unit == nil {
 		return
 	}
-	armament := unit.Armament()
-	if len(armament) == 0 {
-		return
+	for _, w := range unit.Armament() {
+		w.DecreaseCooldown(model.SECONDS_PER_TICK)
 	}
-
-	for _, weapon := range armament {
-		weapon.DecreaseCooldown(model.SECONDS_PER_TICK)
+	for _, e := range unit.Equipment() {
+		e.DecreaseCooldown(model.SECONDS_PER_TICK)
 	}
 }
 

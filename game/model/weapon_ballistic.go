@@ -11,7 +11,7 @@ import (
 )
 
 type BallisticWeapon struct {
-	ModelEquipment
+	*EquipmentModel
 	Resource        *ModelBallisticWeaponResource
 	name            string
 	short           string
@@ -25,7 +25,6 @@ type BallisticWeapon struct {
 	distance        float64
 	extremeDistance float64
 	velocity        float64
-	cooldown        float64
 	offset          *geom.Vector2
 	ammoBin         *AmmoBin
 	projectile      Projectile
@@ -35,6 +34,10 @@ type BallisticWeapon struct {
 
 func BallisticWeaponModel(r *ModelBallisticWeaponResource) BallisticWeapon {
 	w := BallisticWeapon{
+		EquipmentModel: &EquipmentModel{
+			eType:       EQUIP_WEAPON,
+			maxCooldown: r.Cooldown,
+		},
 		Resource:        r,
 		name:            r.Name,
 		short:           r.ShortName,
@@ -165,7 +168,7 @@ func (w *BallisticWeapon) ShortName() string {
 	return w.short
 }
 
-func (w *BallisticWeapon) Type() WeaponType {
+func (w *BallisticWeapon) WeaponType() WeaponType {
 	return BALLISTIC
 }
 
@@ -215,27 +218,6 @@ func (w *BallisticWeapon) Distance() float64 {
 
 func (w *BallisticWeapon) Velocity() float64 {
 	return w.velocity
-}
-
-func (w *BallisticWeapon) Cooldown() float64 {
-	return w.cooldown
-}
-
-func (w *BallisticWeapon) MaxCooldown() float64 {
-	return w.Resource.Cooldown
-}
-
-func (w *BallisticWeapon) DecreaseCooldown(decreaseBy float64) {
-	if w.cooldown > 0 && decreaseBy > 0 {
-		w.cooldown -= decreaseBy
-	}
-	if w.cooldown < 0 {
-		w.cooldown = 0
-	}
-}
-
-func (w *BallisticWeapon) TriggerCooldown() {
-	w.cooldown = w.MaxCooldown()
 }
 
 func (w *BallisticWeapon) Offset() *geom.Vector2 {

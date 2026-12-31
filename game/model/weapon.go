@@ -73,12 +73,13 @@ const (
 )
 
 type Weapon interface {
+	Equipment
 	File() string
 	Name() string
 	ShortName() string
 	Summary() string
 	Tech() TechBase
-	Type() WeaponType
+	WeaponType() WeaponType
 	Classification() WeaponClassification
 	Location() Location
 	Tonnage() float64
@@ -86,10 +87,6 @@ type Weapon interface {
 	Heat() float64
 	Distance() float64
 	Velocity() float64
-	Cooldown() float64
-	MaxCooldown() float64
-	DecreaseCooldown(float64)
-	TriggerCooldown()
 
 	Offset() *geom.Vector2
 	AmmoPerTon() int

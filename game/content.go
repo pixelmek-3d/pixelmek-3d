@@ -334,11 +334,16 @@ func (g *Game) createModelEmplacementFromResource(emplacementResource *model.Mod
 
 func (g *Game) loadUnitEquipment(unit model.Unit, equipmentList []*model.ModelResourceEquipment) {
 	for _, r := range equipmentList {
-		if r.Type.EquipmentType == model.NO_EQUIP {
-			continue
+		var e model.Equipment
+		switch r.Type.EquipmentType {
+		case model.EQUIP_MASC:
+			e = model.NewMASC()
+		default:
+			log.Errorf("[%s] unhandled error loading unit equipment: %s", unit.ID(), r.Type.EquipmentType.String())
 		}
-		e := &model.Equipment{Type: r.Type.EquipmentType}
-		unit.AddEquipment(e)
+		if e != nil {
+			unit.AddEquipment(e)
+		}
 	}
 }
 

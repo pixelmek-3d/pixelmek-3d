@@ -530,12 +530,18 @@ func (h *InputHandler) handleInput() {
 		}
 	}
 
-	masc, hasMasc := model.GetMasc(g.player.Equipment())
-	if hasMasc && h.ActionIsPressed(ActionMasc) {
-		masc.SetActive(true)
-		g.player.SetTargetVelocity(g.player.TargetVelocity())
-	} else if hasMasc {
+	masc, hasMasc := model.GetMASC(g.player.Equipment())
+	if hasMasc && g.player.Powered() == model.POWER_ON && h.ActionIsPressed(ActionMasc) {
+		if masc.Cooldown() == 0 && !masc.Active() {
+			masc.SetActive(true)
+			g.player.SetTargetVelocity(g.player.TargetVelocity())
+		} else {
+			// TODO: determine when masc needs to be shut off automatically
+		}
+	} else if hasMasc && masc.Active() {
+		masc.TriggerCooldown()
 		masc.SetActive(false)
+		g.player.SetTargetVelocity(g.player.TargetVelocity())
 	}
 
 	if h.ActionIsPressed(ActionJumpJet) {

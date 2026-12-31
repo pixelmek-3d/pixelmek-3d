@@ -302,7 +302,7 @@ func (e *Mech) Update() bool {
 			deltaV = -0.0002 // FIXME: testing
 		}
 
-		if masc, ok := GetMasc(e.equipment); ok && masc.active && !masc.destroyed {
+		if masc, ok := GetMASC(e.Equipment()); ok && masc.Active() && !masc.Destroyed() {
 			// increase acceleration/deceleration rate when MASC is active
 			deltaV *= MASC_ACCEL_MULT
 		}

@@ -380,7 +380,7 @@ func (g *Game) queueDelayedProjectile(pIndex int, w model.Weapon, e model.Entity
 	spread := w.ProjectileSpread()
 
 	playSFX := false
-	switch w.Type() {
+	switch w.WeaponType() {
 	case model.BALLISTIC:
 		// most ballistics play the sound effect every shot
 		switch w.Classification() {
