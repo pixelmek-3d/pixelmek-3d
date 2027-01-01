@@ -108,7 +108,7 @@ func (s *GameScene) Update() error {
 		}
 
 		// handle player weapon updates
-		g.updateEquipmentCooldowns(g.player.Unit)
+		g.updateEquipment(g.player.Unit)
 
 		// handle player camera movement
 		g.updatePlayerCamera(false)

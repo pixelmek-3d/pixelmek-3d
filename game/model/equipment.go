@@ -37,9 +37,10 @@ type Equipment interface {
 	SetDestroyed(bool)
 	Active() bool
 	SetActive(bool)
+	ActiveTime() float64
 	Cooldown() float64
 	MaxCooldown() float64
-	DecreaseCooldown(float64)
+	Update()
 	TriggerCooldown()
 }
 
@@ -47,6 +48,7 @@ type EquipmentModel struct {
 	eType       EquipmentType
 	destroyed   bool
 	active      bool
+	activeTime  float64
 	cooldown    float64
 	maxCooldown float64
 }
@@ -71,6 +73,10 @@ func (e *EquipmentModel) SetActive(active bool) {
 	e.active = active
 }
 
+func (e *EquipmentModel) ActiveTime() float64 {
+	return e.activeTime
+}
+
 func (e *EquipmentModel) Cooldown() float64 {
 	return e.cooldown
 }
@@ -78,9 +84,17 @@ func (e *EquipmentModel) MaxCooldown() float64 {
 	return e.maxCooldown
 }
 
-func (e *EquipmentModel) DecreaseCooldown(decreaseBy float64) {
-	if e.cooldown > 0 && decreaseBy > 0 {
-		e.cooldown -= decreaseBy
+func (e *EquipmentModel) Update() {
+	// update equipment active time
+	if e.active {
+		e.activeTime += SECONDS_PER_TICK
+	} else if e.activeTime > 0 {
+		e.activeTime = 0
+	}
+
+	// update equipment cooldown
+	if e.cooldown > 0 {
+		e.cooldown -= SECONDS_PER_TICK
 	}
 	if e.cooldown < 0 {
 		e.cooldown = 0

@@ -535,12 +535,15 @@ func (h *InputHandler) handleInput() {
 		if masc.Cooldown() == 0 && !masc.Active() {
 			masc.SetActive(true)
 			g.player.SetTargetVelocity(g.player.TargetVelocity() * model.MASC_VELOCITY_MULT)
-		} else {
-			// TODO: determine when masc needs to be shut off automatically
+		} else if masc.Active() && masc.ActiveTime() >= model.MASC_COOLDOWN {
+			// when masc needs to be shut off automatically so it cannot be used forever
+			masc.SetActive(false)
+			masc.TriggerCooldown()
+			g.player.SetTargetVelocity(g.player.TargetVelocity() / model.MASC_VELOCITY_MULT)
 		}
 	} else if hasMasc && masc.Active() {
-		masc.TriggerCooldown()
 		masc.SetActive(false)
+		masc.TriggerCooldown()
 		g.player.SetTargetVelocity(g.player.TargetVelocity() / model.MASC_VELOCITY_MULT)
 	}
 

@@ -459,7 +459,7 @@ func (g *Game) updatePlayer() {
 				mascBoost.Play()
 			}
 		} else if mascBoost.IsPlaying() && mascBoost.Position() < MASC_DISENGAGE_AUDIO_POSITION {
-			// have MASC audio play "wind down" section near the end before stopping
+			// have MASC audio seek to the "wind down" section near the end of the clip
 			mascBoost.SetPosition(MASC_DISENGAGE_AUDIO_POSITION)
 		}
 	}
@@ -736,15 +736,15 @@ func (g *Game) setTurretLock(turretLock bool) {
 	}
 }
 
-func (g *Game) updateEquipmentCooldowns(unit model.Unit) {
+func (g *Game) updateEquipment(unit model.Unit) {
 	if unit == nil {
 		return
 	}
 	for _, w := range unit.Armament() {
-		w.DecreaseCooldown(model.SECONDS_PER_TICK)
+		w.Update()
 	}
 	for _, e := range unit.Equipment() {
-		e.DecreaseCooldown(model.SECONDS_PER_TICK)
+		e.Update()
 	}
 }
 
