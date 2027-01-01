@@ -63,7 +63,7 @@ type UnitCard struct {
 	fontRenderer *etxt.Renderer
 	unit         model.Unit
 	unitContent  *widget.Container
-	armsContent  *widget.Container
+	equipContent *widget.Container
 
 	sprite         any
 	spriteImg      *ebiten.Image
@@ -558,16 +558,16 @@ func createUnitCard(g *Game, res *uiResources, unit model.Unit, style UnitCardSt
 	unitCard.updateUnitContent()
 
 	// armament summary container
-	unitCard.armsContent = widget.NewContainer(
+	unitCard.equipContent = widget.NewContainer(
 		widget.ContainerOpts.Layout(widget.NewRowLayout(
 			widget.RowLayoutOpts.Spacing(0),
 			widget.RowLayoutOpts.Direction(widget.DirectionVertical),
 		)),
 	)
-	cardContainer.AddChild(unitCard.armsContent)
+	cardContainer.AddChild(unitCard.equipContent)
 
 	// unit weapons and ammo
-	unitCard.updateArmamentContent()
+	unitCard.updateEquipmentContent()
 
 	return unitCard
 }
@@ -708,22 +708,89 @@ func (c *UnitCard) updateUnitContent() {
 	}
 }
 
-func (c *UnitCard) updateArmamentContent() {
-	if c.armsContent == nil {
+func (c *UnitCard) updateEquipmentContent() {
+	if c.equipContent == nil {
 		return
 	}
 
 	unit := c.unit
-	armsContent := c.armsContent
+	equipContent := c.equipContent
 	res := c.res
 
-	c.armsContent.RemoveChildren()
+	c.equipContent.RemoveChildren()
 
+	// add equipment info for heat sinks and any other equipment (e.g. MASC)
+	equipmentText := widget.NewText(
+		widget.TextOpts.Text("Equipment:", res.text.face, res.text.idleColor),
+		widget.TextOpts.Position(widget.TextPositionStart, widget.TextPositionCenter),
+	)
+	equipContent.AddChild(equipmentText)
+
+	// heat sink info
+	heatSinks := unit.HeatSinks()
+	if heatSinks > 0 {
+		// TODO: refactor equipment and weapon text/tooltip to reusable function
+
+		// TODO: more heat sink data in tooltip (heat sink type)
+		toolTipString := fmt.Sprintf("Heat Dissipation: %0.2f/s", unit.HeatDissipation()*model.TICKS_PER_SECOND)
+		toolTip := widget.NewContainer(
+			widget.ContainerOpts.BackgroundImage(res.toolTip.background),
+			widget.ContainerOpts.Layout(widget.NewRowLayout(
+				widget.RowLayoutOpts.Direction(widget.DirectionVertical),
+				widget.RowLayoutOpts.Padding(res.toolTip.padding),
+				widget.RowLayoutOpts.Spacing(2),
+			)))
+		toolTipText := widget.NewText(
+			widget.TextOpts.Text(toolTipString, res.toolTip.monoFace, res.toolTip.color),
+		)
+		toolTip.AddChild(toolTipText)
+
+		// TODO: single vs. double heat sinks
+		heatSinkString := fmt.Sprintf("%dx %s", heatSinks, "Heat Sinks")
+		heatSinkText := widget.NewText(
+			widget.TextOpts.Text(heatSinkString, res.text.smallFace, res.text.idleColor),
+			widget.TextOpts.Position(widget.TextPositionStart, widget.TextPositionCenter),
+			widget.TextOpts.WidgetOpts(widget.WidgetOpts.ToolTip(widget.NewToolTip(
+				widget.ToolTipOpts.Content(toolTip),
+			))),
+		)
+		equipContent.AddChild(heatSinkText)
+	}
+
+	// equipment info
+	for _, equip := range unit.Equipment() {
+		// TODO: longer description for equipment type
+		eTypeStr := strings.ToUpper(equip.Type().String())
+		toolTipString := fmt.Sprintf("%s", eTypeStr)
+		toolTip := widget.NewContainer(
+			widget.ContainerOpts.BackgroundImage(res.toolTip.background),
+			widget.ContainerOpts.Layout(widget.NewRowLayout(
+				widget.RowLayoutOpts.Direction(widget.DirectionVertical),
+				widget.RowLayoutOpts.Padding(res.toolTip.padding),
+				widget.RowLayoutOpts.Spacing(2),
+			)))
+		toolTipText := widget.NewText(
+			widget.TextOpts.Text(toolTipString, res.toolTip.monoFace, res.toolTip.color),
+		)
+		toolTip.AddChild(toolTipText)
+
+		equipString := fmt.Sprintf("%s", eTypeStr)
+		equipText := widget.NewText(
+			widget.TextOpts.Text(equipString, res.text.smallFace, res.text.idleColor),
+			widget.TextOpts.Position(widget.TextPositionStart, widget.TextPositionCenter),
+			widget.TextOpts.WidgetOpts(widget.WidgetOpts.ToolTip(widget.NewToolTip(
+				widget.ToolTipOpts.Content(toolTip),
+			))),
+		)
+		equipContent.AddChild(equipText)
+	}
+
+	// add armament info for weapons and ammo
 	armamentText := widget.NewText(
 		widget.TextOpts.Text("Armament:", res.text.face, res.text.idleColor),
 		widget.TextOpts.Position(widget.TextPositionStart, widget.TextPositionCenter),
 	)
-	armsContent.AddChild(armamentText)
+	equipContent.AddChild(armamentText)
 
 	for _, weapon := range armamentSummary(unit) {
 		weaponFull := weapon.weapon.Name()
@@ -752,7 +819,7 @@ func (c *UnitCard) updateArmamentContent() {
 				widget.ToolTipOpts.Content(toolTip),
 			))),
 		)
-		armsContent.AddChild(weaponText)
+		equipContent.AddChild(weaponText)
 	}
 
 	ammo := unit.Ammunition()
@@ -803,7 +870,7 @@ func (c *UnitCard) updateArmamentContent() {
 				widget.ToolTipOpts.Content(toolTip),
 			))),
 		)
-		armsContent.AddChild(ammoText)
+		equipContent.AddChild(ammoText)
 	}
 }
 
@@ -815,7 +882,7 @@ func (c *UnitCard) updateContent(g *Game) {
 	switch c.style {
 	case UnitCardGame:
 		c.updateUnitContent()
-		c.updateArmamentContent()
+		c.updateEquipmentContent()
 	}
 }
 
