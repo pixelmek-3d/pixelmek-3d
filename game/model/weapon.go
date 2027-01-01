@@ -128,7 +128,7 @@ func WeaponEqualsWeapon(w1, w2 Weapon) bool {
 	if reflect.TypeOf(&w1).Elem() != reflect.TypeOf(&w2).Elem() {
 		return false
 	}
-	return w1.Tech() == w2.Tech() && w1.Type() == w2.Type() &&
+	return w1.Tech() == w2.Tech() && w1.WeaponType() == w2.WeaponType() &&
 		w1.ShortName() == w2.ShortName() && w1.File() == w2.File()
 }
 

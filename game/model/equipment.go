@@ -1,11 +1,5 @@
 package model
 
-const (
-	MASC_COOLDOWN      float64 = 10.0
-	MASC_VELOCITY_MULT float64 = 1.33333
-	MASC_ACCEL_MULT    float64 = 2.0
-)
-
 type EquipmentType int
 
 const (
@@ -40,8 +34,8 @@ type Equipment interface {
 	ActiveTime() float64
 	Cooldown() float64
 	MaxCooldown() float64
-	Update()
 	TriggerCooldown()
+	Update()
 }
 
 type EquipmentModel struct {
@@ -100,22 +94,7 @@ func (e *EquipmentModel) Update() {
 		e.cooldown = 0
 	}
 }
+
 func (e *EquipmentModel) TriggerCooldown() {
 	e.cooldown = e.MaxCooldown()
-}
-
-func NewMASC() Equipment {
-	return &EquipmentModel{
-		eType:       EQUIP_MASC,
-		maxCooldown: MASC_COOLDOWN,
-	}
-}
-
-func GetMASC(equipment []Equipment) (Equipment, bool) {
-	for _, e := range equipment {
-		if e.Type() == EQUIP_MASC && !e.Destroyed() {
-			return e, true
-		}
-	}
-	return nil, false
 }

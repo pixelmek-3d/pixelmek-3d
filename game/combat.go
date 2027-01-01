@@ -405,7 +405,7 @@ func (g *Game) queueDelayedProjectile(pIndex int, w model.Weapon, e model.Entity
 			panic(fmt.Sprintf("unhandled missile weapon classification (%v) for %s", w.Classification(), w.Name()))
 		}
 	default:
-		panic(fmt.Sprintf("unhandled weapon type (%v) for %s", w.Type(), w.Name()))
+		panic(fmt.Sprintf("unhandled weapon type (%v) for %s", w.WeaponType(), w.Name()))
 	}
 
 	p := NewDelayedProjectileSpawn(delay, spread, w, e, playSFX)
