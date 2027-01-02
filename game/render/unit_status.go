@@ -20,6 +20,8 @@ var (
 	_colorStatusCritical   = color.NRGBA{R: 255, G: 30, B: 30, A: 255}
 	_colorStatusBackground = color.NRGBA{R: 0, G: 0, B: 0, A: 255}
 	_colorStatusText       = _colorDefaultGreen
+
+	_colorStatusMascEngaged = _colorDefaultBlue
 )
 
 type UnitStatus struct {
@@ -178,15 +180,19 @@ func (u *UnitStatus) Draw(bounds image.Rectangle, hudOpts *DrawHudOptions) {
 		// show player MASC status, if equipped
 		if masc, ok := model.GetMASC(u.unit.Equipment()); ok {
 			var mascStatusStr string
+			mascColor := hudOpts.HudColor(_colorStatusText)
 			switch {
 			case masc.Active():
 				mascStatusStr = "On"
+				mascColor = hudOpts.HudColor(_colorStatusMascEngaged)
 			case !masc.Active() && masc.Cooldown() == 0:
 				mascStatusStr = "Ready"
 			case !masc.Active() && masc.Cooldown() > 0:
 				mascStatusStr = "Offline"
+				mascColor = color.NRGBA{R: mascColor.R, G: mascColor.G, B: mascColor.B, A: uint8(2 * int(mascColor.A) / 5)}
 			}
 			mascStr := fmt.Sprintf("MASC %s", mascStatusStr)
+			u.fontRenderer.SetColor(mascColor)
 			u.fontRenderer.Draw(screen, mascStr, int(sX)+int(3*sW/5), int(sY)+int(sH))
 		}
 	}
