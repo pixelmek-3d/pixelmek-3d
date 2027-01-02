@@ -2,7 +2,7 @@ package model
 
 const (
 	MASC_VELOCITY_MULT float64 = 1.33333
-	MASC_ACCEL_MULT    float64 = 2.0
+	MASC_ACCEL_MULT    float64 = 4.0
 	MASC_COOLDOWN      float64 = 10.0
 	MASC_COOLDOWN_MIN  float64 = 2.0
 	MASC_COOLDOWN_MULT float64 = 2.0
