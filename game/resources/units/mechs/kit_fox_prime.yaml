@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
+---
+# https://www.sarna.net/wiki/Kit_Fox_(Uller)
+name: Kit Fox
+variant: KFX-Prime
+image: kit_fox.png
+tech: clan
+tonnage: 30
+height: 10
+heightGapPx: 1
+speed: 97
+jumpJets: 0
+armor: 76
+structure: 51
+collisionRadiusPx: 19
+collisionHeightPx: 39
+cockpitOffsetPx: [0, 34]
+heatSinks:
+  quantity: 10
+  type: double
+armament:
+  - weapon: cl_er_large_laser
+    type: energy
+    location: la
+    offsetPx: [16, 20]
+  - weapon: cl_lbx_ac_5
+    type: ballistic
+    location: ra
+    offsetPx: [-15, 25]
+  - weapon: cl_small_pulse_laser
+    type: energy
+    location: la
+    offsetPx: [14, 20]
+  - weapon: cl_streak_srm_4
+    type: missile
+    location: ra
+    offsetPx: [-15, 21]
+ammo:
+  - type: ballistic
+    forWeapon: cl_lbx_ac_5
+    tons: 1
+  - type: streak_srm
+    tons: 1
