@@ -380,7 +380,7 @@ func (g *Game) queueDelayedProjectile(pIndex int, w model.Weapon, e model.Entity
 	spread := w.ProjectileSpread()
 
 	playSFX := false
-	switch w.Type() {
+	switch w.WeaponType() {
 	case model.BALLISTIC:
 		// most ballistics play the sound effect every shot
 		switch w.Classification() {
@@ -405,7 +405,7 @@ func (g *Game) queueDelayedProjectile(pIndex int, w model.Weapon, e model.Entity
 			panic(fmt.Sprintf("unhandled missile weapon classification (%v) for %s", w.Classification(), w.Name()))
 		}
 	default:
-		panic(fmt.Sprintf("unhandled weapon type (%v) for %s", w.Type(), w.Name()))
+		panic(fmt.Sprintf("unhandled weapon type (%v) for %s", w.WeaponType(), w.Name()))
 	}
 
 	p := NewDelayedProjectileSpawn(delay, spread, w, e, playSFX)

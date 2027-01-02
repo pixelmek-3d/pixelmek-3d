@@ -52,6 +52,7 @@ const (
 	ActionThrottle80
 	ActionThrottle90
 	ActionThrottle100
+	ActionMasc
 	ActionJumpJet
 	ActionDescend
 	ActionWeaponFire
@@ -118,6 +119,7 @@ func init() {
 		ActionThrottle80:             {"throttle_80", "Throttle 80%"},
 		ActionThrottle90:             {"throttle_90", "Throttle 90%"},
 		ActionThrottle100:            {"throttle_100", "Throttle 100%"},
+		ActionMasc:                   {"masc", "Activate MASC"},
 		ActionJumpJet:                {"jump_jet", "Jump Jets/Ascend"},
 		ActionDescend:                {"descend", "Descend"},
 		ActionWeaponFire:             {"weapon_fire", "Fire Weapon/Group"},
@@ -178,6 +180,7 @@ func defaultKeyboardMouseControls() input.Keymap {
 
 		ActionThrottleReverse: {input.KeyBackspace},
 		ActionThrottle0:       {input.KeyX},
+		ActionMasc:            {input.KeyAltLeft},
 		ActionJumpJet:         {input.KeySpace},
 		ActionDescend:         {input.KeyControl},
 
@@ -215,7 +218,8 @@ func defaultGamepadControls() input.Keymap {
 
 		ActionMenuBack: {input.KeyGamepadStart, input.KeyGamepadBack},
 
-		ActionJumpJet: {input.KeyGamepadLStick},
+		ActionMasc:    {input.KeyGamepadLStick},
+		ActionJumpJet: {input.KeyGamepadA},
 
 		ActionWeaponFire:            {input.KeyGamepadR2},
 		ActionWeaponCycle:           {input.KeyGamepadR1},
@@ -294,13 +298,9 @@ func AddKeyBind(keymap input.Keymap, action input.Action, key input.Key) error {
 
 	if action == ActionMenuBack {
 		// do not allow rebinding a key as the menu/back button that is already assigned to any other action
-		for a := ActionUnknown + 1; a < actionCount; a++ {
-			if a == action {
-				continue
-			}
-			if aKeyList, ok := keymap[a]; ok && slices.Contains(aKeyList, key) {
-				return fmt.Errorf("key '%s' already bound to '%s'", key.String(), actionString(a))
-			}
+		checkAction := KeyAction(keymap, key)
+		if checkAction != ActionUnknown && checkAction != action {
+			return fmt.Errorf("key '%s' already bound to '%s'", key.String(), actionString(checkAction))
 		}
 	} else {
 		// do not allow rebinding anything else to a key already assigned to Menu/Back action
@@ -311,6 +311,15 @@ func AddKeyBind(keymap input.Keymap, action input.Action, key input.Key) error {
 
 	keymap[action] = append(keyList, key)
 	return nil
+}
+
+func KeyAction(keymap input.Keymap, key input.Key) input.Action {
+	for a := ActionUnknown + 1; a < actionCount; a++ {
+		if aKeyList, ok := keymap[a]; ok && slices.Contains(aKeyList, key) {
+			return a
+		}
+	}
+	return ActionUnknown
 }
 
 func ClearAction(keymap input.Keymap, action input.Action) {
@@ -352,19 +361,62 @@ func (g *Game) initControls() {
 		log.Debug("initializing default keyboard/mouse keymaps")
 		appliedDefaults = true
 		keyboardMouseMap = defaultKeyboardMouseControls()
+	} else {
+		// initialize default for any new actions if default key not already bound
+		appliedMerge, err := mergeNewControls(keyboardMouseMap, defaultKeyboardMouseControls())
+		if err != nil {
+			log.Errorf("error merging new controls: %v", err)
+		}
+		if appliedMerge {
+			appliedDefaults = true
+		}
 	}
+
 	if len(gamepadMap) == 0 {
 		log.Debug("initializing default gamepad keymaps")
 		appliedDefaults = true
 		gamepadMap = defaultGamepadControls()
+	} else {
+		// initialize default for any new actions if default button not already bound
+		appliedMerge, err := mergeNewControls(gamepadMap, defaultGamepadControls())
+		if err != nil {
+			log.Errorf("error merging new gamepad controls: %v", err)
+		}
+		if appliedMerge {
+			appliedDefaults = true
+		}
 	}
+
 	if appliedDefaults {
 		defer g.input.saveControls()
 	}
 
-	// TODO: initialize default for new actions even if not first time?
-
 	g.input.SetControls(keyboardMouseMap, gamepadMap)
+}
+
+// mergeNewControls brings in new default action keys only if not already bound in restored controls
+func mergeNewControls(restored input.Keymap, defaults input.Keymap) (bool, error) {
+	var appliedDefaults bool
+	var combinedErrs error
+	for a, keyList := range defaults {
+		if _, exists := restored[a]; exists {
+			continue
+		}
+		// make sure each default key for the action are not already bound before assigning from default
+		for _, key := range keyList {
+			checkAction := KeyAction(restored, key)
+			if checkAction == ActionUnknown {
+				err := AddKeyBind(restored, a, key)
+				if err != nil {
+					combinedErrs = errors.Join(combinedErrs, err)
+				} else {
+					appliedDefaults = true
+					log.Debugf("merged new action control from default: %s", actionString(a))
+				}
+			}
+		}
+	}
+	return appliedDefaults, combinedErrs
 }
 
 func restoreControls() (input.Keymap, input.Keymap, error) {

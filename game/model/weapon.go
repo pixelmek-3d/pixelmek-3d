@@ -19,10 +19,19 @@ const (
 	MISSILE
 )
 
-var weaponTypeNames = []string{"energy", "ballistic", "missile"}
+var WeaponTypeMap map[string]WeaponType = map[string]WeaponType{
+	"energy":    ENERGY,
+	"ballistic": BALLISTIC,
+	"missile":   MISSILE,
+}
 
 func (t WeaponType) String() string {
-	return weaponTypeNames[int(t)]
+	for tName, tType := range WeaponTypeMap {
+		if t == tType {
+			return tName
+		}
+	}
+	return ""
 }
 
 type WeaponClassification int
@@ -64,12 +73,13 @@ const (
 )
 
 type Weapon interface {
+	Equipment
 	File() string
 	Name() string
 	ShortName() string
 	Summary() string
 	Tech() TechBase
-	Type() WeaponType
+	WeaponType() WeaponType
 	Classification() WeaponClassification
 	Location() Location
 	Tonnage() float64
@@ -77,10 +87,6 @@ type Weapon interface {
 	Heat() float64
 	Distance() float64
 	Velocity() float64
-	Cooldown() float64
-	MaxCooldown() float64
-	DecreaseCooldown(float64)
-	TriggerCooldown()
 
 	Offset() *geom.Vector2
 	AmmoPerTon() int
@@ -122,7 +128,7 @@ func WeaponEqualsWeapon(w1, w2 Weapon) bool {
 	if reflect.TypeOf(&w1).Elem() != reflect.TypeOf(&w2).Elem() {
 		return false
 	}
-	return w1.Tech() == w2.Tech() && w1.Type() == w2.Type() &&
+	return w1.Tech() == w2.Tech() && w1.WeaponType() == w2.WeaponType() &&
 		w1.ShortName() == w2.ShortName() && w1.File() == w2.File()
 }
 

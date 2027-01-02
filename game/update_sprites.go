@@ -71,7 +71,7 @@ func (g *Game) updateSprite(spriteType sprites.SpriteType, sInterface raycaster.
 		mech := s.Mech()
 		g.updateUnitPosition(mech)
 		s.Update(g.player.CameraPosXY())
-		g.updateWeaponCooldowns(sUnit)
+		g.updateEquipment(sUnit)
 
 		if sUnit.Powered() != model.POWER_ON {
 			poweringOn := sUnit.Powered() == model.POWER_ON_IN_PROGRESS
@@ -164,7 +164,7 @@ func (g *Game) updateSprite(spriteType sprites.SpriteType, sInterface raycaster.
 
 		g.updateUnitPosition(s.Vehicle())
 		s.Update(g.player.CameraPosXY())
-		g.updateWeaponCooldowns(model.EntityUnit(s.Entity))
+		g.updateEquipment(model.EntityUnit(s.Entity))
 
 	case sprites.VTOLSpriteType:
 		s := sInterface.(*sprites.VTOLSprite)
@@ -210,7 +210,7 @@ func (g *Game) updateSprite(spriteType sprites.SpriteType, sInterface raycaster.
 
 		g.updateUnitPosition(s.VTOL())
 		s.Update(g.player.CameraPosXY())
-		g.updateWeaponCooldowns(model.EntityUnit(s.Entity))
+		g.updateEquipment(model.EntityUnit(s.Entity))
 
 	case sprites.InfantrySpriteType:
 		s := sInterface.(*sprites.InfantrySprite)
@@ -224,7 +224,7 @@ func (g *Game) updateSprite(spriteType sprites.SpriteType, sInterface raycaster.
 
 		g.updateUnitPosition(s.Infantry())
 		s.Update(g.player.CameraPosXY())
-		g.updateWeaponCooldowns(model.EntityUnit(s.Entity))
+		g.updateEquipment(model.EntityUnit(s.Entity))
 
 	case sprites.EmplacementSpriteType:
 		s := sInterface.(*sprites.EmplacementSprite)
@@ -247,7 +247,7 @@ func (g *Game) updateSprite(spriteType sprites.SpriteType, sInterface raycaster.
 
 		g.updateUnitPosition(s.Emplacement())
 		s.Update(g.player.CameraPosXY())
-		g.updateWeaponCooldowns(model.EntityUnit(s.Entity))
+		g.updateEquipment(model.EntityUnit(s.Entity))
 	}
 }
 

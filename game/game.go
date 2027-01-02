@@ -450,19 +450,29 @@ func (g *Game) updatePlayer() {
 		}
 	}
 
+	masc, hasMasc := model.GetMASC(g.player.Equipment())
+	if hasMasc {
+		mascBoost := g.audio.sfx.mainSources[AUDIO_MASC]
+		if masc.Active() {
+			// make MASC boost sound
+			if !mascBoost.IsPlaying() {
+				mascBoost.Play()
+			}
+		} else if mascBoost.IsPlaying() && mascBoost.Position() < MASC_DISENGAGE_AUDIO_POSITION {
+			// have MASC audio seek to the "wind down" section near the end of the clip
+			mascBoost.SetPosition(MASC_DISENGAGE_AUDIO_POSITION)
+		}
+	}
+
 	if g.player.JumpJets() > 0 {
+		jetThrust := g.audio.sfx.mainSources[AUDIO_JUMP_JET]
 		if g.player.JumpJetsActive() {
 			// make jet thrust sound
-			jetThrust := g.audio.sfx.mainSources[AUDIO_JUMP_JET]
 			if !jetThrust.IsPlaying() {
-				// FIXME: jets are no longer playing?
 				jetThrust.Play()
 			}
-		} else {
-			jetThrust := g.audio.sfx.mainSources[AUDIO_JUMP_JET]
-			if jetThrust.IsPlaying() {
-				jetThrust.Pause()
-			}
+		} else if jetThrust.IsPlaying() {
+			jetThrust.Pause()
 		}
 	}
 
@@ -726,17 +736,15 @@ func (g *Game) setTurretLock(turretLock bool) {
 	}
 }
 
-func (g *Game) updateWeaponCooldowns(unit model.Unit) {
+func (g *Game) updateEquipment(unit model.Unit) {
 	if unit == nil {
 		return
 	}
-	armament := unit.Armament()
-	if len(armament) == 0 {
-		return
+	for _, w := range unit.Armament() {
+		w.Update()
 	}
-
-	for _, weapon := range armament {
-		weapon.DecreaseCooldown(model.SECONDS_PER_TICK)
+	for _, e := range unit.Equipment() {
+		e.Update()
 	}
 }
 

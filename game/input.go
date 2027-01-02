@@ -530,6 +530,18 @@ func (h *InputHandler) handleInput() {
 		}
 	}
 
+	masc, hasMasc := model.GetMASC(g.player.Equipment())
+	if hasMasc && g.player.Powered() == model.POWER_ON && h.ActionIsPressed(ActionMasc) {
+		if masc.Cooldown() == 0 && !masc.Active() {
+			model.EngageMASC(g.player)
+		} else if masc.Active() && masc.ActiveTime() >= model.MASC_COOLDOWN {
+			// when masc needs to be shut off automatically so it cannot be used forever
+			model.DisengageMASC(g.player)
+		}
+	} else if hasMasc && masc.Active() {
+		model.DisengageMASC(g.player)
+	}
+
 	if h.ActionIsPressed(ActionJumpJet) {
 		switch {
 		case isVTOL:
@@ -660,6 +672,9 @@ func (h *InputHandler) handleInput() {
 		deltaV := 0.0004 // FIXME: something else not randomly hardcoded?
 		if math.Abs(moveDy) >= 0.2 {
 			deltaV *= math.Abs(moveDy)
+		}
+		if hasMasc && masc.Active() {
+			deltaV *= model.MASC_ACCEL_MULT
 		}
 		if throttlePercent >= 0 {
 			g.player.SetTargetVelocity(throttlePercent * g.player.MaxVelocity())

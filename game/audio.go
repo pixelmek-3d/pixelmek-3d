@@ -19,6 +19,10 @@ import (
 	log "github.com/sirupsen/logrus"
 )
 
+const (
+	MASC_DISENGAGE_AUDIO_POSITION = time.Duration(15) * time.Second
+)
+
 type AudioMainSource int
 
 const (
@@ -27,6 +31,7 @@ const (
 	AUDIO_STOMP_LEFT
 	AUDIO_STOMP_RIGHT
 	AUDIO_JUMP_JET
+	AUDIO_MASC
 	_AUDIO_MAIN_SOURCE_COUNT
 )
 
@@ -113,6 +118,7 @@ func NewAudioHandler() *AudioHandler {
 	a.sfx.mainSources[AUDIO_STOMP_RIGHT].SetPan(0.5)
 
 	a.sfx.mainSources[AUDIO_JUMP_JET] = NewSoundEffectSource(0.7)
+	a.sfx.mainSources[AUDIO_MASC] = NewSoundEffectSource(0.7)
 
 	a.SetSFXChannels(sfxChannels)
 	a.SetSFXVolume(sfxVolume)
@@ -273,11 +279,26 @@ func (s *SFXSource) Resume() {
 	}
 }
 
-// Close stops and closes the sound effect player
+// SetPosition sets the playback time position of the player
+func (s *SFXSource) Position() time.Duration {
+	if s.player != nil {
+		return s.player.Position()
+	}
+	return time.Duration(0)
+}
+
+// SetPosition sets the playback time position of the player
+func (s *SFXSource) SetPosition(offset time.Duration) {
+	if s.player != nil {
+		s.player.SetPosition(offset)
+	}
+}
+
+// Close stops and closes the sound effect player and clears the sound effect player
 func (s *SFXSource) Close() {
 	s._pausedWhilePlaying = false
 	if s.player != nil {
-		s.player.Close()
+		s.player.PauseAndStopReading()
 		s.player = nil
 	}
 }
@@ -647,6 +668,10 @@ func (a *AudioHandler) SetJumpJetSFX(sfxFile string) {
 	a.sfx.mainSources[AUDIO_JUMP_JET].LoadSFX(a, sfxFile)
 }
 
+func (a *AudioHandler) SetMascSFX(sfxFile string) {
+	a.sfx.mainSources[AUDIO_MASC].LoadSFX(a, sfxFile)
+}
+
 func StompSFXForMech(m *model.Mech) (string, error) {
 	if m == nil {
 		return "", fmt.Errorf("can not get stomp SFX for nil mech")
@@ -661,6 +686,13 @@ func JumpJetSFXForMech(m *model.Mech) (string, error) {
 		return "", fmt.Errorf("can not get jump jet SFX for nil mech")
 	}
 	return "audio/sfx/jet-thrust.ogg", nil
+}
+
+func MascSFXForMech(m *model.Mech) (string, error) {
+	if m == nil {
+		return "", fmt.Errorf("can not get masc SFX for nil mech")
+	}
+	return "audio/sfx/jet-engine-startup.ogg", nil
 }
 
 // PlayButtonAudio plays the indicated button audio channel resource
@@ -777,5 +809,6 @@ func (a *AudioHandler) StopPlayerAudioSources() {
 		a.sfx.mainSources[AUDIO_ENGINE].Stop()
 		a.sfx.mainSources[AUDIO_STOMP_LEFT].Stop()
 		a.sfx.mainSources[AUDIO_STOMP_RIGHT].Stop()
+		a.sfx.mainSources[AUDIO_MASC].Stop()
 	}
 }

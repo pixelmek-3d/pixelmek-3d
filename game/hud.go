@@ -94,9 +94,9 @@ func (g *Game) loadHUD() {
 	throttle := render.NewThrottle(g.fonts.HUDFont)
 	g.playerHUD[HUD_THROTTLE] = throttle
 
-	playerStatus := render.NewUnitStatus(true, g.fonts.HUDFont)
+	playerStatus := render.NewUnitStatus(g.fonts.HUDFont)
 	g.playerHUD[HUD_PLAYER_STATUS] = playerStatus
-	targetStatus := render.NewUnitStatus(false, g.fonts.HUDFont)
+	targetStatus := render.NewUnitStatus(g.fonts.HUDFont)
 	g.playerHUD[HUD_TARGET_STATUS] = targetStatus
 	navStatus := render.NewNavStatus(g.fonts.HUDFont)
 	g.playerHUD[HUD_NAV_STATUS] = navStatus
@@ -358,11 +358,9 @@ func (g *Game) drawPlayerStatus(hudOpts *render.DrawHudOptions) {
 	debugCamTgt := g.player.DebugCameraTarget()
 	if debugCamTgt != nil {
 		playerStatus.SetUnit(g.getSpriteFromEntity(debugCamTgt))
-		playerStatus.SetIsPlayer(false)
 		playerStatus.SetIsSpectating(true)
 	} else {
 		playerStatus.SetUnit(g.player.sprite)
-		playerStatus.SetIsPlayer(true)
 		playerStatus.SetIsSpectating(false)
 	}
 	playerStatus.Draw(sBounds, hudOpts)

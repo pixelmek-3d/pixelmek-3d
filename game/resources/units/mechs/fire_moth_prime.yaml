@@ -18,6 +18,8 @@ cockpitOffsetPx: [0, 28]
 heatSinks:
   quantity: 10
   type: double
+equipment:
+  - type: masc
 armament:
   - weapon: cl_er_medium_laser
     type: energy

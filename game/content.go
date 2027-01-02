@@ -294,6 +294,7 @@ func createMissionStaticUnitModel[T model.MissionStaticUnitModels](g *Game, unit
 
 func (g *Game) createModelMechFromResource(mechResource *model.ModelMechResource) *model.Mech {
 	m := model.NewMech(mechResource)
+	g.loadUnitEquipment(m, mechResource.Equipment)
 	g.loadUnitWeapons(m, mechResource.Armament, m.PixelWidth(), m.PixelHeight(), m.PixelScale())
 	g.loadUnitAmmo(m, mechResource.Ammo)
 	return m
@@ -301,6 +302,7 @@ func (g *Game) createModelMechFromResource(mechResource *model.ModelMechResource
 
 func (g *Game) createModelVehicleFromResource(vehicleResource *model.ModelVehicleResource) *model.Vehicle {
 	m := model.NewVehicle(vehicleResource)
+	g.loadUnitEquipment(m, vehicleResource.Equipment)
 	g.loadUnitWeapons(m, vehicleResource.Armament, m.PixelWidth(), m.PixelHeight(), m.PixelScale())
 	g.loadUnitAmmo(m, vehicleResource.Ammo)
 	return m
@@ -308,6 +310,7 @@ func (g *Game) createModelVehicleFromResource(vehicleResource *model.ModelVehicl
 
 func (g *Game) createModelVTOLFromResource(vtolResource *model.ModelVTOLResource) *model.VTOL {
 	m := model.NewVTOL(vtolResource)
+	g.loadUnitEquipment(m, vtolResource.Equipment)
 	g.loadUnitWeapons(m, vtolResource.Armament, m.PixelWidth(), m.PixelHeight(), m.PixelScale())
 	g.loadUnitAmmo(m, vtolResource.Ammo)
 	return m
@@ -315,6 +318,7 @@ func (g *Game) createModelVTOLFromResource(vtolResource *model.ModelVTOLResource
 
 func (g *Game) createModelInfantryFromResource(infantryResource *model.ModelInfantryResource) *model.Infantry {
 	m := model.NewInfantry(infantryResource)
+	g.loadUnitEquipment(m, infantryResource.Equipment)
 	g.loadUnitWeapons(m, infantryResource.Armament, m.PixelWidth(), m.PixelHeight(), m.PixelScale())
 	g.loadUnitAmmo(m, infantryResource.Ammo)
 	return m
@@ -322,9 +326,25 @@ func (g *Game) createModelInfantryFromResource(infantryResource *model.ModelInfa
 
 func (g *Game) createModelEmplacementFromResource(emplacementResource *model.ModelEmplacementResource) *model.Emplacement {
 	m := model.NewEmplacement(emplacementResource)
+	g.loadUnitEquipment(m, emplacementResource.Equipment)
 	g.loadUnitWeapons(m, emplacementResource.Armament, m.PixelWidth(), m.PixelHeight(), m.PixelScale())
 	g.loadUnitAmmo(m, emplacementResource.Ammo)
 	return m
+}
+
+func (g *Game) loadUnitEquipment(unit model.Unit, equipmentList []*model.ModelResourceEquipment) {
+	for _, r := range equipmentList {
+		var e model.Equipment
+		switch r.Type.EquipmentType {
+		case model.EQUIP_MASC:
+			e = model.NewMASC()
+		default:
+			log.Errorf("[%s] unhandled error loading unit equipment: %s", unit.ID(), r.Type.EquipmentType.String())
+		}
+		if e != nil {
+			unit.AddEquipment(e)
+		}
+	}
 }
 
 func (g *Game) loadUnitWeapons(unit model.Unit, armamentList []*model.ModelResourceArmament, unitWidthPx, unitHeightPx int, unitScale float64) {

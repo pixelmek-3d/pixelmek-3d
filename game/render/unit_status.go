@@ -20,22 +20,24 @@ var (
 	_colorStatusCritical   = color.NRGBA{R: 255, G: 30, B: 30, A: 255}
 	_colorStatusBackground = color.NRGBA{R: 0, G: 0, B: 0, A: 255}
 	_colorStatusText       = _colorDefaultGreen
+
+	_colorStatusMascEngaged = _colorDefaultBlue
 )
 
 type UnitStatus struct {
 	HUDSprite
 	fontRenderer   *etxt.Renderer
-	unit           *sprites.Sprite
+	unit           model.Unit
+	unitSprite     *sprites.Sprite
 	unitDistance   float64
 	showTargetLock bool
 	targetLock     float64
-	isPlayer       bool
 	isSpectating   bool
 	targetReticle  *TargetReticle
 }
 
 // NewUnitStatus creates a unit status element image to be rendered on demand
-func NewUnitStatus(isPlayer bool, font *fonts.Font) *UnitStatus {
+func NewUnitStatus(font *fonts.Font) *UnitStatus {
 	// create and configure font renderer
 	renderer := etxt.NewRenderer()
 	renderer.SetCacheHandler(font.FontCache.NewHandler())
@@ -44,7 +46,6 @@ func NewUnitStatus(isPlayer bool, font *fonts.Font) *UnitStatus {
 	u := &UnitStatus{
 		HUDSprite:    NewHUDSprite(nil, 1.0),
 		fontRenderer: renderer,
-		isPlayer:     isPlayer,
 		unitDistance: -1,
 	}
 
@@ -54,20 +55,19 @@ func NewUnitStatus(isPlayer bool, font *fonts.Font) *UnitStatus {
 	return u
 }
 
-func (u *UnitStatus) SetIsPlayer(isPlayer bool) {
-	u.isPlayer = isPlayer
-}
-
 func (u *UnitStatus) SetIsSpectating(isSpectating bool) {
 	u.isSpectating = isSpectating
 }
 
 func (u *UnitStatus) Unit() *sprites.Sprite {
-	return u.unit
+	return u.unitSprite
 }
 
-func (u *UnitStatus) SetUnit(unit *sprites.Sprite) {
-	u.unit = unit
+func (u *UnitStatus) SetUnit(unitSprite *sprites.Sprite) {
+	u.unitSprite = unitSprite
+	if unitSprite != nil {
+		u.unit = model.EntityUnit(unitSprite.Entity)
+	}
 }
 
 func (u *UnitStatus) SetUnitDistance(distance float64) {
@@ -103,9 +103,11 @@ func (u *UnitStatus) Draw(bounds image.Rectangle, hudOpts *DrawHudOptions) {
 	bX, bY, bW, bH := bounds.Min.X, bounds.Min.Y, bounds.Dx(), bounds.Dy()
 	u.updateFontSize(bW, bH)
 
-	if u.unit == nil {
+	if u.unitSprite == nil || u.unit == nil {
 		return
 	}
+
+	isPlayer := u.unit.IsPlayer()
 
 	// determine unit status
 	armorPercent := 100 * u.unit.ArmorPoints() / u.unit.MaxArmorPoints()
@@ -114,7 +116,7 @@ func (u *UnitStatus) Draw(bounds image.Rectangle, hudOpts *DrawHudOptions) {
 	sW, sH := float64(bW), float64(bH)
 	sX, sY := float64(bX), float64(bY)
 
-	if !u.isPlayer {
+	if !isPlayer {
 		// background box
 		bColor := hudOpts.HudColor(_colorStatusBackground)
 
@@ -135,7 +137,7 @@ func (u *UnitStatus) Draw(bounds image.Rectangle, hudOpts *DrawHudOptions) {
 	}
 
 	// create static outline image of unit
-	uTexture := u.unit.StaticTexture()
+	uTexture := u.unitSprite.StaticTexture()
 
 	// Reset RGB (not Alpha) 0 forcibly
 	var cm colorm.ColorM
@@ -152,7 +154,7 @@ func (u *UnitStatus) Draw(bounds image.Rectangle, hudOpts *DrawHudOptions) {
 	}
 
 	var uScale float64
-	if u.isPlayer {
+	if isPlayer {
 		uScale = (0.9 * float64(iH)) / float64(uSize)
 	} else {
 		uScale = (0.6 * float64(iH)) / float64(uSize)
@@ -174,29 +176,47 @@ func (u *UnitStatus) Draw(bounds image.Rectangle, hudOpts *DrawHudOptions) {
 	internalStr := fmt.Sprintf("STRUCT\n %0.0f%%", internalPercent)
 	u.fontRenderer.Draw(screen, internalStr, int(sX)+int(3*sW/5), int(sY)+int(2*sH/3))
 
-	if u.isSpectating {
-		sUnit := model.EntityUnit(u.unit.Entity)
-		if sUnit != nil {
-			// spectated chassis name
-			var eColor color.NRGBA
-			if sUnit.Team() < 0 {
-				eColor = hudOpts.HudColor(_colorFriendly)
-			} else {
-				eColor = hudOpts.HudColor(_colorEnemy)
+	if isPlayer {
+		// show player MASC status, if equipped
+		if masc, ok := model.GetMASC(u.unit.Equipment()); ok {
+			var mascStatusStr string
+			mascColor := hudOpts.HudColor(_colorStatusText)
+			switch {
+			case masc.Active():
+				mascStatusStr = "On"
+				mascColor = hudOpts.HudColor(_colorStatusMascEngaged)
+			case !masc.Active() && masc.Cooldown() == 0:
+				mascStatusStr = "Ready"
+			case !masc.Active() && masc.Cooldown() > 0:
+				mascStatusStr = "Offline"
+				mascColor = color.NRGBA{R: mascColor.R, G: mascColor.G, B: mascColor.B, A: uint8(2 * int(mascColor.A) / 5)}
 			}
-			u.fontRenderer.SetColor(eColor)
-
-			chassisVariant := strings.ToUpper(sUnit.Variant())
-			u.fontRenderer.SetAlign(etxt.Top | etxt.HorzCenter)
-			u.fontRenderer.Draw(screen, chassisVariant, bX+bW/2, bY)
-
-			// show spectating text
-			sColor := hudOpts.HudColor(_colorStatusWarn)
-			u.fontRenderer.SetColor(sColor)
-			u.fontRenderer.SetAlign(etxt.Bottom | etxt.HorzCenter)
-			u.fontRenderer.Draw(screen, "SPECTATING", bX+bW/2, bY-2)
+			mascStr := fmt.Sprintf("MASC %s", mascStatusStr)
+			u.fontRenderer.SetColor(mascColor)
+			u.fontRenderer.Draw(screen, mascStr, int(sX)+int(3*sW/5), int(sY)+int(sH))
 		}
-	} else if !u.isPlayer {
+	}
+
+	if u.isSpectating {
+		// spectated chassis name
+		var eColor color.NRGBA
+		if u.unit.Team() < 0 {
+			eColor = hudOpts.HudColor(_colorFriendly)
+		} else {
+			eColor = hudOpts.HudColor(_colorEnemy)
+		}
+		u.fontRenderer.SetColor(eColor)
+
+		chassisVariant := strings.ToUpper(u.unit.Variant())
+		u.fontRenderer.SetAlign(etxt.Top | etxt.HorzCenter)
+		u.fontRenderer.Draw(screen, chassisVariant, bX+bW/2, bY)
+
+		// show spectating text
+		sColor := hudOpts.HudColor(_colorStatusWarn)
+		u.fontRenderer.SetColor(sColor)
+		u.fontRenderer.SetAlign(etxt.Bottom | etxt.HorzCenter)
+		u.fontRenderer.Draw(screen, "SPECTATING", bX+bW/2, bY-2)
+	} else if !isPlayer {
 		// target distance
 		if u.unitDistance >= 0 {
 			u.fontRenderer.SetAlign(etxt.Bottom | etxt.HorzCenter)
@@ -204,46 +224,43 @@ func (u *UnitStatus) Draw(bounds image.Rectangle, hudOpts *DrawHudOptions) {
 			u.fontRenderer.Draw(screen, distanceStr, bX+bW/2, bY+bH)
 		}
 
-		tUnit := model.EntityUnit(u.unit.Entity)
-		if tUnit != nil {
-			// target chassis name
-			var eColor color.NRGBA
-			if tUnit.Team() < 0 {
-				eColor = hudOpts.HudColor(_colorFriendly)
-			} else {
-				eColor = hudOpts.HudColor(_colorEnemy)
+		// target chassis name
+		var eColor color.NRGBA
+		if u.unit.Team() < 0 {
+			eColor = hudOpts.HudColor(_colorFriendly)
+		} else {
+			eColor = hudOpts.HudColor(_colorEnemy)
+		}
+		u.fontRenderer.SetColor(eColor)
+
+		chassisVariant := strings.ToUpper(u.unit.Variant())
+		switch u.unit.Objective() {
+		case model.DestroyUnitObjective:
+			chassisVariant = "*" + chassisVariant + "*"
+		case model.ProtectUnitObjective:
+			chassisVariant = "^" + chassisVariant + "^"
+		}
+
+		u.fontRenderer.SetAlign(etxt.Top | etxt.HorzCenter)
+		u.fontRenderer.Draw(screen, chassisVariant, bX+bW/2, bY)
+
+		// if lock-ons equipped, display lock percent on target
+		if u.showTargetLock {
+			lColor := hudOpts.HudColor(eColor)
+			if u.targetLock < 1.0 {
+				lColor = hudOpts.HudColor(_colorStatusWarn)
 			}
-			u.fontRenderer.SetColor(eColor)
+			u.fontRenderer.SetColor(lColor)
+			u.fontRenderer.SetAlign(etxt.Bottom | etxt.Left)
 
-			chassisVariant := strings.ToUpper(tUnit.Variant())
-			switch tUnit.Objective() {
-			case model.DestroyUnitObjective:
-				chassisVariant = "*" + chassisVariant + "*"
-			case model.ProtectUnitObjective:
-				chassisVariant = "^" + chassisVariant + "^"
-			}
-
-			u.fontRenderer.SetAlign(etxt.Top | etxt.HorzCenter)
-			u.fontRenderer.Draw(screen, chassisVariant, bX+bW/2, bY)
-
-			// if lock-ons equipped, display lock percent on target
-			if u.showTargetLock {
-				lColor := hudOpts.HudColor(eColor)
-				if u.targetLock < 1.0 {
-					lColor = hudOpts.HudColor(_colorStatusWarn)
-				}
-				u.fontRenderer.SetColor(lColor)
-				u.fontRenderer.SetAlign(etxt.Bottom | etxt.Left)
-
-				lockStr := fmt.Sprintf("LOCK: %0.0f%%", u.targetLock*100)
-				u.fontRenderer.Draw(screen, lockStr, bX, bY-u.targetReticle.Height())
-			}
+			lockStr := fmt.Sprintf("LOCK: %0.0f%%", u.targetLock*100)
+			u.fontRenderer.Draw(screen, lockStr, bX, bY-u.targetReticle.Height())
 		}
 	}
 
 	if u.targetReticle != nil {
 		// render target reticles on outer corners of status display
-		if u.unit.Team() < 0 {
+		if u.unitSprite.Team() < 0 {
 			// TODO: friendly reticle needs to look different in case custom HUD color is used
 			u.targetReticle.Friendly = true
 		} else {

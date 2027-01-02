@@ -280,6 +280,12 @@ func (g *Game) SetPlayerUnit(unit model.Unit) {
 		}
 		g.audio.SetJumpJetSFX(jumpJetFile)
 
+		mascFile, err := MascSFXForMech(u)
+		if err != nil {
+			log.Error("error loading mech masc sfx:", err)
+		}
+		g.audio.SetMascSFX(mascFile)
+
 	case *model.Vehicle:
 		unitSprite = g.CreateUnitSprite(unit, opts).(*sprites.VehicleSprite).Sprite
 

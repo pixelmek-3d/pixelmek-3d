@@ -101,15 +101,15 @@ var (
 			}
 			for _, r := range r.EnergyWeapons {
 				w := model.EnergyWeaponModel(r)
-				weaponListByType[w.Type()] = append(weaponListByType[w.Type()], &w)
+				weaponListByType[w.WeaponType()] = append(weaponListByType[w.WeaponType()], &w)
 			}
 			for _, r := range r.BallisticWeapons {
 				w := model.BallisticWeaponModel(r)
-				weaponListByType[w.Type()] = append(weaponListByType[w.Type()], &w)
+				weaponListByType[w.WeaponType()] = append(weaponListByType[w.WeaponType()], &w)
 			}
 			for _, r := range r.MissileWeapons {
 				w := model.MissileWeaponModel(r)
-				weaponListByType[w.Type()] = append(weaponListByType[w.Type()], &w)
+				weaponListByType[w.WeaponType()] = append(weaponListByType[w.WeaponType()], &w)
 			}
 
 			// gather weapon data to write to each row

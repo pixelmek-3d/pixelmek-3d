@@ -18,7 +18,8 @@ cockpitOffsetPx: [0, 58]
 heatSinks:
   quantity: 16
   type: double
-# TODO: implement MASC
+equipment:
+  - type: masc
 armament:
   - weapon: cl_gauss_rifle
     type: ballistic

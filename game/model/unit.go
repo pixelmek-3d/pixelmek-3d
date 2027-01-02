@@ -138,6 +138,8 @@ type Unit interface {
 	Ammunition() *Ammo
 	Armament() []Weapon
 	AddArmament(Weapon)
+	Equipment() []Equipment
+	AddEquipment(Equipment)
 
 	JumpJets() int
 	JumpJetsActive() bool
@@ -211,6 +213,7 @@ type UnitModel struct {
 	powerConditions     *UnitPowerConditions
 	armament            []Weapon
 	ammunition          *Ammo
+	equipment           []Equipment
 	jumpJets            int
 	jumpJetsActive      bool
 	jumpJetsDirectional bool
@@ -458,6 +461,14 @@ func (e *UnitModel) HasLockOnWeapon() bool {
 	return *e.hasLockOnWeapon
 }
 
+func (e *UnitModel) Equipment() []Equipment {
+	return e.equipment
+}
+
+func (e *UnitModel) AddEquipment(q Equipment) {
+	e.equipment = append(e.equipment, q)
+}
+
 func (e *UnitModel) Ammunition() *Ammo {
 	return e.ammunition
 }
@@ -601,6 +612,9 @@ func (e *UnitModel) SetVelocityZ(velocityZ float64) {
 }
 
 func (e *UnitModel) MaxVelocity() float64 {
+	if masc, ok := GetMASC(e.equipment); ok && !masc.Destroyed() && masc.Active() {
+		return e.maxVelocity * MASC_VELOCITY_MULT
+	}
 	return e.maxVelocity
 }
 

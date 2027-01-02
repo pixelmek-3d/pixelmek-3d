@@ -12,7 +12,7 @@ import (
 )
 
 type MissileWeapon struct {
-	Equipment
+	*EquipmentModel
 	Resource        *ModelMissileWeaponResource
 	name            string
 	short           string
@@ -26,7 +26,6 @@ type MissileWeapon struct {
 	distance        float64
 	extremeDistance float64
 	velocity        float64
-	cooldown        float64
 	offset          *geom.Vector2
 	ammoBin         *AmmoBin
 	projectile      Projectile
@@ -42,6 +41,10 @@ type MissileWeapon struct {
 
 func MissileWeaponModel(r *ModelMissileWeaponResource) MissileWeapon {
 	w := MissileWeapon{
+		EquipmentModel: &EquipmentModel{
+			eType:       EQUIP_WEAPON,
+			maxCooldown: r.Cooldown,
+		},
 		Resource:        r,
 		name:            r.Name,
 		short:           r.ShortName,
@@ -261,7 +264,7 @@ func (w *MissileWeapon) ShortName() string {
 	return w.short
 }
 
-func (w *MissileWeapon) Type() WeaponType {
+func (w *MissileWeapon) WeaponType() WeaponType {
 	return MISSILE
 }
 
@@ -307,27 +310,6 @@ func (w *MissileWeapon) Distance() float64 {
 
 func (w *MissileWeapon) Velocity() float64 {
 	return w.velocity
-}
-
-func (w *MissileWeapon) Cooldown() float64 {
-	return w.cooldown
-}
-
-func (w *MissileWeapon) MaxCooldown() float64 {
-	return w.Resource.Cooldown
-}
-
-func (w *MissileWeapon) DecreaseCooldown(decreaseBy float64) {
-	if w.cooldown > 0 && decreaseBy > 0 {
-		w.cooldown -= decreaseBy
-	}
-	if w.cooldown < 0 {
-		w.cooldown = 0
-	}
-}
-
-func (w *MissileWeapon) TriggerCooldown() {
-	w.cooldown = w.MaxCooldown()
 }
 
 func (w *MissileWeapon) Offset() *geom.Vector2 {

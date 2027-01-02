@@ -80,6 +80,19 @@
         }
       }
     },
+    "equipment": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": ["masc"]
+          }
+        }
+      }
+    },
     "armament": {
       "type": ["array", "null"],
       "items": {
@@ -259,6 +272,9 @@
         },
         "heatSinks": {
           "$ref": "#/$defs/heatSinks"
+        },
+        "equipment": {
+          "$ref": "#/$defs/equipment"
         },
         "armament": {
           "$ref": "#/$defs/armament"

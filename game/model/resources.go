@@ -2,8 +2,10 @@ package model
 
 import (
 	"fmt"
+	"maps"
 	"path"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -44,104 +46,109 @@ type ModelResources struct {
 }
 
 type ModelMechResource struct {
-	File              string                   `yaml:"-"`
-	Name              string                   `yaml:"name" validate:"required"`
-	Variant           string                   `yaml:"variant" validate:"required"`
-	Image             string                   `yaml:"image" validate:"required"`
-	Tech              ModelTech                `yaml:"tech" validate:"required"`
-	Tonnage           float64                  `yaml:"tonnage" validate:"gt=0,lte=200"`
-	Height            float64                  `yaml:"height" validate:"gt=0"`
-	HeightPxGap       int                      `yaml:"heightGapPx" validate:"gte=0"`
-	Speed             float64                  `yaml:"speed" validate:"gt=0,lte=250"`
-	JumpJets          int                      `yaml:"jumpJets" validate:"gte=0,lte=20"`
-	Armor             float64                  `yaml:"armor" validate:"gte=0"`
-	Structure         float64                  `yaml:"structure" validate:"gt=0"`
-	CollisionPxRadius int                      `yaml:"collisionRadiusPx" validate:"gt=0"`
-	CollisionPxHeight int                      `yaml:"collisionHeightPx" validate:"gt=0"`
-	CockpitPxOffset   [2]int                   `yaml:"cockpitOffsetPx" validate:"required"`
-	HeatSinks         *ModelResourceHeatSinks  `yaml:"heatSinks"`
-	Armament          []*ModelResourceArmament `yaml:"armament"`
-	Ammo              []*ModelResourceAmmo     `yaml:"ammo"`
+	File              string                    `yaml:"-"`
+	Name              string                    `yaml:"name" validate:"required"`
+	Variant           string                    `yaml:"variant" validate:"required"`
+	Image             string                    `yaml:"image" validate:"required"`
+	Tech              ModelTech                 `yaml:"tech" validate:"required"`
+	Tonnage           float64                   `yaml:"tonnage" validate:"gt=0,lte=200"`
+	Height            float64                   `yaml:"height" validate:"gt=0"`
+	HeightPxGap       int                       `yaml:"heightGapPx" validate:"gte=0"`
+	Speed             float64                   `yaml:"speed" validate:"gt=0,lte=250"`
+	JumpJets          int                       `yaml:"jumpJets" validate:"gte=0,lte=20"`
+	Armor             float64                   `yaml:"armor" validate:"gte=0"`
+	Structure         float64                   `yaml:"structure" validate:"gt=0"`
+	CollisionPxRadius int                       `yaml:"collisionRadiusPx" validate:"gt=0"`
+	CollisionPxHeight int                       `yaml:"collisionHeightPx" validate:"gt=0"`
+	CockpitPxOffset   [2]int                    `yaml:"cockpitOffsetPx" validate:"required"`
+	HeatSinks         *ModelResourceHeatSinks   `yaml:"heatSinks"`
+	Equipment         []*ModelResourceEquipment `yaml:"equipment"`
+	Armament          []*ModelResourceArmament  `yaml:"armament"`
+	Ammo              []*ModelResourceAmmo      `yaml:"ammo"`
 }
 
 type ModelVehicleResource struct {
-	File              string                   `yaml:"-"`
-	Name              string                   `yaml:"name" validate:"required"`
-	Variant           string                   `yaml:"variant" validate:"required"`
-	Image             string                   `yaml:"image" validate:"required"`
-	ImageSheet        *ModelResourceImageSheet `yaml:"imageSheet"`
-	Tech              ModelTech                `yaml:"tech" validate:"required"`
-	Tonnage           float64                  `yaml:"tonnage" validate:"gt=0,lte=200"`
-	Height            float64                  `yaml:"height" validate:"gt=0"`
-	HeightPxGap       int                      `yaml:"heightGapPx" validate:"gte=0"`
-	Speed             float64                  `yaml:"speed" validate:"gt=0,lte=250"`
-	Armor             float64                  `yaml:"armor" validate:"gte=0"`
-	Structure         float64                  `yaml:"structure" validate:"gt=0"`
-	CollisionPxRadius int                      `yaml:"collisionRadiusPx" validate:"gt=0"`
-	CollisionPxHeight int                      `yaml:"collisionHeightPx" validate:"gt=0"`
-	CockpitPxOffset   [2]int                   `yaml:"cockpitOffsetPx" validate:"required"`
-	HeatSinks         *ModelResourceHeatSinks  `yaml:"heatSinks"`
-	Armament          []*ModelResourceArmament `yaml:"armament"`
-	Ammo              []*ModelResourceAmmo     `yaml:"ammo"`
+	File              string                    `yaml:"-"`
+	Name              string                    `yaml:"name" validate:"required"`
+	Variant           string                    `yaml:"variant" validate:"required"`
+	Image             string                    `yaml:"image" validate:"required"`
+	ImageSheet        *ModelResourceImageSheet  `yaml:"imageSheet"`
+	Tech              ModelTech                 `yaml:"tech" validate:"required"`
+	Tonnage           float64                   `yaml:"tonnage" validate:"gt=0,lte=200"`
+	Height            float64                   `yaml:"height" validate:"gt=0"`
+	HeightPxGap       int                       `yaml:"heightGapPx" validate:"gte=0"`
+	Speed             float64                   `yaml:"speed" validate:"gt=0,lte=250"`
+	Armor             float64                   `yaml:"armor" validate:"gte=0"`
+	Structure         float64                   `yaml:"structure" validate:"gt=0"`
+	CollisionPxRadius int                       `yaml:"collisionRadiusPx" validate:"gt=0"`
+	CollisionPxHeight int                       `yaml:"collisionHeightPx" validate:"gt=0"`
+	CockpitPxOffset   [2]int                    `yaml:"cockpitOffsetPx" validate:"required"`
+	HeatSinks         *ModelResourceHeatSinks   `yaml:"heatSinks"`
+	Equipment         []*ModelResourceEquipment `yaml:"equipment"`
+	Armament          []*ModelResourceArmament  `yaml:"armament"`
+	Ammo              []*ModelResourceAmmo      `yaml:"ammo"`
 }
 
 type ModelVTOLResource struct {
-	File              string                   `yaml:"-"`
-	Name              string                   `yaml:"name" validate:"required"`
-	Variant           string                   `yaml:"variant" validate:"required"`
-	Image             string                   `yaml:"image" validate:"required"`
-	ImageSheet        *ModelResourceImageSheet `yaml:"imageSheet"`
-	Tech              ModelTech                `yaml:"tech" validate:"required"`
-	Tonnage           float64                  `yaml:"tonnage" validate:"gt=0,lte=100"`
-	Height            float64                  `yaml:"height" validate:"gt=0"`
-	HeightPxGap       int                      `yaml:"heightGapPx" validate:"gte=0"`
-	Speed             float64                  `yaml:"speed" validate:"gt=0,lte=250"`
-	Armor             float64                  `yaml:"armor" validate:"gte=0"`
-	Structure         float64                  `yaml:"structure" validate:"gt=0"`
-	CollisionPxRadius int                      `yaml:"collisionRadiusPx" validate:"gt=0"`
-	CollisionPxHeight int                      `yaml:"collisionHeightPx" validate:"gt=0"`
-	CockpitPxOffset   [2]int                   `yaml:"cockpitOffsetPx"`
-	HeatSinks         *ModelResourceHeatSinks  `yaml:"heatSinks"`
-	Armament          []*ModelResourceArmament `yaml:"armament"`
-	Ammo              []*ModelResourceAmmo     `yaml:"ammo"`
+	File              string                    `yaml:"-"`
+	Name              string                    `yaml:"name" validate:"required"`
+	Variant           string                    `yaml:"variant" validate:"required"`
+	Image             string                    `yaml:"image" validate:"required"`
+	ImageSheet        *ModelResourceImageSheet  `yaml:"imageSheet"`
+	Tech              ModelTech                 `yaml:"tech" validate:"required"`
+	Tonnage           float64                   `yaml:"tonnage" validate:"gt=0,lte=100"`
+	Height            float64                   `yaml:"height" validate:"gt=0"`
+	HeightPxGap       int                       `yaml:"heightGapPx" validate:"gte=0"`
+	Speed             float64                   `yaml:"speed" validate:"gt=0,lte=250"`
+	Armor             float64                   `yaml:"armor" validate:"gte=0"`
+	Structure         float64                   `yaml:"structure" validate:"gt=0"`
+	CollisionPxRadius int                       `yaml:"collisionRadiusPx" validate:"gt=0"`
+	CollisionPxHeight int                       `yaml:"collisionHeightPx" validate:"gt=0"`
+	CockpitPxOffset   [2]int                    `yaml:"cockpitOffsetPx"`
+	HeatSinks         *ModelResourceHeatSinks   `yaml:"heatSinks"`
+	Equipment         []*ModelResourceEquipment `yaml:"equipment"`
+	Armament          []*ModelResourceArmament  `yaml:"armament"`
+	Ammo              []*ModelResourceAmmo      `yaml:"ammo"`
 }
 
 type ModelInfantryResource struct {
-	File              string                   `yaml:"-"`
-	Name              string                   `yaml:"name" validate:"required"`
-	Variant           string                   `yaml:"variant" validate:"required"`
-	Image             string                   `yaml:"image" validate:"required"`
-	ImageSheet        *ModelResourceImageSheet `yaml:"imageSheet"`
-	Tech              ModelTech                `yaml:"tech" validate:"required"`
-	Height            float64                  `yaml:"height" validate:"gt=0"`
-	HeightPxGap       int                      `yaml:"heightGapPx" validate:"gte=0"`
-	Speed             float64                  `yaml:"speed" validate:"gt=0,lte=250"`
-	JumpJets          int                      `yaml:"jumpJets" validate:"gte=0,lte=20"`
-	Armor             float64                  `yaml:"armor" validate:"gte=0"`
-	Structure         float64                  `yaml:"structure" validate:"gt=0"`
-	CollisionPxRadius int                      `yaml:"collisionRadiusPx" validate:"gt=0"`
-	CollisionPxHeight int                      `yaml:"collisionHeightPx" validate:"gt=0"`
-	CockpitPxOffset   [2]int                   `yaml:"cockpitOffsetPx" validate:"required"`
-	Armament          []*ModelResourceArmament `yaml:"armament"`
-	Ammo              []*ModelResourceAmmo     `yaml:"ammo"`
+	File              string                    `yaml:"-"`
+	Name              string                    `yaml:"name" validate:"required"`
+	Variant           string                    `yaml:"variant" validate:"required"`
+	Image             string                    `yaml:"image" validate:"required"`
+	ImageSheet        *ModelResourceImageSheet  `yaml:"imageSheet"`
+	Tech              ModelTech                 `yaml:"tech" validate:"required"`
+	Height            float64                   `yaml:"height" validate:"gt=0"`
+	HeightPxGap       int                       `yaml:"heightGapPx" validate:"gte=0"`
+	Speed             float64                   `yaml:"speed" validate:"gt=0,lte=250"`
+	JumpJets          int                       `yaml:"jumpJets" validate:"gte=0,lte=20"`
+	Armor             float64                   `yaml:"armor" validate:"gte=0"`
+	Structure         float64                   `yaml:"structure" validate:"gt=0"`
+	CollisionPxRadius int                       `yaml:"collisionRadiusPx" validate:"gt=0"`
+	CollisionPxHeight int                       `yaml:"collisionHeightPx" validate:"gt=0"`
+	CockpitPxOffset   [2]int                    `yaml:"cockpitOffsetPx" validate:"required"`
+	Equipment         []*ModelResourceEquipment `yaml:"equipment"`
+	Armament          []*ModelResourceArmament  `yaml:"armament"`
+	Ammo              []*ModelResourceAmmo      `yaml:"ammo"`
 }
 
 type ModelEmplacementResource struct {
-	File              string                   `yaml:"-"`
-	Name              string                   `yaml:"name" validate:"required"`
-	Variant           string                   `yaml:"variant" validate:"required"`
-	Image             string                   `yaml:"image" validate:"required"`
-	ImageSheet        *ModelResourceImageSheet `yaml:"imageSheet"`
-	Tech              ModelTech                `yaml:"tech" validate:"required"`
-	Height            float64                  `yaml:"height" validate:"gt=0"`
-	HeightPxGap       int                      `yaml:"heightGapPx" validate:"gte=0"`
-	Armor             float64                  `yaml:"armor" validate:"gte=0"`
-	Structure         float64                  `yaml:"structure" validate:"gt=0"`
-	CollisionPxRadius int                      `yaml:"collisionRadiusPx" validate:"gt=0"`
-	CollisionPxHeight int                      `yaml:"collisionHeightPx" validate:"gt=0"`
-	CockpitPxOffset   [2]int                   `yaml:"cockpitOffsetPx" validate:"required"`
-	Armament          []*ModelResourceArmament `yaml:"armament"`
-	Ammo              []*ModelResourceAmmo     `yaml:"ammo"`
+	File              string                    `yaml:"-"`
+	Name              string                    `yaml:"name" validate:"required"`
+	Variant           string                    `yaml:"variant" validate:"required"`
+	Image             string                    `yaml:"image" validate:"required"`
+	ImageSheet        *ModelResourceImageSheet  `yaml:"imageSheet"`
+	Tech              ModelTech                 `yaml:"tech" validate:"required"`
+	Height            float64                   `yaml:"height" validate:"gt=0"`
+	HeightPxGap       int                       `yaml:"heightGapPx" validate:"gte=0"`
+	Armor             float64                   `yaml:"armor" validate:"gte=0"`
+	Structure         float64                   `yaml:"structure" validate:"gt=0"`
+	CollisionPxRadius int                       `yaml:"collisionRadiusPx" validate:"gt=0"`
+	CollisionPxHeight int                       `yaml:"collisionHeightPx" validate:"gt=0"`
+	CockpitPxOffset   [2]int                    `yaml:"cockpitOffsetPx" validate:"required"`
+	Equipment         []*ModelResourceEquipment `yaml:"equipment"`
+	Armament          []*ModelResourceArmament  `yaml:"armament"`
+	Ammo              []*ModelResourceAmmo      `yaml:"ammo"`
 }
 
 type ModelEnergyWeaponResource struct {
@@ -238,6 +245,10 @@ type ModelResourceHeatSinks struct {
 	Type     ModelHeatSinkType `yaml:"type" validate:"required"`
 }
 
+type ModelResourceEquipment struct {
+	Type ModelEquipmentType `yaml:"type" validate:"required"`
+}
+
 type ModelResourceArmament struct {
 	Weapon   string          `yaml:"weapon" validate:"required"`
 	Type     ModelWeaponType `yaml:"type" validate:"required"`
@@ -269,21 +280,25 @@ func (t *ModelTech) UnmarshalText(b []byte) error {
 	return nil
 }
 
-// Unmarshals into HeatSinkType
+// Unmarshals into ModelHeatSinkType
 func (t *ModelHeatSinkType) UnmarshalText(b []byte) error {
 	str := strings.Trim(string(b), `"`)
-
-	single, double := "single", "double"
-
-	switch str {
-	case single:
-		t.HeatSinkType = SINGLE
-	case double:
-		t.HeatSinkType = DOUBLE
-	default:
-		return fmt.Errorf("unknown heat sink type value '%s', must be one of: [%s, %s]", str, single, double)
+	if val, ok := HeatSinkTypeMap[str]; ok {
+		t.HeatSinkType = val
+	} else {
+		return fmt.Errorf("unknown heat sink type value '%s', must be one of: %v", str, slices.Sorted(maps.Keys(HeatSinkTypeMap)))
 	}
+	return nil
+}
 
+// Unmarshals into ModelEquipmentType
+func (t *ModelEquipmentType) UnmarshalText(b []byte) error {
+	str := strings.Trim(string(b), `"`)
+	if val, ok := EquipmentTypeMap[str]; ok {
+		t.EquipmentType = val
+	} else {
+		return fmt.Errorf("unknown equipment type value '%s', must be one of: %v", str, slices.Sorted(maps.Keys(EquipmentTypeMap)))
+	}
 	return nil
 }
 
@@ -328,24 +343,13 @@ func (t *ModelLocation) UnmarshalText(b []byte) error {
 // Unmarshals into AmmoType
 func (t *ModelAmmoType) UnmarshalText(b []byte) error {
 	str := strings.Trim(string(b), `"`)
-
-	ballistic, lrm, srm, ssrm := "ballistic", "lrm", "srm", "streak_srm"
-
-	switch str {
-	case ballistic:
-		t.AmmoType = AMMO_BALLISTIC
-	case lrm:
-		t.AmmoType = AMMO_LRM
-	case srm:
-		t.AmmoType = AMMO_SRM
-	case ssrm:
-		t.AmmoType = AMMO_STREAK_SRM
-	default:
+	if val, ok := AmmoTypeMap[str]; ok {
+		t.AmmoType = val
+	} else {
 		return fmt.Errorf(
-			"unknown ammo type value '%s', must be one of: [%s, %s, %s, %s]", str, ballistic, lrm, srm, ssrm,
+			"unknown ammo type value '%s', must be one of: %v", str, slices.Sorted(maps.Keys(AmmoTypeMap)),
 		)
 	}
-
 	return nil
 }
 
