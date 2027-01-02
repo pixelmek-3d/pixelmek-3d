@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Stormcrow A overlay
+  version: 1.0.0
+extends: ./stormcrow_prime.yaml
+actions:
+  - target: $.variant
+    update: SCR-A
+  
+  - target: $.heatSinks.quantity
+    update: 10
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_medium_pulse_laser
+          type: energy
+          location: la
+          offsetPx: [14, 41]
+        - weapon: cl_medium_pulse_laser
+          type: energy
+          location: la
+          offsetPx: [18, 41]
+        - weapon: cl_medium_pulse_laser
+          type: energy
+          location: la
+          offsetPx: [14, 38]
+        - weapon: cl_medium_pulse_laser
+          type: energy
+          location: la
+          offsetPx: [18, 38]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: lt
+          offsetPx: [4, 52]
+        - weapon: cl_streak_srm_6
+          type: missile
+          location: rt
+          offsetPx: [-4, 52]
+        - weapon: cl_lrm_20
+          type: missile
+          location: ra
+          offsetPx: [-17, 40]
+      ammo:
+        - type: lrm
+          tons: 2
+        - type: streak_srm
+          tons: 2

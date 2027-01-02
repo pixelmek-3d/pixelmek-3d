@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
+---
+# https://www.sarna.net/wiki/Stormcrow_(Ryoken)
+name: Stormcrow
+variant: SCR-Prime
+image: stormcrow.png
+tech: clan
+tonnage: 55
+height: 13
+heightGapPx: 1
+speed: 97
+jumpJets: 0
+armor: 182
+structure: 91
+collisionRadiusPx: 20
+collisionHeightPx: 56
+cockpitOffsetPx: [0, 43]
+heatSinks:
+  quantity: 22
+  type: double
+armament:
+  - weapon: cl_er_large_laser
+    type: energy
+    location: la
+    offsetPx: [15, 40]
+  - weapon: cl_er_large_laser
+    type: energy
+    location: ra
+    offsetPx: [-15, 40]
+  - weapon: cl_er_medium_laser
+    type: energy
+    location: la
+    offsetPx: [19, 40]
+  - weapon: cl_er_medium_laser
+    type: energy
+    location: ra
+    offsetPx: [-19, 40]
+  - weapon: cl_er_medium_laser
+    type: energy
+    location: hd
+    offsetPx: [0, 39]
