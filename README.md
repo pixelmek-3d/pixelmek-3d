@@ -39,6 +39,35 @@ Run the following command from the root project directory containing the `main.g
 go run .
 ```
 
+## Controls
+
+Controls can be remapped in game, the following are the default keyboard and mouse controls.
+
+**Movement**:
+- `W A S D` - Throttle Up/Down, Rotate Left/Right
+- `Space` - Jump Jets (if equipped)
+- `Mouse Motion` - Turret Twist/Pitch
+- `Backspace` - Throttle Reverse
+- `X` - Throttle Stop
+- `Left Alt` - If equipped with `MASC`, hold for temporary boost to acceleration and top speed
+
+**Combat**:
+- `Q` - Target Crosshairs
+- `E` - Target Nearest
+- `T`/`R` - Target Next/Previous
+- `Mouse Left Button` - Fire Selected Weapon/Group
+- `Mouse Right Button` - Select Next Weapon/Group
+- `Backslash` - Group Fire Toggle
+- `1-5` - Select Weapon Group Number
+- `Shift + 1-5` - Set Weapon Group Number on Selected
+
+**Utility**:
+- `Z` - Zoom Toggle
+- `N` - Cycle Nav Point
+- `L` - Light Amplification
+- `P` - Power Toggle
+- `/` - Cycle Radar Range
+
 ## Copyright and License Information
 
 PixelMek - Copyright (C) 2016 Eric Harbeston ([harbdog](https://github.com/harbdog))
