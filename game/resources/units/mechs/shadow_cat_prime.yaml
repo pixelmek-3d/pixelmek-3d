@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schemas/unit-schema.json
+---
+# https://www.sarna.net/wiki/Shadow_Cat
+name: Shadow Cat
+variant: SHC-Prime
+image: shadow_cat.png
+tech: clan
+tonnage: 45
+height: 11
+heightGapPx: 1
+speed: 97
+jumpJets: 6
+armor: 134
+structure: 75
+collisionRadiusPx: 20
+collisionHeightPx: 46
+cockpitOffsetPx: [0, 36]
+heatSinks:
+  quantity: 10
+  type: double
+equipment:
+  # TODO: implement BAP
+  - type: masc
+armament:
+  - weapon: cl_er_medium_laser
+    type: energy
+    location: la
+    offsetPx: [19, 39]
+  - weapon: cl_er_medium_laser
+    type: energy
+    location: rt
+    offsetPx: [-7, 45]
+  - weapon: cl_gauss_rifle
+    type: ballistic
+    location: ra
+    offsetPx: [-17, 38]
+ammo:
+  - type: ballistic
+    forWeapon: cl_gauss_rifle
+    tons: 2
