@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../schemas/openapi-overlay-v1.2-schema.json
+---
+overlay: 1.2.0
+info:
+  title: Kit Fox A overlay
+  version: 1.0.0
+extends: ./kit_fox_prime.yaml
+actions:
+  - target: $.variant
+    update: KFX-A
+  
+  - target: $.heatSinks.quantity
+    update: 10
+
+  - target: $.armament
+    remove: true
+  - target: $.ammo
+    remove: true
+  - target: $
+    update:
+      armament:
+        - weapon: cl_gauss_rifle
+          type: ballistic
+          location: ra
+          offsetPx: [-15, 25]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: la
+          offsetPx: [16, 20]
+        - weapon: cl_er_medium_laser
+          type: energy
+          location: la
+          offsetPx: [14, 20]
+      ammo:
+        - type: ballistic
+          forWeapon: cl_gauss_rifle
+          tons: 2
